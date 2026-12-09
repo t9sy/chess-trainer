@@ -1,0 +1,65 @@
+# Baut ChessTrainer.exe in der Cloud (Windows) und haengt sie an ein GitHub-Release.
+#   - manuell: Actions -> "Build Windows exe" -> Run workflow
+#   - automatisch bei einem Tag wie v1.0.0:  git tag v1.0.0 && git push --tags
+name: Build Windows exe
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Oberfläche bauen
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Python-Pakete
+        run: pip install -r requirements-dev.txt pywebview
+
+      - name: Stockfish herunterladen
+        shell: pwsh
+        run: ./tools/get-stockfish.ps1
+
+      - name: exe bauen
+        run: pyinstaller --noconfirm --clean ChessTrainer.spec
+
+      - name: Selbsttest
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/ChessTrainer.exe -ArgumentList "--selftest" -Wait -PassThru
+          Get-Content "$env:APPDATA/ChessTrainer/selftest.txt"
+          if ($p.ExitCode -ne 0) { throw "Selbsttest fehlgeschlagen" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChessTrainer
+          path: dist/ChessTrainer.exe
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ChessTrainer.exe
+          generate_release_notes: true
+          body: |
+            **Download:** `ChessTrainer.exe` below – no installation needed.
+            Windows may show a SmartScreen warning because the exe is not signed: *More info → Run anyway*.
+            Source code for this release: see the archives below (GPL-3.0).

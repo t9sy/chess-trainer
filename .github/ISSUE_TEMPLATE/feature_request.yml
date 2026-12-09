@@ -1,0 +1,11 @@
+name: Feature request
+description: An idea for the trainer or the analysis
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What should Chess Trainer do, and how would it help you learn?
+    validations:
+      required: true

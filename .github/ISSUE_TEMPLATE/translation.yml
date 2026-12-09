@@ -1,0 +1,18 @@
+name: Translation
+description: Fix or add a translation
+labels: [translation]
+body:
+  - type: input
+    id: lang
+    attributes:
+      label: Language
+      placeholder: fr, cs, ja, ar-MA, …
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should be changed?
+      description: Key from locales/<language>.json (e.g. `cls.blunder`), current text and better text. Or open a pull request directly.
+    validations:
+      required: true

@@ -1,0 +1,108 @@
+export type Cls =
+  | "brilliant" | "great" | "best" | "excellent" | "good" | "book"
+  | "inaccuracy" | "mistake" | "miss" | "blunder";
+
+export type Color = "white" | "black";
+
+export interface Line {
+  uci: string;
+  san: string;
+  cp: number;
+  mate: number | null;
+  pv_san: string[];
+  pv_uci: string[];
+}
+
+export interface Position {
+  fen: string;
+  cp: number;
+  mate: number | null;
+  win: number; // Gewinnchance Weiß 0-100
+  lines: Line[];
+  depth: number;
+}
+
+export interface Opening { eco: string; name: string }
+
+export interface MoveInfo {
+  ply: number;
+  san: string;
+  uci: string;
+  color: Color;
+  cls: Cls;
+  loss: number;
+  acc: number;
+  win_before: number;
+  win_after: number;
+  best_san: string | null;
+  best_uci: string | null;
+  phase: "opening" | "middlegame" | "endgame";
+  opening: Opening | null;
+  sacrifice: boolean;
+  allows_mate: number | null;
+  missed_mate: number | null;
+}
+
+export interface SideSummary {
+  accuracy: number | null;
+  counts: Partial<Record<Cls, number>>;
+  phases: { opening: number | null; middlegame: number | null; endgame: number | null };
+}
+
+export interface Analysis {
+  version: number;
+  preset: string;
+  depth: number;
+  headers: Record<string, string>;
+  start_fen: string;
+  opening: Opening | null;
+  positions: Position[];
+  moves: MoveInfo[];
+  summary: { white: SideSummary; black: SideSummary };
+}
+
+export interface JobStatus {
+  state: "idle" | "queued" | "running" | "done" | "error";
+  progress: number;
+  preset?: string;
+  error?: string;
+}
+
+export interface GameListItem {
+  id: string;
+  white: string;
+  black: string;
+  result: string;
+  date: string;
+  time: string;
+  event: string;
+  site: string;
+  me: Color | null;
+  plies: number;
+  analyzed: boolean;
+  accuracy?: { white: number | null; black: number | null };
+  opening?: Opening | null;
+}
+
+export interface GameDetail {
+  id: string;
+  pgn: string;
+  headers: Record<string, string>;
+  analysis: Analysis | null;
+  status: JobStatus;
+}
+
+export interface LiveEval extends Position {
+  opening: Opening | null;
+  book: boolean;
+}
+
+export interface LiveStatus {
+  engine_ok: boolean;
+  calibrated: boolean;
+  board: { left: number; top: number; width: number; height: number } | null;
+  overlay_running: boolean;
+  calibrating: boolean;
+  games_dir: string;
+  frozen: boolean;
+}

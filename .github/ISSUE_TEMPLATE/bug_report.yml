@@ -1,0 +1,39 @@
+name: Bug report
+description: Something doesn't work (recognition, overlay, analysis, …)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release (e.g. v1.0.0) or commit, exe or from source
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and display scaling
+      placeholder: Windows 11 23H2, 150 %
+  - type: input
+    id: site
+    attributes:
+      label: Website / app and board theme
+      placeholder: chess.com, "Green" board, "Neo" pieces, browser zoom 100 %
+  - type: textarea
+    id: logs
+    attributes:
+      label: log.txt and selftest.txt
+      description: From %APPDATA%\ChessTrainer (run `ChessTrainer.exe --selftest` to create selftest.txt)
+      render: text
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: For recognition problems, a screenshot of the board helps a lot.

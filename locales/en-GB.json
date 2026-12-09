@@ -1,0 +1,23 @@
+{
+  "_name": "English (UK)",
+  "_note": "Only the texts that differ from en-US; everything else falls back to en-US.",
+
+  "live.cal_cancelled": "Calibration cancelled.",
+  "live.hint_cal": "Open a game in the starting position (chess.com, lichess, …) and click ‘{button}’. The app minimises, you drag a rectangle around the board and press Enter.",
+  "live.games": "📁 Games",
+
+  "lib.stat_acc": "Avg. accuracy (last {n})",
+  "lib.analyze": "Analyse",
+
+  "import.submit": "Import & analyse",
+
+  "an.title": "Analyse game",
+  "an.start": "Start analysis",
+
+  "sum.footer": "Analysed with Stockfish, depth {n}. Accuracy uses the lichess formula.",
+
+  "set.colors": "Colours",
+  "set.general_note": "Threshold: if pieces are missed or misread, try values between 20 and 45.\nDifferent board or zoom level: click ‘Recalibrate’ in the app.",
+
+  "err.not_calibrated": "The board isn't calibrated yet.\n\nOpen a game in the starting position and click ‘Calibrate board’ in the app."
+}

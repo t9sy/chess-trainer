@@ -1,0 +1,34 @@
+import { t } from "./i18n";
+
+export interface AppConfig { engine_ok: boolean; language: string; language_setting: string }
+
+import type { GameDetail, GameListItem, JobStatus, LiveEval, LiveStatus } from "./types";
+
+async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || t("common.http_error", { status: res.status }));
+  return data as T;
+}
+
+export const api = {
+  games: () => req<GameListItem[]>("GET", "/api/games"),
+  game: (id: string) => req<GameDetail>("GET", `/api/games/${encodeURIComponent(id)}`),
+  importPgn: (pgn: string) => req<{ id: string }>("POST", "/api/games/import", { pgn }),
+  remove: (id: string) => req<{ ok: boolean }>("DELETE", `/api/games/${encodeURIComponent(id)}`),
+  analyze: (id: string, preset: string) =>
+    req<JobStatus>("POST", `/api/games/${encodeURIComponent(id)}/analyze`, { preset }),
+  status: (id: string) => req<JobStatus>("GET", `/api/games/${encodeURIComponent(id)}/status`),
+  evaluate: (fen: string, multipv = 3) => req<LiveEval>("POST", "/api/eval", { fen, multipv }),
+  config: () => req<AppConfig>("GET", "/api/config"),
+  setLanguage: (language: string) => req<AppConfig>("POST", "/api/config", { language }),
+  live: () => req<LiveStatus>("GET", "/api/live"),
+  calibrate: () => req<{ ok: boolean; error?: string }>("POST", "/api/live/calibrate"),
+  startOverlay: () => req<{ ok: boolean }>("POST", "/api/live/start"),
+  stopOverlay: () => req<{ ok: boolean }>("POST", "/api/live/stop"),
+  openGamesFolder: () => req<{ ok: boolean }>("POST", "/api/open-games-folder"),
+};
