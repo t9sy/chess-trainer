@@ -30,7 +30,7 @@ def selftest() -> int:
         print(msg, file=out, flush=True)
     try:
         import numpy, PIL, chess, mss, tkinter  # noqa: F401
-        import vision, tracker, engine, hints, overlay, settings, calibrate, recorder, server, analysis  # noqa: F401
+        import vision, tracker, engine, hints, overlay, settings, calibrate, recorder, players, server, analysis  # noqa: F401
         log("Module: ok")
         assert os.path.isfile(os.path.join(config.WEB_DIR, "index.html")), "web/dist fehlt"
         assert len(analysis.openings()) > 1000, "Eröffnungsdatenbank fehlt"

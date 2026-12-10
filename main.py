@@ -25,6 +25,7 @@ import numpy as np
 import config
 import i18n
 from i18n import t
+import players
 import winutil
 
 winutil.make_dpi_aware()   # vor allem anderen, was Fenster/Screenshots anfasst
@@ -64,6 +65,13 @@ class App:
         self.capture_ok.set()
         self.settings_win = None
 
+        # Entkoppelter Engine-Thread: Stockfish blockiert nie den Bildschirm-Scan
+        self._eng_cond = threading.Condition()
+        self._eng_job: tuple[chess.Board, bool] | None = None
+        self._eng_reconfig: dict | None = None
+        self._eng_reset_prev = False
+        self._ocr_busy = False
+
         self.root = tk.Tk()
         self.root.withdraw()
         from_app = os.environ.get("CT_FROM_APP") == "1"
@@ -72,6 +80,8 @@ class App:
         if not self.overlay.capture_safe:
             self.overlay.status(t("ov.no_capture"))
 
+        self._engine_thread = threading.Thread(target=self.engine_worker, daemon=True)
+        self._engine_thread.start()
         threading.Thread(target=self.worker, daemon=True).start()
         self.start_hotkeys()
         self.root.after(30, self.poll)
@@ -117,15 +127,106 @@ class App:
         hk.daemon = True
         hk.start()
 
-    # ---------- Hintergrund: Scannen + Analysieren ----------
+    # ---------- Engine-Thread (laeuft unabhaengig vom Scan) ----------
+    def _queue_analysis(self, board: chess.Board | None, white_bottom: bool, reset_prev: bool = False):
+        with self._eng_cond:
+            self._eng_job = (board.copy(), white_bottom) if board is not None else None
+            if reset_prev:
+                self._eng_reset_prev = True
+            self._eng_cond.notify()
+
+    def _queue_reconfigure(self, cfg: dict):
+        with self._eng_cond:
+            self._eng_reconfig = cfg
+            self._eng_reset_prev = True
+            self._eng_cond.notify()
+
+    def engine_worker(self):
+        import hints
+        prev = None            # (fen, Analysis) der zuletzt analysierten Stellung
+        try:
+            while self.running:
+                with self._eng_cond:
+                    while self.running and self._eng_job is None and self._eng_reconfig is None:
+                        self._eng_cond.wait(timeout=0.5)
+                    if not self.running:
+                        break
+                    reconfig = self._eng_reconfig
+                    self._eng_reconfig = None
+                    job = self._eng_job
+                    self._eng_job = None
+                    if self._eng_reset_prev:
+                        prev = None
+                        self._eng_reset_prev = False
+
+                if reconfig is not None:
+                    try:
+                        self.engine.apply(reconfig)
+                    except Exception as ex:
+                        self.q.put(("status", t("ov.engine_error", err=ex)))
+
+                if job is None:
+                    continue
+                board, white_bottom = job
+                analysis, grade = None, None
+                try:
+                    analysis = self.engine.analyse(board)
+                except Exception as ex:
+                    self.q.put(("status", t("ov.engine_error", err=ex)))
+                # Letzten Zug bewerten, falls er von "meiner" Seite kam und direkt aus prev folgt
+                before, move = previous_position(board)
+                if (analysis and prev and before is not None and before.fen() == prev[0]
+                        and prev[1].lines
+                        and hints.is_my_turn(before.turn, self.cfg["my_side"], white_bottom)):
+                    pa = prev[1]
+                    best = pa.lines[0].move
+                    grade = hints.grade_move(pa.cp_for(before.turn), analysis.cp_for(before.turn),
+                                             move, best, before.san(move), before.san(best))
+                prev = (board.fen(), analysis) if analysis else None
+                if not self.running:
+                    break
+                # Wenn inzwischen schon eine neuere Stellung wartet, veraltete Pfeile ueberspringen
+                with self._eng_cond:
+                    stale = self._eng_job is not None
+                if not stale:
+                    self.q.put(("analysis", analysis, grade, white_bottom))
+                    if analysis:
+                        self.q.put(("status", t("ov.status", n=analysis.depth)))
+        finally:
+            self.engine.close()
+
+    # ---------- Spielernamen asynchron lesen ----------
+    def _start_name_ocr(self, board: chess.Board, top_rgb, bot_rgb, white_bottom: bool, site: str | None):
+        if site:
+            self.recorder.set_metadata(board, site=site)
+        if top_rgb is None and bot_rgb is None:
+            return
+        self._ocr_busy = True
+
+        def run():
+            try:
+                white_name, black_name = players.read_players(top_rgb, bot_rgb, white_bottom)
+                self.recorder.set_metadata(board, white=white_name, black=black_name, site=site)
+            except Exception:
+                pass
+            finally:
+                self._ocr_busy = False
+
+        threading.Thread(target=run, daemon=True).start()
+
+    # ---------- Hintergrund: Scannen ----------
     def worker(self):
         import hints
         b = self.cfg["board"]
         region = {"left": b["left"], "top": b["top"], "width": b["width"], "height": b["height"]}
+        cx, cy = b["left"] + b["width"] // 2, b["top"] + b["height"] // 2
         start_map = chess.Board().piece_map()
         last_fen = None
-        prev = None            # (fen, Analysis) der zuletzt analysierten Stellung
+        ocr_board = None
+        ocr_attempts = 0
         with MSS() as sct:
+            bounds = sct.monitors[0] if sct.monitors else None
+            top_rect, bot_rect = players.strip_rects(b, bounds)
             while self.running:
                 t0 = time.time()
                 if os.path.exists(config.STOP_FLAG):      # "Overlay stoppen" in der App
@@ -139,22 +240,36 @@ class App:
                     if c[0] == "flip_turn":
                         self.tracker.flip_turn()
                     elif c[0] == "flip_board":
+                        self.recorder.flush()
                         self.white_bottom = not self.white_bottom
                         self.tracker.reset()
                     elif c[0] == "reset":
+                        self.recorder.flush()
                         self.tracker.reset()
                     elif c[0] == "reconfigure":
-                        try:
-                            self.engine.apply(c[1])
-                        except Exception as ex:
-                            self.q.put(("status", t("ov.engine_error", err=ex)))
-                    last_fen, prev = None, None
+                        self._queue_reconfigure(c[1])
+                    last_fen = None
+                    self._queue_analysis(None, self.white_bottom, reset_prev=True)
+
+                prev_board = self.tracker.board
+                need_strips = (
+                    not self._ocr_busy
+                    and prev_board is not None
+                    and (
+                        (ocr_board is not prev_board and len(prev_board.move_stack) >= 1)
+                        or (ocr_board is prev_board and ocr_attempts == 1
+                            and len(prev_board.move_stack) >= 4
+                            and self.recorder.needs_players(prev_board))
+                    )
+                )
 
                 if not self.overlay.capture_safe:
                     self.capture_ok.clear()
                     self.q.put(("hide",))
                     self.capture_ok.wait(0.5)
                 img = np.asarray(sct.grab(region))[..., [2, 1, 0]]
+                top_rgb = np.asarray(sct.grab(top_rect))[..., [2, 1, 0]] if (need_strips and top_rect) else None
+                bot_rgb = np.asarray(sct.grab(bot_rect))[..., [2, 1, 0]] if (need_strips and bot_rect) else None
                 if not self.overlay.capture_safe:
                     self.q.put(("unhide",))
 
@@ -167,37 +282,30 @@ class App:
                     self.tracker.reset()
 
                 board = self.tracker.update(placement)
-                import hints as _h
                 my_color = None
                 if self.cfg["my_side"] != "both":
                     my_color = next(c for c in (chess.WHITE, chess.BLACK)
-                                    if _h.is_my_turn(c, self.cfg["my_side"], self.white_bottom))
+                                    if hints.is_my_turn(c, self.cfg["my_side"], self.white_bottom))
                 saved = self.recorder.observe(board, my_color)
                 if saved:
                     self.q.put(("status", t("ov.saved", name=os.path.basename(saved))))
+
+                if board is not None and need_strips and board is prev_board:
+                    if ocr_board is not board:
+                        ocr_board = board
+                        ocr_attempts = 0
+                    ocr_attempts += 1
+                    site = winutil.detect_site(winutil.window_title_at(cx, cy))
+                    self._start_name_ocr(board, top_rgb, bot_rgb, self.white_bottom, site)
+
                 if board is not None and board.fen() != last_fen:
                     last_fen = board.fen()
-                    analysis, grade = None, None
                     if board.is_game_over():
+                        self._queue_analysis(None, self.white_bottom)
+                        self.q.put(("analysis", None, None, self.white_bottom))
                         self.q.put(("status", t("ov.game_over", result=board.result())))
                     else:
-                        try:
-                            analysis = self.engine.analyse(board)
-                        except Exception as ex:
-                            self.q.put(("status", t("ov.engine_error", err=ex)))
-                    # Letzten Zug bewerten, falls er von "meiner" Seite kam und direkt aus prev folgt
-                    before, move = previous_position(board)
-                    if (analysis and prev and before is not None and before.fen() == prev[0]
-                            and prev[1].lines
-                            and hints.is_my_turn(before.turn, self.cfg["my_side"], self.white_bottom)):
-                        pa = prev[1]
-                        best = pa.lines[0].move
-                        grade = hints.grade_move(pa.cp_for(before.turn), analysis.cp_for(before.turn),
-                                                 move, best, before.san(move), before.san(best))
-                    prev = (board.fen(), analysis) if analysis else None
-                    self.q.put(("analysis", analysis, grade, self.white_bottom))
-                    if analysis:
-                        self.q.put(("status", t("ov.status", n=analysis.depth)))
+                        self._queue_analysis(board, self.white_bottom)
                 time.sleep(max(0.0, self.cfg["scan_interval"] - (time.time() - t0)))
 
     # ---------- Tk-Thread ----------
@@ -231,11 +339,13 @@ class App:
 
     def quit(self):
         self.running = False
+        with self._eng_cond:
+            self._eng_cond.notify_all()
         try:
             self.recorder.flush()
         except Exception:
             pass
-        self.engine.close()
+        self._engine_thread.join(timeout=2.0)
         self.root.destroy()
 
     def run(self):
