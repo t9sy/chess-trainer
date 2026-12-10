@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; if ! command -v stockfish >/dev/null 2>&1 && [ ! -x /usr/games/stockfish ]; then sudo DEBIAN_FRONTEND=noninteractive apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq stockfish; fi; touch ~/.bashrc; sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; if [ -x /usr/games/stockfish ]; then grep -qxF 'export PATH=\"/usr/games:$PATH\"' ~/.bashrc || echo 'export PATH=\"/usr/games:$PATH\"' >> ~/.bashrc; grep -qxF 'export STOCKFISH=/usr/games/stockfish' ~/.bashrc || echo 'export STOCKFISH=/usr/games/stockfish' >> ~/.bashrc; fi; python3 -m pip install --no-input -r requirements-dev.txt; if command -v pyenv >/dev/null 2>&1; then pyenv rehash; fi; (cd web && npm ci --no-audit --no-fund)"
+}
