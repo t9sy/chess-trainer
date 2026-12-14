@@ -70,7 +70,7 @@
   "live.start": "▶ Spustit overlay",
   "live.calibrate_first": "Nejdřív zkalibrujte",
   "live.games": "📁 Partie",
-  "live.hint_cal": "Otevřete partii ve výchozím postavení (chess.com, lichess, …) a klikněte na „{button}“. Aplikace se minimalizuje, natáhnete obdélník kolem šachovnice a potvrdíte klávesou Enter.",
+  "live.hint_cal": "Otevřete partii ve výchozím postavení (chess.com, lichess, …) na libovolném monitoru a klikněte na „{button}“. Šachovnice se rozpozná automaticky – pouze pokud se nenajde, označíte ji ručně.",
   "live.hint_running": "Klávesy: F6 nastavení · F7 nápověda · F8 overlay zap/vyp · F9 kdo je na tahu · F10 otočit šachovnici · F11 reset · F12 konec. Partie se ukládají automaticky.",
   "live.hint_idle": "Spusťte overlay a zahrajte si partii. Potom se objeví tady v knihovně.",
   "lib.import": "＋ Importovat partii",
@@ -215,7 +215,7 @@
   "grade.inaccuracy": "Nepřesnost ?!",
   "grade.mistake": "Chyba ?",
   "grade.blunder": "Hrubá chyba ??",
-  "cal.step1": "Výchozí postavení musí být vidět!  Natáhněte obdélník kolem šachovnice  |  Esc = zrušit",
+  "cal.step1": "Výchozí postavení musí být vidět!  Natáhněte obdélník kolem šachovnice na libovolném monitoru  |  Esc = zrušit",
   "cal.step2": "Sedí mřížka?  Enter = potvrdit  |  natáhnout znovu = opravit  |  Esc = zrušit",
   "cal.no_piece": "Na jednom poli výchozího postavení nebyla rozpoznána žádná figura. Je šachovnice správně označená a je na ní výchozí postavení?",
   "err.not_calibrated": "Šachovnice ještě není zkalibrována.\n\nOtevřete partii ve výchozím postavení a v aplikaci klikněte na „Zkalibrovat šachovnici“.",
@@ -334,5 +334,7 @@
   "acc.empty_hint": "Připojte svůj účet Chess.com nebo Lichess pro automatické stahování a analýzu partií.",
   "acc.connect": "Připojit účty",
   "acc.manage": "Upravit",
-  "acc.auto_analyzing": "Auto-analýza (zbývá {n}) …"
+  "acc.auto_analyzing": "Auto-analýza (zbývá {n}) …",
+  "live.cal_auto_saved": "Šachovnice automaticky rozpoznána a zkalibrována ✓",
+  "cal.auto_not_found": "Šachovnice nebyla automaticky rozpoznána – natáhněte obdélník kolem výchozího postavení na libovolném monitoru  |  Esc = zrušit"
 }

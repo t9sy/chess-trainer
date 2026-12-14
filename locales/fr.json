@@ -70,7 +70,7 @@
   "live.start": "▶ Lancer l'overlay",
   "live.calibrate_first": "Calibrez d'abord",
   "live.games": "📁 Parties",
-  "live.hint_cal": "Ouvrez une partie en position initiale (chess.com, lichess, …) et cliquez sur « {button} ». L'appli se réduit, vous tracez un rectangle autour de l'échiquier et validez avec Entrée.",
+  "live.hint_cal": "Ouvrez une partie en position initiale (chess.com, lichess, …) sur n'importe quel écran et cliquez sur « {button} ». L'échiquier est détecté automatiquement ; sinon, vous pourrez le tracer manuellement.",
   "live.hint_running": "Raccourcis : F6 réglages · F7 indice · F8 overlay on/off · F9 trait · F10 retourner l'échiquier · F11 réinitialiser · F12 quitter. Les parties sont enregistrées automatiquement.",
   "live.hint_idle": "Lancez l'overlay et jouez votre partie. Elle apparaîtra ensuite ici dans la bibliothèque.",
   "lib.import": "＋ Importer une partie",
@@ -214,7 +214,7 @@
   "grade.inaccuracy": "Imprécis ?!",
   "grade.mistake": "Erreur ?",
   "grade.blunder": "Gaffe ??",
-  "cal.step1": "La position initiale doit être visible !  Tracez un rectangle autour de l'échiquier  |  Échap = annuler",
+  "cal.step1": "La position initiale doit être visible !  Tracez un rectangle autour de l'échiquier sur n'importe quel écran  |  Échap = annuler",
   "cal.step2": "La grille convient ?  Entrée = valider  |  retracer = corriger  |  Échap = annuler",
   "cal.no_piece": "Aucune pièce n'a été détectée sur une case de la position initiale. L'échiquier est-il bien délimité et en position initiale ?",
   "err.not_calibrated": "L'échiquier n'est pas encore calibré.\n\nOuvrez une partie en position initiale et cliquez sur « Calibrer l'échiquier » dans l'appli.",
@@ -333,5 +333,7 @@
   "acc.empty_hint": "Connectez votre compte Chess.com ou Lichess pour importer et analyser vos parties automatiquement.",
   "acc.connect": "Connecter un compte",
   "acc.manage": "Modifier",
-  "acc.auto_analyzing": "Analyse auto ({n} restantes) …"
+  "acc.auto_analyzing": "Analyse auto ({n} restantes) …",
+  "live.cal_auto_saved": "Échiquier détecté et calibré automatiquement ✓",
+  "cal.auto_not_found": "Aucun échiquier détecté automatiquement – tracez un rectangle autour de la position initiale sur n'importe quel écran  |  Échap = annuler"
 }

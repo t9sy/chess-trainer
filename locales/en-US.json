@@ -70,7 +70,7 @@
   "live.start": "▶ Start overlay",
   "live.calibrate_first": "Calibrate first",
   "live.games": "📁 Games",
-  "live.hint_cal": "Open a game in the starting position (chess.com, lichess, …) and click “{button}”. The app minimizes, you drag a rectangle around the board and press Enter.",
+  "live.hint_cal": "Open a game in the starting position (chess.com, lichess, …) on any monitor and click “{button}”. The board is detected automatically; if it isn't found, you can mark it manually.",
   "live.hint_running": "Hotkeys: F6 settings · F7 hint · F8 overlay on/off · F9 side to move · F10 flip board · F11 reset · F12 quit. Games are saved automatically.",
   "live.hint_idle": "Start the overlay and play your game. It will show up here in your library afterwards.",
   "lib.import": "＋ Import game",
@@ -213,7 +213,7 @@
   "grade.inaccuracy": "Inaccuracy ?!",
   "grade.mistake": "Mistake ?",
   "grade.blunder": "Blunder ??",
-  "cal.step1": "The starting position must be visible!  Drag a rectangle around the board  |  Esc = cancel",
+  "cal.step1": "The starting position must be visible!  Drag a rectangle around the board on any monitor  |  Esc = cancel",
   "cal.step2": "Does the grid fit?  Enter = accept  |  drag again = adjust  |  Esc = cancel",
   "cal.no_piece": "No piece was detected on a square of the starting position. Is the board marked correctly and set up in the starting position?",
   "err.not_calibrated": "The board isn't calibrated yet.\n\nOpen a game in the starting position and click “Calibrate board” in the app.",
@@ -332,5 +332,7 @@
   "acc.empty_hint": "Connect your Chess.com or Lichess account to automatically pull and analyze your games.",
   "acc.connect": "Connect accounts",
   "acc.manage": "Edit",
-  "acc.auto_analyzing": "Auto-analyzing ({n} left) …"
+  "acc.auto_analyzing": "Auto-analyzing ({n} left) …",
+  "live.cal_auto_saved": "Board automatically detected & calibrated ✓",
+  "cal.auto_not_found": "No board detected automatically – drag a rectangle around the starting position on any monitor  |  Esc = cancel"
 }

@@ -374,19 +374,35 @@ class LiveControl:
 
     def calibrate(self) -> dict:
         import launcher
+        import tempfile
         with self.lock:
             if self.calibrating:
                 return {"ok": False, "error": i18n.t("err.cal_running")}
             self.calibrating = True
         was_running = self.proc is not None and self.proc.poll() is None
+        res_path = None
         try:
             if was_running:
                 self.stop()
+            fd, res_path = tempfile.mkstemp(prefix="ct_cal_", suffix=".txt")
+            os.close(fd)
             self._hook("hide")
             time.sleep(0.7)
-            code = launcher.spawn("calibrate").wait()
-            return {"ok": code == 0}
+            code = launcher.spawn("calibrate", CT_CAL_RESULT=res_path).wait()
+            mode = ""
+            if code == 0 and res_path and os.path.exists(res_path):
+                try:
+                    with open(res_path, encoding="utf-8") as fh:
+                        mode = fh.read().strip()
+                except OSError:
+                    pass
+            return {"ok": code == 0, "auto": mode == "auto"}
         finally:
+            if res_path:
+                try:
+                    os.remove(res_path)
+                except OSError:
+                    pass
             self._hook("show")
             self.calibrating = False
 

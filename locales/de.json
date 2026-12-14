@@ -70,7 +70,7 @@
   "live.start": "▶ Overlay starten",
   "live.calibrate_first": "Erst kalibrieren",
   "live.games": "📁 Partien",
-  "live.hint_cal": "Öffne eine Partie in der Grundstellung (chess.com, lichess, …) und klicke auf „{button}“. Die App minimiert sich, du ziehst ein Rechteck ums Brett und bestätigst mit Enter.",
+  "live.hint_cal": "Öffne eine Partie in der Grundstellung (chess.com, lichess, …) auf einem beliebigen Monitor und klicke auf „{button}“. Das Brett wird automatisch erkannt – nur falls nicht, markierst du es manuell.",
   "live.hint_running": "Hotkeys: F6 Einstellungen · F7 Hinweis · F8 Overlay an/aus · F9 Zugrecht · F10 Brett drehen · F11 Reset · F12 Beenden. Partien werden automatisch gespeichert.",
   "live.hint_idle": "Starte das Overlay und spiel deine Partie. Sie erscheint danach hier in der Bibliothek.",
   "lib.import": "＋ Partie importieren",
@@ -213,7 +213,7 @@
   "grade.inaccuracy": "Ungenau ?!",
   "grade.mistake": "Fehler ?",
   "grade.blunder": "Patzer ??",
-  "cal.step1": "Grundstellung muss sichtbar sein!  Rechteck um das Brett ziehen  |  Esc = Abbrechen",
+  "cal.step1": "Grundstellung muss sichtbar sein!  Rechteck um das Brett auf einem beliebigen Monitor ziehen  |  Esc = Abbrechen",
   "cal.step2": "Raster passt?  Enter = Übernehmen  |  neu ziehen = korrigieren  |  Esc = Abbrechen",
   "cal.no_piece": "Auf einem Feld der Grundstellung wurde keine Figur erkannt. Ist das Brett richtig markiert und steht die Grundstellung?",
   "err.not_calibrated": "Das Brett ist noch nicht kalibriert.\n\nÖffne eine Partie in der Grundstellung und klicke in der App auf „Brett kalibrieren“.",
@@ -332,5 +332,7 @@
   "acc.empty_hint": "Verbinde dein Chess.com- oder Lichess-Konto, um deine Partien automatisch zu laden und zu analysieren.",
   "acc.connect": "Konten verbinden",
   "acc.manage": "Bearbeiten",
-  "acc.auto_analyzing": "Auto-Analyse ({n} offen) …"
+  "acc.auto_analyzing": "Auto-Analyse ({n} offen) …",
+  "live.cal_auto_saved": "Brett automatisch erkannt & kalibriert ✓",
+  "cal.auto_not_found": "Kein Brett automatisch erkannt – Rechteck um die Grundstellung auf einem beliebigen Monitor ziehen  |  Esc = Abbrechen"
 }

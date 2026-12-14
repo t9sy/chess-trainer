@@ -49,7 +49,14 @@ export function LiveCard({ onChange }: { onChange?: () => void }) {
         </div>
         <div className="live-actions">
           <button className="btn" disabled={!!busy || s.calibrating}
-            onClick={() => run("cal", api.calibrate, t("live.cal_saved"), t("live.cal_cancelled"))}>
+            onClick={async () => {
+              setBusy("cal"); setMsg(null);
+              try {
+                const r = await api.calibrate();
+                setMsg(r.ok ? (r.auto ? t("live.cal_auto_saved") : t("live.cal_saved")) : r.error || t("live.cal_cancelled"));
+              } catch (e) { setMsg((e as Error).message); }
+              setBusy(null); refresh(); onChange?.();
+            }}>
             {busy === "cal" || s.calibrating ? t("live.cal_running") : s.calibrated ? t("live.recalibrate") : t("live.calibrate")}
           </button>
           {s.overlay_running ? (

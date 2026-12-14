@@ -2,7 +2,7 @@
   "_name": "English (UK)",
   "_note": "Only the texts that differ from en-US; everything else falls back to en-US.",
   "live.cal_cancelled": "Calibration cancelled.",
-  "live.hint_cal": "Open a game in the starting position (chess.com, lichess, …) and click ‘{button}’. The app minimises, you drag a rectangle around the board and press Enter.",
+  "live.hint_cal": "Open a game in the starting position (chess.com, lichess, …) on any monitor and click ‘{button}’. The board is detected automatically; if it isn't found, you can mark it manually.",
   "live.games": "📁 Games",
   "lib.stat_acc": "Avg. accuracy (last {n})",
   "lib.analyze": "Analyse",

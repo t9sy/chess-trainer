@@ -91,7 +91,8 @@ def strip_rects(board: dict, bounds: dict | None = None) -> tuple[dict | None, d
         max_x = min_x + int(bounds["width"])
         max_y = min_y + int(bounds["height"])
     else:
-        min_x, min_y, max_x, max_y = 0, 0, left + width + 1000, top + height + strip_h + 1000
+        min_x, min_y = min(0, left), min(0, top - strip_h)
+        max_x, max_y = left + width + 1000, top + height + strip_h + 1000
 
     def clamp(x0: int, y0: int, x1: int, y1: int) -> dict | None:
         x0, y0 = max(min_x, x0), max(min_y, y0)

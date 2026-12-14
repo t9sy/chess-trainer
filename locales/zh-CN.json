@@ -70,7 +70,7 @@
   "live.start": "▶ 启动悬浮层",
   "live.calibrate_first": "请先校准",
   "live.games": "📁 对局",
-  "live.hint_cal": "打开一盘处于初始局面的对局（chess.com、lichess 等），然后点击“{button}”。应用会最小化，你在棋盘周围拖出一个矩形，按 Enter 确认。",
+  "live.hint_cal": "在任意显示器上打开处于初始局面的对局（chess.com、lichess 等），然后点击“{button}”。程序会自动检测棋盘；只有在未检测到时才需要手动框选。",
   "live.hint_running": "快捷键：F6 设置 · F7 提示 · F8 显示/隐藏悬浮层 · F9 轮到谁走 · F10 翻转棋盘 · F11 重置 · F12 退出。对局会自动保存。",
   "live.hint_idle": "启动悬浮层并开始对局。之后它会出现在这里的棋谱库中。",
   "lib.import": "＋ 导入对局",
@@ -210,7 +210,7 @@
   "grade.inaccuracy": "不精确 ?!",
   "grade.mistake": "错误 ?",
   "grade.blunder": "严重失误 ??",
-  "cal.step1": "必须能看到初始局面！  在棋盘周围拖出一个矩形  |  Esc = 取消",
+  "cal.step1": "必须能看到初始局面！  在任意显示器上围绕棋盘拖出一个矩形  |  Esc = 取消",
   "cal.step2": "网格对齐了吗？  Enter = 确认  |  重新拖动 = 修正  |  Esc = 取消",
   "cal.no_piece": "初始局面的某个格子上没有识别到棋子。棋盘是否框选正确，并且处于初始局面？",
   "err.not_calibrated": "棋盘尚未校准。\n\n请打开一盘处于初始局面的对局，并在应用中点击“校准棋盘”。",
@@ -329,5 +329,7 @@
   "acc.empty_hint": "绑定 Chess.com 或 Lichess 账号，即可自动拉取并分析您的所有对局。",
   "acc.connect": "绑定账号",
   "acc.manage": "编辑",
-  "acc.auto_analyzing": "后台自动分析中（剩余 {n} 局）……"
+  "acc.auto_analyzing": "后台自动分析中（剩余 {n} 局）……",
+  "live.cal_auto_saved": "已自动检测并校准棋盘 ✓",
+  "cal.auto_not_found": "未自动检测到棋盘 – 请在任意显示器上围绕初始局面拖出一个矩形  |  Esc = 取消"
 }

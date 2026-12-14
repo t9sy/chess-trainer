@@ -10,6 +10,11 @@ Versions follow `vMAJOR.MINOR.PATCH`:
 
 When releasing a new version, update `CHANGELOG.md` and `USER_AGENT` in `accounts.py`, then push a matching `vX.Y.Z` tag.
 
+## v1.1.3
+
+- Automatically detect chessboards in the starting position across all connected monitors during calibration, falling back to manual marking only if no board is found automatically
+- Full multi-monitor support for the board selector, overlay arrows, info panel, and player-name OCR across arbitrary monitor layouts (including secondary monitors with negative coordinates and mixed DPI scaling)
+
 ## v1.1.2
 
 - Connect your public **Lichess** and/or **Chess.com** account right in the library to automatically pull your recent games (with automatic deduplication, player-side detection, and an *Online* filter)

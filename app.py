@@ -66,6 +66,7 @@ def main():
     ap = argparse.ArgumentParser(prog="ChessTrainer")
     ap.add_argument("--overlay", action="store_true")
     ap.add_argument("--calibrate", action="store_true")
+    ap.add_argument("--manual", action="store_true", help="Brett manuell markieren (Auto-Erkennung ueberspringen)")
     ap.add_argument("--browser", action="store_true")
     ap.add_argument("--port", type=int, default=0)
     ap.add_argument("--selftest", action="store_true", help="prüft die exe (für den Build)")
@@ -81,7 +82,7 @@ def main():
         import winutil
         winutil.make_dpi_aware()
         import calibrate
-        sys.exit(0 if calibrate.run(config.load()) else 1)
+        sys.exit(0 if calibrate.run(config.load(), auto=not args.manual) else 1)
     else:
         import analyzer
         analyzer.main(browser=args.browser, port=args.port)

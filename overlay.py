@@ -37,7 +37,6 @@ class Overlay:
         # --- Pfeil-Fenster ---
         self.win = tk.Toplevel(root)
         self.win.overrideredirect(True)
-        self.win.geometry(f"{self.w}x{self.h}+{self.l}+{self.t}")
         self.win.configure(bg=KEY)
         self.win.attributes("-topmost", True)
         try:
@@ -47,7 +46,7 @@ class Overlay:
         self.win.attributes("-alpha", cfg["overlay_alpha"])
         self.cv = tk.Canvas(self.win, width=self.w, height=self.h, bg=KEY, highlightthickness=0)
         self.cv.pack()
-        self.win.update_idletasks()
+        winutil.set_window_rect(self.win, self.l, self.t, self.w, self.h, topmost=True, noactivate=True)
         winutil.make_click_through(self.win)
         self.capture_safe = winutil.exclude_from_capture(self.win)
 
@@ -57,7 +56,16 @@ class Overlay:
         p.attributes("-topmost", True)
         p.attributes("-alpha", 0.94)
         p.configure(bg=PBG)
-        p.geometry(f"+{self.l + self.w + 10}+{self.t}")
+        monitors = None
+        try:
+            import mss
+            _mss = getattr(mss, "MSS", None) or mss.mss
+            with _mss() as sct:
+                monitors = list(sct.monitors)
+        except Exception:
+            pass
+        px, py = winutil.panel_position(b, monitors)
+        winutil.set_window_rect(p, px, py, topmost=True, noactivate=True)
         head = tk.Frame(p, bg=PBG)
         head.pack(fill="x", padx=8, pady=(6, 0))
         self.title = tk.Label(head, text="♞ Chess Trainer", bg=PBG, fg=MUTED, font=font(9))
@@ -98,7 +106,7 @@ class Overlay:
 
     def _move(self, e):
         dx, dy = self._drag
-        self.panel.geometry(f"+{e.x_root - dx}+{e.y_root - dy}")
+        winutil.set_window_rect(self.panel, e.x_root - dx, e.y_root - dy, topmost=True, noactivate=True)
 
     # ---------- Sichtbarkeit ----------
     def _panel_should_show(self):
@@ -115,6 +123,8 @@ class Overlay:
                 w.attributes("-topmost", True)
             else:
                 w.withdraw()
+        if self.visible:
+            winutil.set_window_rect(self.win, self.l, self.t, self.w, self.h, topmost=True, noactivate=True)
 
     def hide_for_capture(self, hide: bool):
         """Nur noetig, falls Windows den Capture-Ausschluss nicht kann (aelter als Win10 2004)."""

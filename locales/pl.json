@@ -75,7 +75,7 @@
   "live.start": "▶ Uruchom nakładkę",
   "live.calibrate_first": "Najpierw skalibruj",
   "live.games": "📁 Partie",
-  "live.hint_cal": "Otwórz partię w pozycji wyjściowej (chess.com, lichess, …) i kliknij „{button}”. Aplikacja się zminimalizuje, zaznaczasz prostokąt wokół szachownicy i zatwierdzasz klawiszem Enter.",
+  "live.hint_cal": "Otwórz partię w pozycji wyjściowej (chess.com, lichess, …) na dowolnym monitorze i kliknij „{button}”. Szachownica zostanie wykryta automatycznie – dopiero jeśli jej nie znajdzie, zaznaczysz ją ręcznie.",
   "live.hint_running": "Skróty: F6 ustawienia · F7 podpowiedź · F8 nakładka wł./wył. · F9 strona na posunięciu · F10 obróć szachownicę · F11 reset · F12 zakończ. Partie zapisują się automatycznie.",
   "live.hint_idle": "Uruchom nakładkę i zagraj partię. Potem pojawi się tutaj w bibliotece.",
   "lib.import": "＋ Importuj partię",
@@ -220,7 +220,7 @@
   "grade.inaccuracy": "Niedokładność ?!",
   "grade.mistake": "Błąd ?",
   "grade.blunder": "Poważny błąd ??",
-  "cal.step1": "Pozycja wyjściowa musi być widoczna!  Zaznacz prostokąt wokół szachownicy  |  Esc = anuluj",
+  "cal.step1": "Pozycja wyjściowa musi być widoczna!  Zaznacz prostokąt wokół szachownicy na dowolnym monitorze  |  Esc = anuluj",
   "cal.step2": "Siatka pasuje?  Enter = zatwierdź  |  zaznacz ponownie = popraw  |  Esc = anuluj",
   "cal.no_piece": "Na jednym z pól pozycji wyjściowej nie rozpoznano bierki. Czy szachownica jest dobrze zaznaczona i stoi na niej pozycja wyjściowa?",
   "err.not_calibrated": "Szachownica nie jest jeszcze skalibrowana.\n\nOtwórz partię w pozycji wyjściowej i kliknij w aplikacji „Skalibruj szachownicę”.",
@@ -339,5 +339,7 @@
   "acc.empty_hint": "Połącz swoje konto Chess.com lub Lichess, aby automatycznie pobierać i analizować partie.",
   "acc.connect": "Połącz konta",
   "acc.manage": "Edytuj",
-  "acc.auto_analyzing": "Auto-analiza (pozostało {n}) …"
+  "acc.auto_analyzing": "Auto-analiza (pozostało {n}) …",
+  "live.cal_auto_saved": "Szachownica wykryta i skalibrowana automatycznie ✓",
+  "cal.auto_not_found": "Nie wykryto szachownicy automatycznie – zaznacz prostokąt wokół pozycji wyjściowej na dowolnym monitorze  |  Esc = anuluj"
 }

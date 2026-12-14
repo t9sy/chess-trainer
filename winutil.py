@@ -13,12 +13,22 @@ WS_EX_TRANSPARENT = 0x00000020
 WS_EX_TOOLWINDOW = 0x00000080
 WS_EX_NOACTIVATE = 0x08000000
 WDA_EXCLUDEFROMCAPTURE = 0x00000011
+HWND_TOPMOST = -1
+SWP_NOSIZE = 0x0001
+SWP_NOZORDER = 0x0004
+SWP_NOACTIVATE = 0x0010
 
 
 def make_dpi_aware():
-    """Damit Tk-Koordinaten = echte Bildschirmpixel (wichtig bei 125%/150% Skalierung)."""
+    """Damit Tk-Koordinaten = echte Bildschirmpixel (wichtig bei 125%/150% und Multi-Monitor)."""
     if not IS_WIN:
         return
+    try:
+        # Per-Monitor V2 (-4): exakte Pixelkoordinaten auch bei gemischter Monitor-Skalierung
+        ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
+        return
+    except Exception:
+        pass
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(2)
     except Exception:
@@ -26,6 +36,86 @@ def make_dpi_aware():
             ctypes.windll.user32.SetProcessDPIAware()
         except Exception:
             pass
+
+
+def tk_geometry(left: int, top: int, width: int | None = None, height: int | None = None) -> str:
+    """Erzeugt einen Tk-Geometrie-String (auch fuer negative Multi-Monitor-Koordinaten)."""
+    l, t = int(round(left)), int(round(top))
+    if width is not None and height is not None:
+        return f"{int(round(width))}x{int(round(height))}+{l}+{t}"
+    return f"+{l}+{t}"
+
+
+def set_window_rect(tk_window, left: int, top: int,
+                    width: int | None = None, height: int | None = None,
+                    *, topmost: bool = True, noactivate: bool = False):
+    """Positioniert ein Tk-Fenster exakt in virtuellen Bildschirmkoordinaten (auf jedem Monitor)."""
+    l, t = int(round(left)), int(round(top))
+    w = int(round(width)) if width is not None else None
+    h = int(round(height)) if height is not None else None
+    tk_window.geometry(tk_geometry(l, t, w, h))
+    if not IS_WIN:
+        return
+    try:
+        hwnd = hwnd_of(tk_window)
+        flags = 0
+        if w is None or h is None:
+            flags |= SWP_NOSIZE
+        if not topmost:
+            flags |= SWP_NOZORDER
+        if noactivate:
+            flags |= SWP_NOACTIVATE
+        insert_after = ctypes.c_void_p(HWND_TOPMOST) if topmost else ctypes.c_void_p(0)
+        ctypes.windll.user32.SetWindowPos(
+            ctypes.c_void_p(hwnd), insert_after, l, t, w or 0, h or 0, flags,
+        )
+    except Exception:
+        pass
+
+
+def monitor_for_rect(rect: dict, monitors: list[dict] | None) -> dict | None:
+    """Gibt den physischen Monitor zurueck, auf dem rect liegt (Fallback: virtueller Desktop)."""
+    if not monitors:
+        return None
+    phys = monitors[1:] if len(monitors) > 1 else monitors
+    l, t = int(rect["left"]), int(rect["top"])
+    w, h = int(rect["width"]), int(rect["height"])
+    cx, cy = l + w // 2, t + h // 2
+    for m in phys:
+        ml, mt = int(m["left"]), int(m["top"])
+        if ml <= cx < ml + int(m["width"]) and mt <= cy < mt + int(m["height"]):
+            return m
+    # Fallback: Monitor mit groesster Schnittflaeche
+    best, best_area = monitors[0], -1
+    for m in phys:
+        ml, mt = int(m["left"]), int(m["top"])
+        ix0, iy0 = max(l, ml), max(t, mt)
+        ix1, iy1 = min(l + w, ml + int(m["width"])), min(t + h, mt + int(m["height"]))
+        area = max(0, ix1 - ix0) * max(0, iy1 - iy0)
+        if area > best_area:
+            best_area, best = area, m
+    return best
+
+
+def panel_position(board: dict, monitors: list[dict] | None = None,
+                   panel_w: int = 340, panel_h: int = 180, gap: int = 10) -> tuple[int, int]:
+    """Berechnet eine sichtbare Startposition fuer das Info-Panel neben dem Brett."""
+    l, t = int(board["left"]), int(board["top"])
+    w, h = int(board["width"]), int(board["height"])
+    mon = monitor_for_rect(board, monitors)
+    if not mon:
+        return l + w + gap, t
+    ml, mt = int(mon["left"]), int(mon["top"])
+    mr, mb = ml + int(mon["width"]), mt + int(mon["height"])
+    px = l + w + gap
+    if px + panel_w > mr:
+        left_px = l - panel_w - gap
+        if left_px >= ml:
+            px = left_px
+        else:
+            px = max(ml, mr - panel_w)
+    py = max(mt, min(t, mb - panel_h))
+    return px, py
 
 
 def hwnd_of(tk_window) -> int:

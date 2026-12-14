@@ -282,7 +282,7 @@ class App:
         ocr_board = None
         ocr_attempts = 0
         with MSS() as sct:
-            bounds = sct.monitors[0] if sct.monitors else None
+            bounds = winutil.monitor_for_rect(b, sct.monitors)
             top_rect, bot_rect = players.strip_rects(b, bounds)
             while self.running:
                 t0 = time.time()
@@ -455,15 +455,16 @@ def run_overlay():
 
 def main():
     ap = argparse.ArgumentParser(description="Stockfish-Trainingsoverlay")
-    ap.add_argument("--calibrate", action="store_true", help="Brett neu markieren")
+    ap.add_argument("--calibrate", action="store_true", help="Brett neu kalibrieren (automatisch oder manuell)")
+    ap.add_argument("--manual", action="store_true", help="Automatische Bretterkennung ueberspringen")
     args = ap.parse_args()
     cfg = config.load()
 
     if args.calibrate or not cfg["board"] or not os.path.exists(config.TEMPLATES_PATH):
         import calibrate
-        print("Kalibrierung: Grundstellung auf dem Bildschirm anzeigen und Brett markieren...")
+        print("Kalibrierung: Suche Brett in Grundstellung auf allen Monitoren ...")
         time.sleep(1.5)
-        if not calibrate.run(cfg):
+        if not calibrate.run(cfg, auto=not args.manual):
             print("Kalibrierung abgebrochen.")
             return
         print(f"Gespeichert. Weiss unten: {cfg['white_bottom']}")
