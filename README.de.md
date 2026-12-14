@@ -36,7 +36,8 @@ und kostenlos.
 - Coach-Kommentare („Matt in 3 mit …“, „Der Gegner hatte gerade gepatzt – … hätte das bestraft“)
 - **Erkunden:** Figuren frei ziehen, Stockfish bewertet live
 - **Fehler üben:** Die Stellungen vor deinen Fehlern werden zu Aufgaben
-- PGN-Import von chess.com oder lichess
+- PGN-Import oder direktes Verbinden deines **Lichess**- und/oder **Chess.com**-Kontos zum automatischen Laden deiner Partien
+- **Automatische Hintergrund-Analyse:** Alle synchronisierten, aufgezeichneten und importierten Partien werden automatisch im Hintergrund analysiert und sind direkt review-bereit
 - Eröffnungsnamen aus der lichess-Eröffnungsdatenbank
 
 **Interaktive Kurse**

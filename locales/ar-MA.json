@@ -313,5 +313,22 @@
   "ov.mode.hotkey_none": "بلا زر التلميح",
   "ov.press_key": "ورّك على {key} باش تاخد تلميح",
   "ov.no_hint_key": "ختار زر ديال التلميح فالإعدادات",
-  "live.auto_saved": "البارتيات كيتسجّلو بوحدهم."
+  "live.auto_saved": "البارتيات كيتسجّلو بوحدهم.",
+  "lib.filter_online": "أونلاين",
+  "acc.btn": "الحسابات",
+  "acc.title": "حسابات Lichess و Chess.com",
+  "acc.help": "كتب السمية العمومية ديالك فـ Chess.com و/ولا Lichess. البارتيات ديالك غادي يتجبدو بوحدهم ويتحلّلو فالخلفية باش يكونو واجدين للمراجعة مباشرة.",
+  "acc.chesscom": "السمية فـ Chess.com",
+  "acc.lichess": "السمية فـ Lichess",
+  "acc.limit": "عدد البارتيات الأخيرة لكل موقع",
+  "acc.auto_analyze": "حلّل جميع البارتيات أوتوماتيكياً فالخلفية",
+  "acc.save_sync": "سجّل و زامن",
+  "acc.sync_now": "زامن دابا",
+  "acc.syncing": "كيجبد البارتيات …",
+  "acc.synced_new": "+{n} بارتية جديدة",
+  "acc.up_to_date": "كلشي محيّن",
+  "acc.empty_hint": "ربط الحساب ديالك ديال Chess.com ولا Lichess باش يتجبدو ويتحلّلو البارتيات ديالك بوحدهم.",
+  "acc.connect": "ربط الحسابات",
+  "acc.manage": "تعديل",
+  "acc.auto_analyzing": "تحليل أوتوماتيكي (باقي {n}) …"
 }

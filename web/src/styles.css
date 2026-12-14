@@ -417,3 +417,25 @@ cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, trans
 .hk-key-btn.recording { border-color: var(--green); background: #243b1c; color: #a8dc6d; font-family: inherit; }
 .hk-key-btn.none { color: var(--muted); font-weight: 500; font-family: inherit; }
 .hk-clear-btn { padding: 5px 8px; color: var(--muted); }
+
+/* ---------- Online-Konten & Auto-Analyse ---------- */
+.acc-bar {
+  margin: 12px 18px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.acc-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 280px; min-width: 0; }
+.acc-bar-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.filters-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px 12px; flex-wrap: wrap; }
+.filters-row .filters { padding: 0; }
+.auto-pill { flex: none; }
+
+.acc-modal { width: min(500px, 92vw); }
+.acc-form { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.acc-field { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 600; }
+.acc-field input, .acc-field select {
+  background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px;
+  padding: 8px 10px; font: inherit; font-weight: 400;
+}
+.acc-field input:focus, .acc-field select:focus { outline: none; border-color: var(--green); }
+.acc-check { display: flex; align-items: center; gap: 9px; font-size: 13.5px; cursor: pointer; margin-top: 2px; }
+.acc-check input { width: 16px; height: 16px; accent-color: var(--green); }

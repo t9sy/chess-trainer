@@ -82,6 +82,7 @@ export interface GameListItem {
   analyzed: boolean;
   accuracy?: { white: number | null; black: number | null };
   opening?: Opening | null;
+  status?: JobStatus;
 }
 
 export interface GameDetail {
@@ -148,4 +149,20 @@ export interface Course {
 export interface CoursesResponse {
   courses: Course[];
   completed: string[];
+}
+
+export interface SyncStatus {
+  state: "idle" | "syncing" | "done" | "error";
+  imported: number;
+  checked: number;
+  errors: Record<string, string>;
+  last_sync: string | null;
+}
+
+export interface AccountsConfig {
+  lichess_user: string;
+  chesscom_user: string;
+  sync_limit: number;
+  auto_analyze: boolean;
+  sync: SyncStatus;
 }

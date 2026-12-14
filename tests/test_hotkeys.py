@@ -45,7 +45,7 @@ def test_server_hotkeys_and_courses_api(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "GAMES_DIR", str(tmp_path / "games"))
     monkeypatch.setattr(config, "COURSES_PROGRESS_PATH", str(tmp_path / "courses_progress.json"))
 
-    srv = server.make_server(config.load(), port=0)
+    srv = server.make_server(config.load(), port=0, start_background=False)
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
     base = f"http://127.0.0.1:{srv.server_address[1]}"

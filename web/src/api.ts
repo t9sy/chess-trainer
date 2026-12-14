@@ -2,7 +2,7 @@ import { t } from "./i18n";
 
 export interface AppConfig { engine_ok: boolean; language: string; language_setting: string }
 
-import type { CoursesResponse, GameDetail, GameListItem, HotkeyMap, JobStatus, LiveEval, LiveStatus } from "./types";
+import type { AccountsConfig, CoursesResponse, GameDetail, GameListItem, HotkeyMap, JobStatus, LiveEval, LiveStatus, SyncStatus } from "./types";
 
 async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
   const res = await fetch(url, {
@@ -40,4 +40,8 @@ export const api = {
     req<{ hotkeys: HotkeyMap }>("POST", "/api/hotkeys", { hotkeys }),
   resetHotkeys: () =>
     req<{ hotkeys: HotkeyMap }>("POST", "/api/hotkeys", { reset: true }),
+  accounts: () => req<AccountsConfig>("GET", "/api/accounts"),
+  saveAccounts: (payload: { lichess_user: string; chesscom_user: string; sync_limit: number; auto_analyze: boolean; sync?: boolean }) =>
+    req<AccountsConfig>("POST", "/api/accounts", payload),
+  syncAccounts: () => req<SyncStatus>("POST", "/api/accounts/sync", {}),
 };

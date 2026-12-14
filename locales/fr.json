@@ -316,5 +316,22 @@
   "ov.mode.hotkey_none": "Aucun raccourci indice",
   "ov.press_key": "Appuyez sur {key} pour un indice",
   "ov.no_hint_key": "Définissez un raccourci d'indice dans les réglages",
-  "live.auto_saved": "Les parties sont enregistrées automatiquement."
+  "live.auto_saved": "Les parties sont enregistrées automatiquement.",
+  "lib.filter_online": "En ligne",
+  "acc.btn": "Comptes",
+  "acc.title": "Comptes Lichess & Chess.com",
+  "acc.help": "Indiquez votre pseudo public Chess.com et/ou Lichess. Vos parties récentes sont importées automatiquement et analysées en arrière-plan.",
+  "acc.chesscom": "Pseudo Chess.com",
+  "acc.lichess": "Pseudo Lichess",
+  "acc.limit": "Parties récentes par plateforme",
+  "acc.auto_analyze": "Analyser automatiquement toutes les parties en arrière-plan",
+  "acc.save_sync": "Enregistrer et synchroniser",
+  "acc.sync_now": "Synchroniser",
+  "acc.syncing": "Synchronisation …",
+  "acc.synced_new": "+{n} importées",
+  "acc.up_to_date": "À jour",
+  "acc.empty_hint": "Connectez votre compte Chess.com ou Lichess pour importer et analyser vos parties automatiquement.",
+  "acc.connect": "Connecter un compte",
+  "acc.manage": "Modifier",
+  "acc.auto_analyzing": "Analyse auto ({n} restantes) …"
 }

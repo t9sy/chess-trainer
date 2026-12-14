@@ -312,5 +312,22 @@
   "ov.mode.hotkey_none": "未设提示键",
   "ov.press_key": "按 {key} 查看提示",
   "ov.no_hint_key": "请在设置中分配提示快捷键",
-  "live.auto_saved": "对局会自动保存。"
+  "live.auto_saved": "对局会自动保存。",
+  "lib.filter_online": "在线",
+  "acc.btn": "账号",
+  "acc.title": "Lichess 与 Chess.com 账号",
+  "acc.help": "输入您的 Chess.com 和/或 Lichess 公开用户名。系统会自动拉取近期对局并在后台完成分析，随时可直接复盘。",
+  "acc.chesscom": "Chess.com 用户名",
+  "acc.lichess": "Lichess 用户名",
+  "acc.limit": "每个平台同步的近期对局数",
+  "acc.auto_analyze": "在后台自动分析所有对局",
+  "acc.save_sync": "保存并同步",
+  "acc.sync_now": "立即同步",
+  "acc.syncing": "正在同步对局……",
+  "acc.synced_new": "已同步 +{n} 局",
+  "acc.up_to_date": "已是最新",
+  "acc.empty_hint": "绑定 Chess.com 或 Lichess 账号，即可自动拉取并分析您的所有对局。",
+  "acc.connect": "绑定账号",
+  "acc.manage": "编辑",
+  "acc.auto_analyzing": "后台自动分析中（剩余 {n} 局）……"
 }

@@ -58,6 +58,10 @@ DEFAULTS = {
     "scan_interval": 0.25,
     "fg_threshold": 30,
     "language": "auto",         # "auto" = Systemsprache, sonst z. B. "de", "en-GB", "ja"
+    "lichess_user": "",
+    "chesscom_user": "",
+    "sync_limit": 50,
+    "auto_analyze": True,
     "hotkeys": {
         "settings": "<f6>",
         "reveal": "<f7>",

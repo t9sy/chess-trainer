@@ -317,5 +317,22 @@
   "ov.mode.hotkey_none": "Bez klávesy nápovědy",
   "ov.press_key": "Stiskněte {key} pro nápovědu",
   "ov.no_hint_key": "Nastavte klávesu pro nápovědu v nastavení",
-  "live.auto_saved": "Partie se ukládají automaticky."
+  "live.auto_saved": "Partie se ukládají automaticky.",
+  "lib.filter_online": "Online",
+  "acc.btn": "Účty",
+  "acc.title": "Účty Lichess a Chess.com",
+  "acc.help": "Zadejte své veřejné uživatelské jméno na Chess.com a/nebo Lichess. Vaše nedávné partie se automaticky stáhnou a zanalyzují na pozadí.",
+  "acc.chesscom": "Uživatelské jméno Chess.com",
+  "acc.lichess": "Uživatelské jméno Lichess",
+  "acc.limit": "Posledních partií na platformu",
+  "acc.auto_analyze": "Automaticky analyzovat všechny partie na pozadí",
+  "acc.save_sync": "Uložit a synchronizovat",
+  "acc.sync_now": "Synchronizovat",
+  "acc.syncing": "Synchronizace partií …",
+  "acc.synced_new": "+{n} staženo",
+  "acc.up_to_date": "Aktuální",
+  "acc.empty_hint": "Připojte svůj účet Chess.com nebo Lichess pro automatické stahování a analýzu partií.",
+  "acc.connect": "Připojit účty",
+  "acc.manage": "Upravit",
+  "acc.auto_analyzing": "Auto-analýza (zbývá {n}) …"
 }

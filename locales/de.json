@@ -315,5 +315,22 @@
   "ov.mode.hotkey_none": "Kein Hinweis-Hotkey",
   "ov.press_key": "{key} drücken für einen Hinweis",
   "ov.no_hint_key": "In den Einstellungen einen Hinweis-Hotkey festlegen",
-  "live.auto_saved": "Partien werden automatisch gespeichert."
+  "live.auto_saved": "Partien werden automatisch gespeichert.",
+  "lib.filter_online": "Online",
+  "acc.btn": "Konten",
+  "acc.title": "Lichess- & Chess.com-Konten",
+  "acc.help": "Gib deinen öffentlichen Chess.com- und/oder Lichess-Benutzernamen ein. Deine Partien werden automatisch geladen und im Hintergrund fertig analysiert.",
+  "acc.chesscom": "Chess.com-Benutzername",
+  "acc.lichess": "Lichess-Benutzername",
+  "acc.limit": "Neueste Partien pro Plattform",
+  "acc.auto_analyze": "Alle Partien automatisch im Hintergrund analysieren",
+  "acc.save_sync": "Speichern & synchronisieren",
+  "acc.sync_now": "Jetzt synchronisieren",
+  "acc.syncing": "Lade Partien …",
+  "acc.synced_new": "+{n} neu geladen",
+  "acc.up_to_date": "Aktuell",
+  "acc.empty_hint": "Verbinde dein Chess.com- oder Lichess-Konto, um deine Partien automatisch zu laden und zu analysieren.",
+  "acc.connect": "Konten verbinden",
+  "acc.manage": "Bearbeiten",
+  "acc.auto_analyzing": "Auto-Analyse ({n} offen) …"
 }

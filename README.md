@@ -39,7 +39,8 @@ and is free.
 - Coach comments ("mate in 3 with …", "your opponent had just blundered – … would have punished it")
 - **Explore:** move pieces freely, Stockfish evaluates live
 - **Practice mistakes:** the positions before your mistakes become puzzles
-- Import PGNs from chess.com or lichess
+- Import PGNs from chess.com or lichess, or connect your public **Lichess** / **Chess.com** username to pull games automatically
+- **Automatic background analysis:** all synced, recorded and imported games are automatically analyzed in the background so they are ready for review right away
 - Opening names from the lichess opening database
 
 **Interactive courses**
@@ -164,7 +165,8 @@ npm run build                        # rebuild web/dist (commit it – the exe a
 | `main.py`, `recorder.py` | Overlay loop, automatic PGN recording |
 | `analysis.py` | Game review: classification, accuracy, phases, opening names |
 | `courses.py`, `data/courses.json` | Interactive playable courses and persistent lesson progress |
-| `server.py`, `analyzer.py` | Local backend (127.0.0.1 only) and app window (pywebview / browser) |
+| `accounts.py` | Public Lichess and Chess.com account game syncing |
+| `server.py`, `analyzer.py` | Local backend (127.0.0.1 only), auto-analysis queue and app window (pywebview / browser) |
 | `web/` | UI: Vite + React + TypeScript, board by [chessground](https://github.com/lichess-org/chessground) |
 | `locales/` | Translations, shared by overlay and UI |
 | `ChessTrainer.spec`, `build.bat`, `tools/` | Packaging into one exe |

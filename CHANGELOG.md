@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.3
+
+- Connect your public **Lichess** and/or **Chess.com** account right in the library to automatically pull your recent games (with automatic deduplication, player-side detection, and an *Online* filter)
+- Automatically analyze all unanalyzed games in the background (newly synced, recorded, and existing matches) so games are ready for instant review without waiting per game, while prioritizing any game you open directly
+
 ## v1.1.1
 
 - Make all overlay hotkeys fully customizable and optional (#4):

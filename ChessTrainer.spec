@@ -9,7 +9,7 @@ if os.path.isdir("stockfish") and any(f.startswith("stockfish") for f in os.list
 else:
     print("WARNUNG: kein Stockfish im Ordner 'stockfish' - exe sucht dann zur Laufzeit danach")
 
-hiddenimports = ["hotkeys", "courses"]
+hiddenimports = ["hotkeys", "courses", "accounts"]
 if sys.platform == "win32":
     hiddenimports += ["pynput.keyboard._win32", "pynput.mouse._win32"]
 else:

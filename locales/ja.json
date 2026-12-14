@@ -312,5 +312,22 @@
   "ov.mode.hotkey_none": "ヒントキー未設定",
   "ov.press_key": "{key} キーでヒントを表示",
   "ov.no_hint_key": "設定でヒントのホットキーを割り当ててください",
-  "live.auto_saved": "対局は自動保存されます。"
+  "live.auto_saved": "対局は自動保存されます。",
+  "lib.filter_online": "オンライン",
+  "acc.btn": "アカウント",
+  "acc.title": "Lichess・Chess.com アカウント",
+  "acc.help": "Chess.com や Lichess の公開ユーザー名を入力すると、最近の対局を自動で取り込み、バックグラウンドで解析を完了させます。",
+  "acc.chesscom": "Chess.com ユーザー名",
+  "acc.lichess": "Lichess ユーザー名",
+  "acc.limit": "各サイトから取得する対局数",
+  "acc.auto_analyze": "すべての対局をバックグラウンドで自動解析する",
+  "acc.save_sync": "保存して同期",
+  "acc.sync_now": "今すぐ同期",
+  "acc.syncing": "対局を同期中…",
+  "acc.synced_new": "+{n} 局取得",
+  "acc.up_to_date": "最新です",
+  "acc.empty_hint": "Chess.com や Lichess のアカウントを連携すると、対局を自動で取り込んで解析します。",
+  "acc.connect": "アカウント連携",
+  "acc.manage": "編集",
+  "acc.auto_analyzing": "自動解析中（残り {n} 局）…"
 }

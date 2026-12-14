@@ -322,5 +322,22 @@
   "ov.mode.hotkey_none": "Brak skrótu podpowiedzi",
   "ov.press_key": "Naciśnij {key}, aby zobaczyć podpowiedź",
   "ov.no_hint_key": "Przypisz skrót podpowiedzi w ustawieniach",
-  "live.auto_saved": "Partie są zapisywane automatycznie."
+  "live.auto_saved": "Partie są zapisywane automatycznie.",
+  "lib.filter_online": "Online",
+  "acc.btn": "Konta",
+  "acc.title": "Konta Lichess i Chess.com",
+  "acc.help": "Wpisz swoją publiczną nazwę użytkownika na Chess.com i/lub Lichess. Twoje ostatnie partie zostaną automatycznie pobrane i przeanalizowane w tle.",
+  "acc.chesscom": "Nazwa użytkownika Chess.com",
+  "acc.lichess": "Nazwa użytkownika Lichess",
+  "acc.limit": "Ostatnich partii na platformę",
+  "acc.auto_analyze": "Automatycznie analizuj wszystkie partie w tle",
+  "acc.save_sync": "Zapisz i synchronizuj",
+  "acc.sync_now": "Synchronizuj",
+  "acc.syncing": "Synchronizacja partii …",
+  "acc.synced_new": "+{n} pobrano",
+  "acc.up_to_date": "Aktualne",
+  "acc.empty_hint": "Połącz swoje konto Chess.com lub Lichess, aby automatycznie pobierać i analizować partie.",
+  "acc.connect": "Połącz konta",
+  "acc.manage": "Edytuj",
+  "acc.auto_analyzing": "Auto-analiza (pozostało {n}) …"
 }

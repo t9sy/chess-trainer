@@ -315,5 +315,22 @@
   "ov.mode.hotkey_none": "No hint hotkey",
   "ov.press_key": "Press {key} for a hint",
   "ov.no_hint_key": "Assign a hint hotkey in Settings",
-  "live.auto_saved": "Games are saved automatically."
+  "live.auto_saved": "Games are saved automatically.",
+  "lib.filter_online": "Online",
+  "acc.btn": "Accounts",
+  "acc.title": "Lichess & Chess.com accounts",
+  "acc.help": "Enter your public Chess.com and/or Lichess username. Your recent games are pulled automatically and analyzed in the background so they are ready for review right away.",
+  "acc.chesscom": "Chess.com username",
+  "acc.lichess": "Lichess username",
+  "acc.limit": "Recent games per platform",
+  "acc.auto_analyze": "Automatically analyze all games in the background",
+  "acc.save_sync": "Save & sync",
+  "acc.sync_now": "Sync now",
+  "acc.syncing": "Syncing games …",
+  "acc.synced_new": "+{n} synced",
+  "acc.up_to_date": "Up to date",
+  "acc.empty_hint": "Connect your Chess.com or Lichess account to automatically pull and analyze your games.",
+  "acc.connect": "Connect accounts",
+  "acc.manage": "Edit",
+  "acc.auto_analyzing": "Auto-analyzing ({n} left) …"
 }
