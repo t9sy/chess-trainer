@@ -1,5 +1,6 @@
 """Tests fuer konfigurierbare Hotkeys (hotkeys.py + config.py)."""
 from types import SimpleNamespace
+import subprocess
 import sys
 
 import pytest
@@ -7,6 +8,16 @@ import pytest
 import config
 import hotkeys
 import i18n
+
+
+@pytest.mark.parametrize("stmt", [
+    "import hotkeys, i18n, config",
+    "import config; config.load()",
+    "import i18n, hotkeys",
+])
+def test_fresh_interpreter_import_order(stmt):
+    r = subprocess.run([sys.executable, "-c", stmt], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
 
 
 @pytest.mark.parametrize("raw,expected", [

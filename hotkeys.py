@@ -10,8 +10,6 @@ from __future__ import annotations
 import re
 import sys
 
-import i18n
-
 ACTIONS: tuple[str, ...] = (
     "settings",
     "reveal",
@@ -310,6 +308,7 @@ def from_tk_event(event) -> str | None:
 
 def summary(hk_map: dict[str, str] | None, sep: str = "  ") -> str:
     """Kompakte Statuszeile aller aktiven Hotkeys in der aktuellen Sprache."""
+    import i18n
     m = normalize_map(hk_map)
     items = [f"{format_key(m[a])} {i18n.t(f'hk.short.{a}')}" for a in ACTIONS if m.get(a)]
     return sep.join(items) if items else i18n.t("hk.none_active")
