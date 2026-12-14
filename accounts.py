@@ -57,7 +57,7 @@ def _normalize_pgn(
     variant = (game.headers.get("Variant") or "").strip().lower()
     if variant and variant not in ("standard", "chess"):
         return None
-    if next(game.mainline_moves(), None) is None:
+    if next(iter(game.mainline_moves()), None) is None:
         return None  # abgebrochene 0-Zug-Partie
 
     h = game.headers
