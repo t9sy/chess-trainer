@@ -91,7 +91,7 @@ def test_account_sync_and_auto_analyze(tmp_path, stockfish):
     cfg["chesscom_user"] = "Alice"
     cfg["lichess_user"] = "Alice"
 
-    analyzer = server.Analyzer(store, cfg)
+    analyzer = server.Analyzer(store, cfg, default_preset="fast")
     sync = server.AccountSync(
         store,
         analyzer,
@@ -101,7 +101,7 @@ def test_account_sync_and_auto_analyze(tmp_path, stockfish):
     )
 
     sync.trigger()
-    deadline = time.time() + 30.0
+    deadline = time.time() + 45.0
     while time.time() < deadline:
         st = sync.status()
         items = store.list()

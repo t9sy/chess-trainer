@@ -148,8 +148,8 @@ class Store:
 
 # ---------------------------------------------------------------- Analyse-Jobs
 class Analyzer:
-    def __init__(self, store: Store, cfg: dict):
-        self.store, self.cfg = store, cfg
+    def __init__(self, store: Store, cfg: dict, default_preset: str = "normal"):
+        self.store, self.cfg, self.default_preset = store, cfg, default_preset
         self.pending: deque[tuple[str, str]] = deque()
         self.status: dict[str, dict] = {}
         self.lock = threading.Lock()
@@ -160,7 +160,8 @@ class Analyzer:
         p = self.cfg.get("stockfish_path") or ""
         return bool(p) and os.path.isfile(p)
 
-    def submit(self, gid: str, preset: str = "normal", priority: bool = False):
+    def submit(self, gid: str, preset: str | None = None, priority: bool = False):
+        preset = preset or self.default_preset
         with self.cond:
             st = self.status.get(gid)
             if st and st["state"] == "running":
@@ -185,8 +186,9 @@ class Analyzer:
             if st and st["state"] != "running":
                 self.status.pop(gid, None)
 
-    def enqueue_unanalyzed(self, preset: str = "normal") -> int:
+    def enqueue_unanalyzed(self, preset: str | None = None) -> int:
         """Reiht alle noch nicht analysierten Partien automatisch (neueste zuerst) ein."""
+        preset = preset or self.default_preset
         if not self.cfg.get("auto_analyze", True) or not self._engine_ready():
             return 0
         added = 0
@@ -297,7 +299,7 @@ class AccountSync:
                                 self._state["imported"] = imported
                                 self._state["checked"] = checked
                             if self.cfg.get("auto_analyze", True) and self.analyzer._engine_ready():
-                                self.analyzer.submit(gid, "normal", priority=False)
+                                self.analyzer.submit(gid, priority=False)
                     except ValueError:
                         pass
             except Exception as ex:
