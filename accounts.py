@@ -13,7 +13,7 @@ from typing import Callable
 
 import chess.pgn
 
-USER_AGENT = "ChessTrainer/1.1.3 (+https://github.com/t9sy/chess-trainer)"
+USER_AGENT = "ChessTrainer/1.1.2 (+https://github.com/t9sy/chess-trainer)"
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 SAFE_ID_RE = re.compile(r"[^A-Za-z0-9_-]+")
 
