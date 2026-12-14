@@ -128,7 +128,7 @@ def is_rtl() -> bool:
     return _lang in RTL
 
 
-def t(key: str, **kw) -> str:
+def t(key: str, /, **kw) -> str:
     s = _table.get(key)
     if isinstance(s, dict):          # Pluralformen werden nur im Web gebraucht
         s = s.get("other") or next(iter(s.values()))

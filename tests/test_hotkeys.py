@@ -166,6 +166,11 @@ def test_summary_and_config_roundtrip(tmp_path, monkeypatch):
     all_off = {k: "" for k in hotkeys.ACTIONS}
     assert hotkeys.summary(all_off) == i18n.t("hk.none_active")
 
+    # {key}-Platzhalter darf nicht mit dem ersten Parameter von i18n.t kollidieren
+    assert i18n.t("set.hint.hotkey_key", key="Alt+H") == "Only on key press (Alt+H)"
+    assert i18n.t("ov.mode.hotkey_key", key="Alt+H") == "Alt+H = hint"
+    assert i18n.t("ov.press_key", key="Alt+H") == "Press Alt+H for a hint"
+
     cfg_file = tmp_path / "config.json"
     monkeypatch.setattr(config, "CONFIG_PATH", str(cfg_file))
     cfg = config.load()
