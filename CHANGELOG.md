@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.2.0
+## v1.1.1
 
 - Make all overlay hotkeys fully customizable and optional (#4):
   - New **Hotkeys** tab in the overlay Settings window and a **⌨ Hotkeys** customizer dialog in the main app's Live Trainer card (so shortcuts can also be changed before starting the overlay, e.g. on keyboards without F-keys)
