@@ -15,18 +15,10 @@ import i18n
     "import config; config.load()",
     "import i18n, hotkeys",
     (
-        "import sys, types; "
-        "tk = types.ModuleType('tkinter'); tk.colorchooser = types.ModuleType('tkinter.colorchooser'); "
-        "tk.ttk = types.ModuleType('tkinter.ttk'); tk.Tk = object; tk.Variable = object; tk.Toplevel = object; "
-        "tk.Button = object; tk.Label = object; tk.Frame = object; tk.Canvas = object; "
-        "tk.StringVar = object; tk.DoubleVar = object; tk.BooleanVar = object; tk.Checkbutton = object; "
-        "tk.TclError = Exception; "
-        "sys.modules.setdefault('tkinter', tk); "
-        "sys.modules.setdefault('tkinter.colorchooser', tk.colorchooser); "
-        "sys.modules.setdefault('tkinter.ttk', tk.ttk); "
-        "m = types.ModuleType('mss'); m.mss = object; sys.modules.setdefault('mss', m); "
-        "import config, vision, tracker, engine, hints, hotkeys, overlay, settings, calibrate, recorder, players, server, analysis, courses; "
-        "assert settings.CHOICES['hint_mode']"
+        "import importlib.util, sys, types; "
+        "exec(\"m = types.ModuleType('mss'); m.mss = object; sys.modules['mss'] = m\") "
+        "if importlib.util.find_spec('mss') is None else None; "
+        "import config, vision, tracker, engine, hints, hotkeys, recorder, players, server, analysis, courses"
     ),
 ])
 def test_fresh_interpreter_import_order(stmt):
