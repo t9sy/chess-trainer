@@ -65,7 +65,9 @@ Kalibrieren musst du nur einmal – erneut nur, wenn du Seite, Brettgröße oder
 
 ### Hotkeys (während das Overlay läuft)
 
-| Taste | Funktion |
+Alle Hotkeys lassen sich in **Einstellungen → Hotkeys** (oder vorab über **⌨ Hotkeys** in der *Live-Trainer*-Karte der App) frei umbelegen oder einzeln deaktivieren. Standardbelegung:
+
+| Standardtaste | Funktion |
 |---|---|
 | F6 | Einstellungen (oder ⚙ im Panel) |
 | F7 | Hinweis für die aktuelle Stellung (Modus „Nur auf Tastendruck“) |
@@ -86,6 +88,7 @@ Mit F6 öffnen. Änderungen wirken sofort, **Speichern** behält sie für den n�
 | Engine | Spielstärke (maximal / Elo-Begrenzung / Skill-Level), Bedenkzeit, max. Tiefe, Kandidatenzüge, CPU-Threads, Hash |
 | Hinweise | Wann Pfeile erscheinen (immer / nach meinem Zug = Trainingsmodus / auf F7 / nie), meine Seite, Verzögerung, Bewertung / Varianten / Zugbewertung anzeigen |
 | Darstellung | Pfeile, Felder oder beides, Pfeildicke, Deckkraft, Farben, Info-Panel |
+| Hotkeys | Eigene Tasten oder `Ctrl`/`Alt`/`Shift`-Kombinationen für jede Overlay-Aktion aufnehmen oder einzelne Hotkeys deaktivieren |
 | Allgemein | Sprache, Scan-Intervall, Erkennungs-Schwelle |
 
 Einstellungen, Kalibrierung, Partien und `log.txt` liegen in `%APPDATA%\ChessTrainer` und bleiben bei

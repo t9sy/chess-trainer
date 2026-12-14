@@ -58,6 +58,15 @@ DEFAULTS = {
     "scan_interval": 0.25,
     "fg_threshold": 30,
     "language": "auto",         # "auto" = Systemsprache, sonst z. B. "de", "en-GB", "ja"
+    "hotkeys": {
+        "settings": "<f6>",
+        "reveal": "<f7>",
+        "toggle": "<f8>",
+        "flip_turn": "<f9>",
+        "flip_board": "<f10>",
+        "reset": "<f11>",
+        "quit": "<f12>",
+    },
 }
 
 # Werte, deren Aenderung die Engine betrifft
@@ -65,11 +74,16 @@ ENGINE_KEYS = ("strength_mode", "elo", "skill", "think_time", "depth", "multipv"
 
 
 def load() -> dict:
+    import hotkeys
     cfg = dict(DEFAULTS)
+    cfg["arrow_colors"] = list(DEFAULTS["arrow_colors"])
+    cfg["hotkeys"] = dict(DEFAULTS["hotkeys"])
+    stored = {}
     if os.path.exists(CONFIG_PATH):
         with open(CONFIG_PATH, encoding="utf-8") as f:
             stored = json.load(f)
-        cfg.update({k: v for k, v in stored.items() if k in DEFAULTS})
+        cfg.update({k: v for k, v in stored.items() if k in DEFAULTS and k != "hotkeys"})
+    cfg["hotkeys"] = hotkeys.normalize_map(stored.get("hotkeys") if isinstance(stored, dict) else None)
     cfg["stockfish_path"] = resolve_stockfish(cfg["stockfish_path"])
     return cfg
 
@@ -85,7 +99,10 @@ def resolve_stockfish(p: str) -> str:
 
 
 def save(cfg: dict):
+    import hotkeys
     out = {k: cfg[k] for k in DEFAULTS if k in cfg}
+    if "hotkeys" in out:
+        out["hotkeys"] = hotkeys.normalize_map(out["hotkeys"])
     sf = out["stockfish_path"]
     for base in (RES_DIR, USER_DIR):   # nie temporaere exe-Pfade speichern
         if sf.startswith(base):

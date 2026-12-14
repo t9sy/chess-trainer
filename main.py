@@ -23,6 +23,7 @@ MSS = getattr(mss, "MSS", None) or mss.mss
 import numpy as np
 
 import config
+import hotkeys
 import i18n
 from i18n import t
 import players
@@ -64,6 +65,10 @@ class App:
         self.capture_ok = threading.Event()
         self.capture_ok.set()
         self.settings_win = None
+        self._hotkey_listener = None
+        self._last_depth: int | None = None
+        self._cfg_mtime = self._read_cfg_mtime()
+        self._last_mtime_check = time.time()
 
         # Entkoppelter Engine-Thread: Stockfish blockiert nie den Bildschirm-Scan
         self._eng_cond = threading.Condition()
@@ -99,33 +104,85 @@ class App:
         self.recorder.flush()   # laufende Partie mitnehmen
         launcher.spawn("ui")
 
+    @staticmethod
+    def _read_cfg_mtime() -> float:
+        try:
+            return os.path.getmtime(config.CONFIG_PATH)
+        except OSError:
+            return 0.0
+
+    def _status_text(self, depth: int) -> str:
+        return f"{t('common.depth', n=depth)}  ·  {hotkeys.summary(self.cfg.get('hotkeys'))}"
+
+    def _is_recording_hotkey(self) -> bool:
+        return self.settings_win is not None and self.settings_win.is_recording()
+
     def apply_settings(self, new: dict):
         engine_changed = any(new[k] != self.cfg.get(k) for k in config.ENGINE_KEYS)
-        if new.get("language") != self.cfg.get("language"):
+        lang_changed = new.get("language") != self.cfg.get("language")
+        hk_changed = hotkeys.normalize_map(new.get("hotkeys")) != hotkeys.normalize_map(self.cfg.get("hotkeys"))
+        if lang_changed:
             i18n.set_language(new.get("language"))
         self.cfg = dict(new)            # neue Referenz -> Worker-Thread sieht nie ein halbes Dict
+        self.cfg["hotkeys"] = hotkeys.normalize_map(new.get("hotkeys"))
+        self._cfg_mtime = self._read_cfg_mtime()
         self.overlay.apply_settings(self.cfg)
+        if hk_changed:
+            self.start_hotkeys()
+        if (hk_changed or lang_changed) and self._last_depth is not None:
+            self.overlay.status(self._status_text(self._last_depth))
         if engine_changed:
-            self.cmd.put(("reconfigure", dict(new)))
+            self.cmd.put(("reconfigure", dict(self.cfg)))
 
     # ---------- Hotkeys ----------
+    def _stop_hotkeys(self):
+        if self._hotkey_listener is not None:
+            try:
+                self._hotkey_listener.stop()
+            except Exception:
+                pass
+            self._hotkey_listener = None
+
     def start_hotkeys(self):
+        self._stop_hotkeys()
         try:
             from pynput import keyboard
         except ImportError:
             self.overlay.status(t("ov.no_hotkeys"))
             return
-        hk = keyboard.GlobalHotKeys({
-            "<f6>": lambda: self.q.put(("settings",)),
-            "<f7>": lambda: self.q.put(("reveal",)),
-            "<f8>": lambda: self.q.put(("toggle",)),
-            "<f9>": lambda: self.cmd.put(("flip_turn",)),
-            "<f10>": lambda: self.cmd.put(("flip_board",)),
-            "<f11>": lambda: self.cmd.put(("reset",)),
-            "<f12>": lambda: self.q.put(("quit",)),
-        })
+
+        def guard(fn):
+            def _run():
+                if not self._is_recording_hotkey():
+                    fn()
+            return _run
+
+        actions = {
+            "settings": guard(lambda: self.q.put(("settings",))),
+            "reveal": guard(lambda: self.q.put(("reveal",))),
+            "toggle": guard(lambda: self.q.put(("toggle",))),
+            "flip_turn": guard(lambda: self.cmd.put(("flip_turn",))),
+            "flip_board": guard(lambda: self.cmd.put(("flip_board",))),
+            "reset": guard(lambda: self.cmd.put(("reset",))),
+            "quit": guard(lambda: self.q.put(("quit",))),
+        }
+        hk_map = hotkeys.normalize_map(self.cfg.get("hotkeys"))
+        bindings: dict[str, object] = {}
+        for act, fn in actions.items():
+            spec = hk_map.get(act, "")
+            if not spec:
+                continue
+            try:
+                keyboard.HotKey.parse(spec)
+                bindings[spec] = fn
+            except Exception:
+                pass
+        if not bindings:
+            return
+        hk = keyboard.GlobalHotKeys(bindings)
         hk.daemon = True
         hk.start()
+        self._hotkey_listener = hk
 
     # ---------- Engine-Thread (laeuft unabhaengig vom Scan) ----------
     def _queue_analysis(self, board: chess.Board | None, white_bottom: bool, reset_prev: bool = False):
@@ -191,7 +248,7 @@ class App:
                 if not stale:
                     self.q.put(("analysis", analysis, grade, white_bottom))
                     if analysis:
-                        self.q.put(("status", t("ov.status", n=analysis.depth)))
+                        self.q.put(("depth_status", analysis.depth))
         finally:
             self.engine.close()
 
@@ -318,6 +375,9 @@ class App:
                     self.overlay.set_state(msg[1], msg[2], msg[3])
                 elif kind == "status":
                     self.overlay.status(msg[1])
+                elif kind == "depth_status":
+                    self._last_depth = msg[1]
+                    self.overlay.status(self._status_text(msg[1]))
                 elif kind == "toggle":
                     self.overlay.toggle()
                 elif kind == "reveal":
@@ -335,10 +395,25 @@ class App:
                     return
         except queue.Empty:
             pass
+        now = time.time()
+        if now - self._last_mtime_check >= 1.0:
+            self._last_mtime_check = now
+            mt = self._read_cfg_mtime()
+            if mt != self._cfg_mtime and not (self.settings_win is not None and self.settings_win.exists()):
+                self._cfg_mtime = mt
+                try:
+                    fresh = config.load()
+                    merged = dict(self.cfg)
+                    merged["hotkeys"] = fresh["hotkeys"]
+                    merged["language"] = fresh["language"]
+                    self.apply_settings(merged)
+                except Exception:
+                    pass
         self.root.after(30, self.poll)
 
     def quit(self):
         self.running = False
+        self._stop_hotkeys()
         with self._eng_cond:
             self._eng_cond.notify_all()
         try:

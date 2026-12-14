@@ -10,6 +10,7 @@ API:
   POST   /api/eval                  {"fen": "...", "multipv": 3}  Live-Bewertung (Erkunden)
   GET    /api/courses               Interaktive Kurse + Fortschritt
   POST   /api/courses/progress      {"lesson_id": "...", "completed": true} / {"reset": true}
+  POST   /api/hotkeys               {"hotkeys": {...}} / {"reset": true}
   GET    /api/config                Einstellungen fuers Frontend
 """
 from __future__ import annotations
@@ -35,6 +36,7 @@ import chess.pgn
 import analysis
 import config
 import courses
+import hotkeys
 import i18n
 
 WEB_DIR = config.WEB_DIR
@@ -224,6 +226,7 @@ class LiveControl:
             "calibrating": self.calibrating,
             "games_dir": config.GAMES_DIR,
             "frozen": config.FROZEN,
+            "hotkeys": cfg["hotkeys"],
         }
 
     def calibrate(self) -> dict:
@@ -362,6 +365,23 @@ class Handler(BaseHTTPRequestHandler):
                 self.cfg["language"] = lang
                 i18n.set_language(lang)
                 return self._json(self._config())
+            if p == ["api", "hotkeys"]:
+                stored = config.load()
+                if body.get("reset"):
+                    stored["hotkeys"] = dict(hotkeys.DEFAULTS)
+                else:
+                    raw = body.get("hotkeys")
+                    if not isinstance(raw, dict):
+                        return self._err("hotkeys")
+                    for k, v in raw.items():
+                        if k not in hotkeys.ACTIONS or hotkeys.normalize(v) is None:
+                            return self._err(f"hotkey:{k}")
+                    merged = dict(stored.get("hotkeys") or hotkeys.DEFAULTS)
+                    merged.update(raw)
+                    stored["hotkeys"] = hotkeys.normalize_map(merged)
+                config.save(stored)
+                self.cfg["hotkeys"] = stored["hotkeys"]
+                return self._json({"hotkeys": stored["hotkeys"]})
             if p == ["api", "courses", "progress"]:
                 try:
                     if body.get("reset"):

@@ -30,11 +30,12 @@ def selftest() -> int:
         print(msg, file=out, flush=True)
     try:
         import numpy, PIL, chess, mss, tkinter  # noqa: F401
-        import vision, tracker, engine, hints, overlay, settings, calibrate, recorder, players, server, analysis, courses  # noqa: F401
+        import vision, tracker, engine, hints, hotkeys, overlay, settings, calibrate, recorder, players, server, analysis, courses  # noqa: F401
         log("Module: ok")
         assert os.path.isfile(os.path.join(config.WEB_DIR, "index.html")), "web/dist fehlt"
         assert len(analysis.openings()) > 1000, "Eröffnungsdatenbank fehlt"
         assert len(courses.load()) >= 10, "Kursdatenbank fehlt"
+        assert hotkeys.normalize_map({"reveal": "Alt+H"})["reveal"] == "<alt>+h", "Hotkeys fehlerhaft"
         import i18n
         for code in i18n.CODES:
             assert i18n._load_file(code), f"Sprachdatei fehlt: {code}"

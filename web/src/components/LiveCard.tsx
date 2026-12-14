@@ -1,12 +1,22 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
-import type { LiveStatus } from "../types";
+import {
+   assignHotkey,
+  DEFAULT_HOTKEYS,
+  formatHotkey,
+  HOTKEY_ACTIONS,
+  hotkeyFromKeyboardEvent,
+  hotkeySummary,
+  normalizeHotkeyMap,
+} from "../hotkeys";
 import { t } from "../i18n";
+import type { HotkeyAction, HotkeyMap, LiveStatus } from "../types";
 
 export function LiveCard({ onChange }: { onChange?: () => void }) {
   const [s, setS] = useState<LiveStatus | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [showHotkeys, setShowHotkeys] = useState(false);
 
   const refresh = () => api.live().then(setS).catch(() => {});
   useEffect(() => {
@@ -52,6 +62,7 @@ export function LiveCard({ onChange }: { onChange?: () => void }) {
               {t("live.start")}
             </button>
           )}
+          <button className="btn ghost" onClick={() => setShowHotkeys(true)}>⌨ {t("set.tab.hotkeys")}</button>
           <button className="btn ghost" onClick={() => api.openGamesFolder()} title={s.games_dir}>{t("live.games")}</button>
         </div>
       </div>
@@ -59,10 +70,119 @@ export function LiveCard({ onChange }: { onChange?: () => void }) {
         {!s.calibrated
           ? t("live.hint_cal", { button: t("live.calibrate") })
           : s.overlay_running
-            ? t("live.hint_running")
+            ? `${t("set.tab.hotkeys")}: ${hotkeySummary(s.hotkeys, t)}. ${t("live.auto_saved")}`
             : t("live.hint_idle")}
       </p>
       {msg && <p className="small live-msg">{msg}</p>}
+
+      {showHotkeys && (
+        <HotkeysModal
+          initial={normalizeHotkeyMap(s.hotkeys)}
+          onClose={() => setShowHotkeys(false)}
+          onSaved={(hk) => {
+            setS((prev) => (prev ? { ...prev, hotkeys: hk } : prev));
+            setShowHotkeys(false);
+          }}
+        />
+      )}
     </section>
+  );
+}
+
+function HotkeysModal({
+  initial,
+  onClose,
+  onSaved,
+}: {
+  initial: HotkeyMap;
+  onClose: () => void;
+  onSaved: (hk: HotkeyMap) => void;
+}) {
+  const [draft, setDraft] = useState<HotkeyMap>(initial);
+  const [recording, setRecording] = useState<HotkeyAction | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!recording) return;
+    const onKey = (e: KeyboardEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const res = hotkeyFromKeyboardEvent(e);
+      if (res === null) return;
+      if (res === "CANCEL") {
+        setRecording(null);
+        return;
+      }
+      setDraft((cur) => assignHotkey(cur, recording, res));
+      setRecording(null);
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [recording]);
+
+  const save = async () => {
+    setSaving(true);
+    setErr(null);
+    try {
+      const r = await api.saveHotkeys(draft);
+      onSaved(r.hotkeys);
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+    setSaving(false);
+  };
+
+  return (
+    <div className="modal-bg" onClick={() => { if (!recording) onClose(); }}>
+      <div className="modal hk-modal" onClick={(e) => e.stopPropagation()}>
+        <h3>⌨ {t("set.tab.hotkeys")}</h3>
+        <p className="muted small">{t("hk.note")}</p>
+
+        <div className="hk-list">
+          {HOTKEY_ACTIONS.map((act) => {
+            const active = recording === act;
+            const disp = formatHotkey(draft[act]);
+            return (
+              <div className="hk-row" key={act}>
+                <span className="hk-label">{t(`hk.${act}`)}</span>
+                <div className="hk-controls">
+                  <button
+                    className={`btn small hk-key-btn ${active ? "recording" : ""} ${!disp && !active ? "none" : ""}`}
+                    onClick={() => setRecording(active ? null : act)}
+                  >
+                    {active ? t("hk.press") : disp || t("hk.none")}
+                  </button>
+                  <button
+                    className="btn small ghost hk-clear-btn"
+                    title={t("hk.clear")}
+                    disabled={!draft[act] && !active}
+                    onClick={() => {
+                      setRecording(null);
+                      setDraft((cur) => assignHotkey(cur, act, ""));
+                    }}
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {err && <p className="error small">{err}</p>}
+
+        <div className="modal-actions">
+          <button className="btn ghost" onClick={() => { setRecording(null); setDraft({ ...DEFAULT_HOTKEYS }); }}>
+            {t("set.defaults")}
+          </button>
+          <span style={{ flex: 1 }} />
+          <button className="btn" onClick={onClose}>{t("common.cancel")}</button>
+          <button className="btn primary" disabled={saving} onClick={save}>
+            {saving ? "…" : t("set.save")}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

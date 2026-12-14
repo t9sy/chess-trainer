@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+
+- Make all overlay hotkeys fully customizable and optional (#4):
+  - New **Hotkeys** tab in the overlay Settings window and a **⌨ Hotkeys** customizer dialog in the main app's Live Trainer card (so shortcuts can also be changed before starting the overlay, e.g. on keyboards without F-keys)
+  - Bind any single key or `Ctrl`/`Alt`/`Shift` combination, or click `✕` to disable any hotkey you don't want to use, with automatic duplicate conflict resolution and live reload while the overlay is running
+  - Dynamic shortcut labels across the overlay status panel, hint prompts, settings, and all 10 supported languages
+
 ## v1.1.0
 
 - Add interactive playable courses directly in the app (#3):

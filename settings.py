@@ -5,6 +5,7 @@ import tkinter as tk
 from tkinter import colorchooser, ttk
 
 import config
+import hotkeys
 import i18n
 import winutil
 from i18n import font, t
@@ -19,9 +20,18 @@ _CHOICE_KEYS = {
 }
 
 
-def choices() -> dict[str, list[tuple[str, str]]]:
+def _hint_hotkey_label(hk_map: dict[str, str] | None) -> str:
+    rev_key = hotkeys.format_key((hk_map or {}).get("reveal", hotkeys.DEFAULTS["reveal"]))
+    return t("set.hint.hotkey_key", key=rev_key) if rev_key else t("set.hint.hotkey_none")
+
+
+def choices(hk_map: dict[str, str] | None = None) -> dict[str, list[tuple[str, str]]]:
     """Auswahlwerte mit Texten in der aktuellen Sprache."""
     out = {k: [(v, t(f"{prefix}.{v}")) for v in vals] for k, (prefix, vals) in _CHOICE_KEYS.items()}
+    out["hint_mode"] = [
+        (v, _hint_hotkey_label(hk_map) if v == "hotkey" else lbl)
+        for v, lbl in out["hint_mode"]
+    ]
     out["language"] = [("auto", t("lang.auto"))] + [(c, name) for c, name, _ in i18n.LANGUAGES]
     return out
 
@@ -32,12 +42,15 @@ CHOICES = choices()
 class SettingsWindow:
     def __init__(self, root: tk.Tk, cfg: dict, on_apply, elo_range=(1320, 3190)):
         global CHOICES
-        CHOICES = choices()
+        self.hotkeys = hotkeys.normalize_map(cfg.get("hotkeys"))
+        CHOICES = choices(self.hotkeys)
         self.root, self.elo_range = root, elo_range
         self.cfg = cfg
         self.on_apply = on_apply
         self.vars: dict[str, tk.Variable] = {}
         self.colors = list(cfg["arrow_colors"])
+        self._recording_action: str | None = None
+        self.hk_btns: dict[str, tk.Button] = {}
 
         w = self.win = tk.Toplevel(root)
         w.title(t("set.title"))
@@ -45,11 +58,14 @@ class SettingsWindow:
         w.attributes("-topmost", True)
         w.resizable(False, False)
         w.protocol("WM_DELETE_WINDOW", self.close)
+        w.bind("<KeyPress>", self._on_key_press)
         self._style()
 
         nb = ttk.Notebook(w)
         nb.pack(fill="both", expand=True, padx=10, pady=(10, 0))
-        eng, hint, look, gen = (self._tab(nb, t(f"set.tab.{k}")) for k in ("engine", "hints", "look", "general"))
+        eng, hint, look, hk_tab, gen = (
+            self._tab(nb, t(f"set.tab.{k}")) for k in ("engine", "hints", "look", "hotkeys", "general")
+        )
 
         # ---------- Engine ----------
         self._combo(eng, "strength_mode", t("set.strength_mode"), self._update_states)
@@ -63,7 +79,7 @@ class SettingsWindow:
         self._note(eng, t("set.engine_note"))
 
         # ---------- Hinweise ----------
-        self._combo(hint, "hint_mode", t("set.hint_mode"), self._update_states)
+        self.hint_mode_cmb = self._combo(hint, "hint_mode", t("set.hint_mode"), self._update_states)
         self._combo(hint, "my_side", t("set.my_side"))
         self.delay_scale = self._scale(hint, "hint_delay", t("set.delay"), 0, 30, 0.5, float)
         self._check(hint, "show_eval", t("set.show_eval"))
@@ -84,11 +100,29 @@ class SettingsWindow:
             b.pack(side="left", padx=2)
             self.color_btns.append(b)
 
+        # ---------- Hotkeys ----------
+        for act in hotkeys.ACTIONS:
+            r = self._row(hk_tab, t(f"hk.{act}"))
+            btn = tk.Button(
+                r, text="", width=22, relief="flat", bg="#2b2d31", fg=FG,
+                activebackground="#3a3c42", activeforeground=FG, font=font(10),
+                command=lambda a=act: self._toggle_record(a),
+            )
+            btn.pack(side="left", padx=(0, 4))
+            self.hk_btns[act] = btn
+            clr = tk.Button(
+                r, text="✕", width=3, relief="flat", bg="#2b2d31", fg=MUTED,
+                activebackground="#3a3c42", activeforeground=FG, font=font(9),
+                command=lambda a=act: self._clear_hotkey(a),
+            )
+            clr.pack(side="left")
+        self._note(hk_tab, t("hk.note"))
+
         # ---------- Allgemein ----------
         self._combo(gen, "language", "🌐 " + t("lang.label"), self._language_changed)
         self._scale(gen, "scan_interval", t("set.scan_interval"), 0.1, 2.0, 0.05, float)
         self._scale(gen, "fg_threshold", t("set.threshold"), 10, 60, 1, int)
-        self._note(gen, t("set.general_note") + "\n\n" + t("set.hotkeys"))
+        self.gen_note_lbl = self._note(gen, self._general_note_text())
 
         # ---------- Buttons ----------
         bar = tk.Frame(w, bg=BG)
@@ -99,10 +133,66 @@ class SettingsWindow:
         self.saved_lbl = tk.Label(bar, text="", bg=BG, fg=MUTED, font=font(9))
         self.saved_lbl.pack(side="right", padx=6)
 
+        self._refresh_hotkey_ui()
         self._update_states()
         w.update_idletasks()
         winutil.exclude_from_capture(w)
         w.focus_force()
+
+    def _general_note_text(self) -> str:
+        return f"{t('set.general_note')}\n\n{t('set.tab.hotkeys')}: {hotkeys.summary(self.hotkeys, sep=' · ')}"
+
+    # ---------- Hotkey-Aufnahme ----------
+    def _toggle_record(self, action: str):
+        if self._recording_action == action:
+            self._recording_action = None
+        else:
+            self._recording_action = action
+            self.win.focus_force()
+        self._refresh_hotkey_ui()
+
+    def _clear_hotkey(self, action: str):
+        self._recording_action = None
+        self.hotkeys = hotkeys.assign(self.hotkeys, action, "")
+        self._refresh_hotkey_ui()
+        self._live()
+
+    def _on_key_press(self, event):
+        if not self._recording_action:
+            return None
+        spec = hotkeys.from_tk_event(event)
+        if spec is None:
+            return "break"
+        if spec == "CANCEL":
+            self._recording_action = None
+            self._refresh_hotkey_ui()
+            return "break"
+        self.hotkeys = hotkeys.assign(self.hotkeys, self._recording_action, spec)
+        self._recording_action = None
+        self._refresh_hotkey_ui()
+        self._live()
+        return "break"
+
+    def _refresh_hotkey_ui(self):
+        global CHOICES
+        cur_hint_mode = self._value("hint_mode") if "hint_mode" in self.vars else self.cfg["hint_mode"]
+        CHOICES = choices(self.hotkeys)
+        if hasattr(self, "hint_mode_cmb"):
+            opts = CHOICES["hint_mode"]
+            self.hint_mode_cmb.config(values=[lbl for _, lbl in opts])
+            self.vars["hint_mode"].set(dict(opts).get(cur_hint_mode, opts[0][1]))
+        for act, btn in self.hk_btns.items():
+            if self._recording_action == act:
+                btn.config(text=t("hk.press"), bg="#1f3a28", fg=ACC)
+            else:
+                disp = hotkeys.format_key(self.hotkeys.get(act, ""))
+                btn.config(
+                    text=disp if disp else t("hk.none"),
+                    bg="#2b2d31",
+                    fg=FG if disp else MUTED,
+                )
+        if hasattr(self, "gen_note_lbl"):
+            self.gen_note_lbl.config(text=self._general_note_text())
 
     # ---------- Bausteine ----------
     def _style(self):
@@ -188,9 +278,10 @@ class SettingsWindow:
 
     def _note(self, parent, text):
         rtl = i18n.is_rtl()
-        tk.Label(parent, text=text, bg=BG, fg=MUTED, justify="right" if rtl else "left", font=font(9),
-                 wraplength=620).grid(row=self._grid_row(parent), column=0, columnspan=2,
-                                      sticky="e" if rtl else "w", pady=(10, 0))
+        lbl = tk.Label(parent, text=text, bg=BG, fg=MUTED, justify="right" if rtl else "left", font=font(9),
+                       wraplength=620)
+        lbl.grid(row=self._grid_row(parent), column=0, columnspan=2, sticky="e" if rtl else "w", pady=(10, 0))
+        return lbl
 
     def _button(self, parent, text, cmd, primary=False):
         return tk.Button(parent, text=text, command=cmd, relief="flat", padx=12, pady=4,
@@ -232,6 +323,7 @@ class SettingsWindow:
         for k in self.vars:
             new[k] = self._value(k)
         new["arrow_colors"] = list(self.colors)
+        new["hotkeys"] = dict(self.hotkeys)
         return new
 
     def _live(self):
@@ -239,12 +331,17 @@ class SettingsWindow:
         self.on_apply(self.collect())
 
     def save(self):
+        self._recording_action = None
+        self._refresh_hotkey_ui()
         new = self.collect()
         self.on_apply(new)
         config.save(new)
         self.saved_lbl.config(text=t("set.saved"))
 
     def defaults(self):
+        self._recording_action = None
+        self.hotkeys = dict(hotkeys.DEFAULTS)
+        self._refresh_hotkey_ui()
         for k, var in self.vars.items():
             if k == "language":
                 continue                  # Sprache bleibt beim Zuruecksetzen erhalten
@@ -275,7 +372,13 @@ class SettingsWindow:
         self.replaced_by = again
 
     def close(self):
+        self._recording_action = None
         self.win.destroy()
+
+    def is_recording(self) -> bool:
+        if getattr(self, "replaced_by", None) is not None:
+            return self.replaced_by.is_recording()
+        return self._recording_action is not None and self.exists()
 
     def exists(self) -> bool:
         if getattr(self, "replaced_by", None) is not None:

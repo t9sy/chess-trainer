@@ -2,7 +2,7 @@ import { t } from "./i18n";
 
 export interface AppConfig { engine_ok: boolean; language: string; language_setting: string }
 
-import type { CoursesResponse, GameDetail, GameListItem, JobStatus, LiveEval, LiveStatus } from "./types";
+import type { CoursesResponse, GameDetail, GameListItem, HotkeyMap, JobStatus, LiveEval, LiveStatus } from "./types";
 
 async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
   const res = await fetch(url, {
@@ -36,4 +36,8 @@ export const api = {
     req<{ completed: string[] }>("POST", "/api/courses/progress", { lesson_id, completed }),
   resetCourseProgress: (course_id?: string) =>
     req<{ completed: string[] }>("POST", "/api/courses/progress", { reset: true, course_id }),
+  saveHotkeys: (hotkeys: Partial<HotkeyMap>) =>
+    req<{ hotkeys: HotkeyMap }>("POST", "/api/hotkeys", { hotkeys }),
+  resetHotkeys: () =>
+    req<{ hotkeys: HotkeyMap }>("POST", "/api/hotkeys", { reset: true }),
 };

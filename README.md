@@ -73,7 +73,9 @@ You only need to calibrate once – again only if you change the site, board siz
 
 ### Hotkeys (while the overlay runs)
 
-| Key | Action |
+All hotkeys can be customized or disabled in **Settings → Hotkeys** (or via **⌨ Hotkeys** in the app's *Live trainer* card before starting the overlay). Defaults:
+
+| Default key | Action |
 |---|---|
 | F6 | Settings (or ⚙ in the panel) |
 | F7 | Show a hint for the current position (mode "only on key press") |
@@ -94,6 +96,7 @@ Open with F6. Changes apply immediately; **Save** keeps them for the next start.
 | Engine | Playing strength (maximum / Elo limit / skill level), thinking time, max. depth, candidate moves, CPU threads, hash |
 | Hints | When arrows appear (always / after my move = training mode / on F7 / never), my side, delay, show evaluation / lines / move rating |
 | Appearance | Arrows, highlighted squares or both, arrow width, opacity, colors, info panel |
+| Hotkeys | Click-to-record custom keys or `Ctrl`/`Alt`/`Shift` combinations for every overlay action, or disable individual hotkeys |
 | General | Language, scan interval, detection threshold |
 
 Settings, calibration, games and `log.txt` live in `%APPDATA%\ChessTrainer` and survive updates of the exe.
@@ -157,7 +160,7 @@ npm run build                        # rebuild web/dist (commit it – the exe a
 | `vision.py`, `imgops.py` | Piece recognition: per-square background estimate, silhouettes, template matching |
 | `tracker.py` | Explains each new position by 1–2 legal moves → side to move, castling, en passant |
 | `engine.py`, `hints.py` | Stockfish (full strength + strength-limited instance), move rating |
-| `overlay.py`, `settings.py`, `calibrate.py`, `winutil.py` | Tk overlay (click-through, excluded from screen capture), settings window, calibration |
+| `overlay.py`, `settings.py`, `hotkeys.py`, `calibrate.py`, `winutil.py` | Tk overlay (click-through, excluded from screen capture), settings window, custom hotkeys, calibration |
 | `main.py`, `recorder.py` | Overlay loop, automatic PGN recording |
 | `analysis.py` | Game review: classification, accuracy, phases, opening names |
 | `courses.py`, `data/courses.json` | Interactive playable courses and persistent lesson progress |

@@ -292,7 +292,7 @@ cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, trans
 /* Rechts-nach-links (Darija): Brett, Züge, Graph und Navigation bleiben links-nach-rechts */
 [dir="rtl"] .board-col, [dir="rtl"] .movelist, [dir="rtl"] .navbar, [dir="rtl"] .evalgraph,
 [dir="rtl"] .el-line, [dir="rtl"] .var-moves, [dir="rtl"] .progress, [dir="rtl"] .sum-num,
-[dir="rtl"] .promo-picker, [dir="rtl"] code { direction: ltr; }
+[dir="rtl"] .promo-picker, [dir="rtl"] .hk-key-btn, [dir="rtl"] code { direction: ltr; }
 [dir="rtl"] .el-line { text-align: left; }
 [dir="rtl"] .pacc, [dir="rtl"] .ap-val, [dir="rtl"] .stat-val, [dir="rtl"] .acc-badge, [dir="rtl"] .evalbar-text { direction: ltr; unicode-bidi: isolate; }
 
@@ -403,3 +403,17 @@ cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, trans
   font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px;
   background: var(--panel2); color: #8ab8e3; flex: none;
 }
+
+/* ---------- Hotkeys-Modal ---------- */
+.hk-modal { width: min(520px, 92vw); }
+.hk-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.hk-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px;
+}
+.hk-label { font-weight: 600; font-size: 13.5px; }
+.hk-controls { display: flex; align-items: center; gap: 6px; }
+.hk-key-btn { min-width: 155px; font-weight: 700; text-align: center; font-family: Consolas, "Segoe UI", monospace; }
+.hk-key-btn.recording { border-color: var(--green); background: #243b1c; color: #a8dc6d; font-family: inherit; }
+.hk-key-btn.none { color: var(--muted); font-weight: 500; font-family: inherit; }
+.hk-clear-btn { padding: 5px 8px; color: var(--muted); }

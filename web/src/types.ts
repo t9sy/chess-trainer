@@ -97,6 +97,17 @@ export interface LiveEval extends Position {
   book: boolean;
 }
 
+export type HotkeyAction =
+  | "settings"
+  | "reveal"
+  | "toggle"
+  | "flip_turn"
+  | "flip_board"
+  | "reset"
+  | "quit";
+
+export type HotkeyMap = Record<HotkeyAction, string>;
+
 export interface LiveStatus {
   engine_ok: boolean;
   calibrated: boolean;
@@ -105,6 +116,7 @@ export interface LiveStatus {
   calibrating: boolean;
   games_dir: string;
   frozen: boolean;
+  hotkeys?: HotkeyMap;
 }
 
 export type LocalizedText = { en: string; de?: string; [k: string]: string | undefined };

@@ -8,6 +8,7 @@ import tkinter as tk
 import chess
 
 import hints
+import hotkeys
 import i18n
 from i18n import fig, font, t
 import winutil
@@ -126,7 +127,13 @@ class Overlay:
         self.cfg = cfg
         self.win.attributes("-alpha", cfg["overlay_alpha"])
         mode = cfg["hint_mode"]
-        mode_txt = "" if mode == "always" else t(f"ov.mode.{mode}")
+        if mode == "always":
+            mode_txt = ""
+        elif mode == "hotkey":
+            rev_key = hotkeys.format_key(cfg.get("hotkeys", {}).get("reveal"))
+            mode_txt = t("ov.mode.hotkey_key", key=rev_key) if rev_key else t("ov.mode.hotkey_none")
+        else:
+            mode_txt = t(f"ov.mode.{mode}")
         if cfg["strength_mode"] == "elo":
             mode_txt = f"Elo {cfg['elo']}  " + mode_txt
         elif cfg["strength_mode"] == "skill":
@@ -227,7 +234,8 @@ class Overlay:
         if waiting > 0:
             sugg = t("ov.hint_in", n=math.ceil(waiting))
         elif cfg["hint_mode"] == "hotkey" and mine and not arrows:
-            sugg = t("ov.press_f7")
+            rev_key = hotkeys.format_key(cfg.get("hotkeys", {}).get("reveal"))
+            sugg = t("ov.press_key", key=rev_key) if rev_key else t("ov.no_hint_key")
         elif a.suggestion is not None and arrows and cfg["hint_mode"] != "after_move":
             sugg = t("ov.suggestion", strength=a.strength_text, move=fig(a.suggestion_san))
         self.sugg_lbl.config(text=sugg)
