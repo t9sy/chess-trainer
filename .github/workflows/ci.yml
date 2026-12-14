@@ -22,7 +22,16 @@ jobs:
       - name: Tests
         env:
           STOCKFISH: /usr/games/stockfish
-        run: pytest -q tests
+        run: |
+          set +e
+          out=$(pytest -q --tb=short tests 2>&1)
+          code=$?
+          echo "$out"
+          if [ $code -ne 0 ]; then
+            summary=$(printf '%s\n' "$out" | tail -n 30 | tr '\n' '|' | sed 's/|/ | /g')
+            echo "::error title=pytest::$summary"
+            exit $code
+          fi
 
   web:
     runs-on: ubuntu-latest
