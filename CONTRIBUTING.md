@@ -35,4 +35,5 @@ cd web && npm ci && npm run build
 - The UI build output `web/dist` is committed so the exe and `start.bat` work without Node – rebuild and
   commit it when you change anything in `web/src` or `locales/`.
 - CI runs the Python tests (with Stockfish) and the UI build on every push and pull request.
+- See [Versioning in CHANGELOG.md](CHANGELOG.md#versioning) for how release version numbers are assigned.
 - By contributing you agree that your contribution is licensed under GPL-3.0-or-later.

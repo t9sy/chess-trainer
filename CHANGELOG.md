@@ -1,5 +1,15 @@
 # Changelog
 
+## Versioning
+
+Versions follow `vMAJOR.MINOR.PATCH`:
+
+- **Major (`X.0.0`):** Non-revertable and breaking changes.
+- **Minor (`1.X.0`):** Big updates and major feature additions.
+- **Patch (`1.1.X`):** Bug fixes, small features, and maintenance.
+
+When releasing a new version, update `CHANGELOG.md` and `USER_AGENT` in `accounts.py`, then push a matching `vX.Y.Z` tag.
+
 ## v1.1.2
 
 - Connect your public **Lichess** and/or **Chess.com** account right in the library to automatically pull your recent games (with automatic deduplication, player-side detection, and an *Online* filter)
