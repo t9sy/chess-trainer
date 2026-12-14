@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0
+
+- Add interactive playable courses directly in the app (#3):
+  - 12 courses with 48 interactive lessons covering **En Passant**, **Castling & Promotion** (including knight underpromotion), **Forks & Double Attacks**, **Pins & Skewers**, **Discovered Attacks & Deflection**, **Classic Mating Patterns**, and forced **Mate in 1 through Mate in 9** (including Réti's double check, Anderssen's Immortal & Evergreen games, Lasker–Thomas Mate in 8, and Steinitz–Bardeleben Mate in 9)
+  - Animated setup moves, automatic opponent responses for multi-move sequences, two-stage hints, pawn promotion picker, keyboard shortcuts, and persistent local lesson progress
+  - Full UI and course catalog translations across all 10 supported languages
+
 ## v1.0.1
 
 - Fix single games being split into multiple recordings during piece drags, sliding animations, move-history browsing, or fast premoves (#1)

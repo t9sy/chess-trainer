@@ -292,6 +292,114 @@ cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, trans
 /* Rechts-nach-links (Darija): Brett, Züge, Graph und Navigation bleiben links-nach-rechts */
 [dir="rtl"] .board-col, [dir="rtl"] .movelist, [dir="rtl"] .navbar, [dir="rtl"] .evalgraph,
 [dir="rtl"] .el-line, [dir="rtl"] .var-moves, [dir="rtl"] .progress, [dir="rtl"] .sum-num,
-[dir="rtl"] code { direction: ltr; }
+[dir="rtl"] .promo-picker, [dir="rtl"] code { direction: ltr; }
 [dir="rtl"] .el-line { text-align: left; }
 [dir="rtl"] .pacc, [dir="rtl"] .ap-val, [dir="rtl"] .stat-val, [dir="rtl"] .acc-badge, [dir="rtl"] .evalbar-text { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- Topbar Navigation ---------- */
+.brand-nav { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 0; }
+.brand-nav .brand { flex: none; }
+.topnav { display: flex; gap: 4px; background: var(--bg); padding: 3px; border-radius: 9px; border: 1px solid var(--line); }
+.nav-tab {
+  background: none; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  color: var(--muted); font-weight: 600; font-size: 13.5px; transition: background .12s, color .12s;
+}
+.nav-tab:hover { color: var(--fg); }
+.nav-tab.active { background: var(--panel2); color: var(--fg); }
+
+/* ---------- Bauernumwandlung (Board-Auswahl) ---------- */
+.promo-backdrop {
+  position: absolute; inset: 0; z-index: 6; background: #0008;
+  display: flex; align-items: center; justify-content: center;
+}
+.promo-picker {
+  display: flex; gap: 8px; padding: 10px 12px; border-radius: 12px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 28px #000a;
+}
+.promo-btn {
+  width: 60px; height: 60px; font-size: 38px; line-height: 1;
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 9px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: transform .1s, background .12s, border-color .12s;
+}
+.promo-btn:hover { background: #3f3c36; border-color: var(--green); transform: translateY(-2px); }
+
+/* ---------- Kurse-Katalog ---------- */
+.courses-hero {
+  margin: 18px 18px 0; background: linear-gradient(135deg, #253447, #262421 62%);
+  border: 1px solid #3c5470; border-radius: 12px; padding: 16px 18px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.courses-hero h2 { margin: 0 0 6px; font-size: 19px; }
+.courses-hero p { margin: 0; }
+.ch-main { flex: 1 1 320px; min-width: 0; }
+.ch-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.course-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px; padding: 0 18px;
+}
+.course-card {
+  display: flex; flex-direction: column; text-align: left; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 15px 16px; cursor: pointer; transition: border-color .14s, transform .12s, background .14s;
+}
+.course-card:hover { border-color: var(--green); background: #2b2926; transform: translateY(-2px); }
+.course-card.done { border-color: #4f702b; }
+.cc-top { display: flex; align-items: center; gap: 8px; }
+.cc-icon { font-size: 22px; line-height: 1; }
+.cc-title { font-size: 16px; font-weight: 700; }
+.cc-desc { margin: 0; line-height: 1.45; flex: 1; }
+.cc-foot { display: flex; align-items: center; gap: 10px; margin-top: 4px; width: 100%; }
+.cc-bar { flex: 1; height: 7px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+.cc-bar-fill { height: 100%; background: var(--green); transition: width .25s; }
+
+.diff-pill {
+  border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 600;
+}
+.diff-pill.beginner { background: #7fb43f26; color: #9ad35a; }
+.diff-pill.intermediate { background: #5a8fc026; color: #8ab8e3; }
+.diff-pill.advanced { background: #e89b2d26; color: #f5b95b; }
+.diff-pill.master { background: #c56cf026; color: #dda0ff; }
+
+/* ---------- Kurs-Player ---------- */
+.playerbar.course-bar { padding-left: 0; }
+.course-coach.solved { border-color: #7fb43f88; }
+.course-coach.wrong { border-color: #e2392d88; }
+.course-feedback { margin-top: 10px; }
+.course-hint {
+  margin-top: 10px; padding: 9px 11px; border-radius: 8px;
+  background: #5a8fc01c; border: 1px solid #5a8fc044; font-size: 13.5px; line-height: 1.45;
+}
+.course-sol { margin-top: 6px; font-weight: 700; color: #9ad35a; }
+.course-complete {
+  padding: 10px 12px; border-radius: 9px; background: #7fb43f24; border: 1px solid #7fb43f66;
+  color: #bfe88e; font-size: 14px; text-align: center;
+}
+.course-moves {
+  background: var(--bg2); border-radius: 9px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 6px; flex: none;
+}
+.lesson-list {
+  flex: 1; overflow-y: auto; min-height: 90px; background: var(--bg2);
+  border-radius: 9px; padding: 6px; display: flex; flex-direction: column; gap: 3px;
+}
+.ll-head { display: flex; justify-content: space-between; padding: 2px 6px 6px; font-weight: 600; }
+.ll-item {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  background: none; border: 1px solid transparent; border-radius: 7px;
+  padding: 6px 8px; cursor: pointer; font-size: 13.5px;
+}
+.ll-item:hover { background: var(--panel2); }
+.ll-item.active { background: #3f5c24; border-color: #6b963d; }
+.ll-check {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; background: var(--panel2); color: var(--muted);
+}
+.ll-item.done .ll-check { background: var(--green); color: #fff; }
+.ll-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ll-tag {
+  font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px;
+  background: var(--panel2); color: #8ab8e3; flex: none;
+}

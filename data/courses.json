@@ -1,0 +1,1170 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "id": "en-passant",
+      "category": "basics",
+      "difficulty": "beginner",
+      "icon": "♟",
+      "title_key": "course.en_passant.title",
+      "desc_key": "course.en_passant.desc",
+      "lessons": [
+        {
+          "id": "ep-1",
+          "title": {
+            "en": "The Basic Capture",
+            "de": "Schlagen im Vorbeigehen"
+          },
+          "intro": {
+            "en": "Black just advanced the d-pawn two squares from d7 to d5, passing right beside your pawn on e5. Capture it en passant!",
+            "de": "Schwarz hat gerade den d-Bauern zwei Felder von d7 nach d5 gezogen – direkt an deinem Bauern auf e5 vorbei. Schlage ihn en passant!"
+          },
+          "hint": {
+            "en": "Move your e5 pawn diagonally to the empty square d6 that Black's pawn skipped over.",
+            "de": "Ziehe deinen Bauern von e5 schräg auf das leere Feld d6, das der schwarze Bauer übersprungen hat."
+          },
+          "explanation": {
+            "en": "Well done! En passant lets your 5th-rank pawn capture an adjacent enemy pawn that just moved two squares, as if it had only moved one square.",
+            "de": "Sehr gut! Mit En Passant darf ein Bauer auf der 5. Reihe einen benachbarten gegnerischen Bauern schlagen, der gerade einen Doppelschritt gemacht hat – so als wäre er nur ein Feld gezogen."
+          },
+          "fen": "4k3/pppppppp/8/4P3/8/8/PPPP1PPP/4K3 b - - 0 1",
+          "setup_move": "d7d5",
+          "moves": ["e5d6"]
+        },
+        {
+          "id": "ep-2",
+          "title": {
+            "en": "En Passant as Black",
+            "de": "En Passant mit Schwarz"
+          },
+          "intro": {
+            "en": "En passant works from Black's 4th rank too! White just pushed c2-c4 past your pawn on d4. You only get ONE turn to capture en passant.",
+            "de": "En Passant funktioniert natürlich auch für Schwarz auf der 4. Reihe! Weiß zog gerade c2-c4 an deinem Bauern auf d4 vorbei. Du hast nur genau diesen einen Zug Zeit."
+          },
+          "hint": {
+            "en": "Capture with your d4 pawn onto c3.",
+            "de": "Schlage mit deinem Bauern von d4 auf das Feld c3."
+          },
+          "explanation": {
+            "en": "Correct! Remember: if you play any other move first, you lose the right to capture en passant.",
+            "de": "Richtig! Merke dir: Wenn du zuerst einen anderen Zug spielst, verfällt das Recht auf En Passant sofort."
+          },
+          "fen": "4k3/ppp2ppp/8/8/3p4/8/PPPPPPPP/4K3 w - - 0 1",
+          "setup_move": "c2c4",
+          "moves": ["d4c3"]
+        },
+        {
+          "id": "ep-3",
+          "title": {
+            "en": "Stop the Escaping Pawn",
+            "de": "Den Freibauern stoppen"
+          },
+          "intro": {
+            "en": "Black tries to sneak past your a5 pawn with b7-b5 to block your advance. Use en passant to clear the way and create a winning passed pawn!",
+            "de": "Schwarz versucht, mit b7-b5 an deinem a5-Bauern vorbeizuschlüpfen. Schlage en passant, um den Weg für deinen Freibauern freizuräumen!"
+          },
+          "hint": {
+            "en": "Your pawn on a5 can capture the b5 pawn en passant on b6.",
+            "de": "Dein Bauer auf a5 kann den Bauern auf b5 en passant auf b6 schlagen."
+          },
+          "explanation": {
+            "en": "Nice! After axb6, White has an unstoppable passed pawn racing toward promotion.",
+            "de": "Stark! Nach axb6 hat Weiß einen unaufhaltsamen Freibauern auf dem Weg zur Umwandlung."
+          },
+          "fen": "8/1p3k2/8/P7/8/8/8/4K3 b - - 0 1",
+          "setup_move": "b7b5",
+          "moves": ["a5b6"]
+        },
+        {
+          "id": "ep-4",
+          "title": {
+            "en": "En Passant Checkmate!",
+            "de": "En-Passant-Schachmatt!"
+          },
+          "intro": {
+            "en": "The rarest checkmate in chess! Black just pushed g7-g5 to escape the mating net. Punish it immediately with an en passant checkmate.",
+            "de": "Das seltenste Schachmatt im Schach! Schwarz hat gerade g7-g5 gezogen. Bestrafe diesen Zug sofort mit einem En-Passant-Matt."
+          },
+          "hint": {
+            "en": "Capture the g5 pawn en passant with your h5 pawn – it delivers checkmate!",
+            "de": "Schlage den g5-Bauern en passant mit deinem h5-Bauern – das ist direkt Schachmatt!"
+          },
+          "explanation": {
+            "en": "hxg6# – an en passant checkmate! Capturing on g6 opens the h-file for the rook while the pawn itself attacks the king.",
+            "de": "hxg6# – ein En-Passant-Matt! Der Zug öffnet gleichzeitig die h-Linie und setzt den schwarzen König schachmatt."
+          },
+          "fen": "8/R5p1/7k/5P1P/5PP1/8/8/4K2R b - - 0 1",
+          "setup_move": "g7g5",
+          "moves": ["h5g6"],
+          "mate_in": 1
+        }
+      ]
+    },
+    {
+      "id": "special-moves",
+      "category": "basics",
+      "difficulty": "beginner",
+      "icon": "🏰",
+      "title_key": "course.special_moves.title",
+      "desc_key": "course.special_moves.desc",
+      "lessons": [
+        {
+          "id": "sm-1",
+          "title": {
+            "en": "Castle Kingside to Safety",
+            "de": "Kurze Rochade in Sicherheit"
+          },
+          "intro": {
+            "en": "Your king is still in the center while Black's rook is ready to attack the e-file. Castle kingside (O-O) to tuck your king away and activate your rook!",
+            "de": "Dein König steht noch in der Mitte, während der schwarze Turm die e-Linie bedroht. Rochiere kurz (0-0), um deinen König zu sichern und den Turm ins Spiel zu bringen!"
+          },
+          "hint": {
+            "en": "Move the white king two squares to the right (e1 to g1) to castle kingside.",
+            "de": "Ziehe den weißen König zwei Felder nach rechts (e1 nach g1), um kurz zu rochieren."
+          },
+          "explanation": {
+            "en": "Great! Castling moves your king to safety and brings your rook to f1 in a single turn.",
+            "de": "Super! Mit der Rochade bringst du in einem einzigen Zug deinen König in Sicherheit und deinen Turm ins Spiel."
+          },
+          "fen": "r2qr1k1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQ - 0 7",
+          "moves": ["e1g1"]
+        },
+        {
+          "id": "sm-2",
+          "title": {
+            "en": "Queenside Castling Checkmate!",
+            "de": "Lange Rochade mit Matt!"
+          },
+          "intro": {
+            "en": "You can even deliver checkmate by castling! Move your king two squares toward the queenside rook to trap the black king.",
+            "de": "Sogar mit einer Rochade kann man Schachmatt setzen! Rochiere lang, damit dein Turm auf d1 das entscheidende Matt gibt."
+          },
+          "hint": {
+            "en": "Castle queenside (e1 to c1) so the rook lands on d1 with checkmate!",
+            "de": "Rochiere lang (e1 nach c1), sodass der Turm auf d1 landet und Matt setzt!"
+          },
+          "explanation": {
+            "en": "O-O-O#! The rook swings from a1 to d1, delivering checkmate along the d-file.",
+            "de": "0-0-0#! Der Turm schwingt von a1 auf die d-Linie und setzt den König direkt matt."
+          },
+          "fen": "2rkr3/2p1p3/8/8/8/8/8/R3K3 w Q - 0 1",
+          "moves": ["e1c1"],
+          "mate_in": 1
+        },
+        {
+          "id": "sm-3",
+          "title": {
+            "en": "Promote to a Queen",
+            "de": "Umwandlung zur Dame"
+          },
+          "intro": {
+            "en": "When a pawn reaches the last rank, it promotes into a Queen, Rook, Bishop, or Knight. Push your pawn and promote to a Queen for immediate checkmate!",
+            "de": "Erreicht ein Bauer die letzte Reihe, wandelt er sich um. Ziehe deinen Bauern vor und verwandle ihn in eine Dame zum direkten Matt!"
+          },
+          "hint": {
+            "en": "Advance the pawn from e7 to e8 and choose the Queen.",
+            "de": "Ziehe den Bauern von e7 nach e8 und wähle die Dame."
+          },
+          "explanation": {
+            "en": "e8=Q# delivers checkmate on the back rank! Most of the time, promoting to a Queen is the strongest choice.",
+            "de": "e8=D# setzt direkt auf der Grundreihe matt! Meistens ist die Dame die stärkste Umwandlung."
+          },
+          "fen": "6k1/4Pppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+          "moves": ["e7e8q"],
+          "mate_in": 1
+        },
+        {
+          "id": "sm-4",
+          "title": {
+            "en": "Underpromotion to a Knight!",
+            "de": "Unterverwandlung zum Springer!"
+          },
+          "intro": {
+            "en": "Don't blindly promote to a Queen! Here a Queen promotion would fail, whereas underpromoting to a Knight delivers an instant fork of King and Queen.",
+            "de": "Nicht immer ist die Dame am besten! Hier gewinnst du die schwarze Dame nur durch eine Unterverwandlung zum Springer mit König-Dame-Gabel."
+          },
+          "hint": {
+            "en": "Push e7-e8 and promote to a Knight (N) to fork the king on g7 and queen on c7!",
+            "de": "Ziehe e7-e8 und wähle den Springer (S), um König auf g7 und Dame auf c7 gleichzeitig anzugreifen!"
+          },
+          "explanation": {
+            "en": "Brilliant underpromotion! e8=N+ forks Black's King and Queen, winning the Queen on the next move.",
+            "de": "Starke Unterverwandlung! e8=S+ gabelt König und Dame und gewinnt die schwarze Dame im nächsten Zug."
+          },
+          "fen": "8/2q1P1k1/8/8/8/8/6PP/6K1 w - - 0 1",
+          "moves": ["e7e8n", "g7f7", "e8c7"]
+        }
+      ]
+    },
+    {
+      "id": "forks",
+      "category": "tactics",
+      "difficulty": "beginner",
+      "icon": "⚔",
+      "title_key": "course.forks.title",
+      "desc_key": "course.forks.desc",
+      "lessons": [
+        {
+          "id": "fk-1",
+          "title": {
+            "en": "The Royal Knight Fork",
+            "de": "Die königliche Springergabel"
+          },
+          "intro": {
+            "en": "A fork attacks two or more enemy pieces at once. Knights are masters of the fork because they jump over pieces and attack in an L-shape. Fork Black's King and Queen!",
+            "de": "Eine Gabel greift zwei oder mehr Figuren gleichzeitig an. Springer sind Meister darin. Gable den schwarzen König und die Dame!"
+          },
+          "hint": {
+            "en": "Jump your knight from d5 to c7 to attack both the king on e8 and the queen on a8.",
+            "de": "Springe mit dem Springer von d5 nach c7 – so greifst du König (e8) und Dame (a8) gleichzeitig an."
+          },
+          "explanation": {
+            "en": "Nc7+ forks the King and Queen! Because Black must save the King, you win the Queen for free.",
+            "de": "Sc7+ gabelt König und Dame! Da Schwarz zuerst den König retten muss, gewinnst du die Dame."
+          },
+          "fen": "q3k3/ppp2ppp/8/3N4/8/8/PPP2PPP/4K3 w - - 0 1",
+          "moves": ["d5c7", "e8d7", "c7a8"]
+        },
+        {
+          "id": "fk-2",
+          "title": {
+            "en": "The Family Fork",
+            "de": "Die Familiengabel"
+          },
+          "intro": {
+            "en": "A 'Family Fork' hits the King, Queen, and Rook all at the same time! Find the devastating knight jump for Black.",
+            "de": "Eine Familiengabel greift König, Dame und Turm gleichzeitig an! Finde den vernichtenden Springerzug für Schwarz."
+          },
+          "hint": {
+            "en": "Look at the c2 square – your knight on d4 can leap there with check!",
+            "de": "Schau dir das Feld c2 an – dein Springer von d4 kann dort mit Schach hineinspringen!"
+          },
+          "explanation": {
+            "en": "Nc2+! King, Queen on e3, and Rook on a1 are all attacked at once. White must move the King, and Black takes the Queen.",
+            "de": "Sc2+! König, Dame (e3) und Turm (a1) hängen gleichzeitig. Schwarz gewinnt mühelos die Dame."
+          },
+          "fen": "6k1/ppp2ppp/8/8/3n4/4Q3/PPP2PPP/R3K3 b - - 0 1",
+          "moves": ["d4c2", "e1d2", "c2e3"]
+        },
+        {
+          "id": "fk-3",
+          "title": {
+            "en": "The Pawn Fork",
+            "de": "Die Bauerngabel"
+          },
+          "intro": {
+            "en": "Even the humblest piece can fork! Advance a pawn to attack two black minor pieces at once and win a piece.",
+            "de": "Auch ein einfacher Bauer kann gabeln! Schiebe einen Bauern vor, um zwei schwarze Leichtfiguren gleichzeitig anzugreifen."
+          },
+          "hint": {
+            "en": "Push the d-pawn to d5, attacking both the bishop on c6 and the knight on e6.",
+            "de": "Ziehe den d-Bauern nach d5 – er greift gleichzeitig Läufer (c6) und Springer (e6) an."
+          },
+          "explanation": {
+            "en": "d5! Black can only save one of the two pieces, so White wins a full piece with a simple pawn push.",
+            "de": "d5! Schwarz kann nur eine der beiden Figuren retten, und Weiß gewinnt eine ganze Figur."
+          },
+          "fen": "4k3/ppp2ppp/2b1n3/8/2PP4/8/PP3PPP/4K3 w - - 0 1",
+          "moves": ["d4d5", "c6d7", "d5e6"]
+        },
+        {
+          "id": "fk-4",
+          "title": {
+            "en": "The Queen Fork",
+            "de": "Die Damengabel"
+          },
+          "intro": {
+            "en": "The Queen's long-range power makes her deadly for forks across the entire board. Give check while attacking Black's undefended rook!",
+            "de": "Dank ihrer großen Reichweite kann die Dame über das ganze Brett gabeln. Gib Schach und greife gleichzeitig den ungedeckten schwarzen Turm an!"
+          },
+          "hint": {
+            "en": "Move your queen to a4 to check the king on e8 and attack the undefended rook on h4 at the same time!",
+            "de": "Ziehe deine Dame nach a4 – sie gibt Schach auf e8 und greift gleichzeitig den Turm auf h4 an!"
+          },
+          "explanation": {
+            "en": "Qa4+! Checking the king along the diagonal while eyeing the undefended rook on h4 wins the rook immediately.",
+            "de": "Da4+! Das Schach auf der Diagonale zwingt den König weg, und der ungedeckte Turm auf h4 fällt."
+          },
+          "fen": "4k3/ppp2ppp/8/8/7r/8/PP3PPP/3QK3 w - - 0 1",
+          "moves": ["d1a4", "e8d8", "a4h4"]
+        },
+        {
+          "id": "fk-5",
+          "title": {
+            "en": "Decoy into a Fork",
+            "de": "Hinlenkung in eine Gabel"
+          },
+          "intro": {
+            "en": "Sometimes the fork isn't there yet – you have to create it! Lure the black king onto a square where your knight can fork King and Queen.",
+            "de": "Manchmal steht der König noch ein Feld falsch – dann lockst du ihn einfach hin! Opfere den Turm, um eine tödliche Springergabel zu erzwingen."
+          },
+          "hint": {
+            "en": "Sacrifice your rook with Rh8+ to pull the king onto h8, then fork with the knight on f7!",
+            "de": "Opfere den Turm mit Th8+, um den König auf h8 zu ziehen, und gable dann mit dem Springer auf f7!"
+          },
+          "explanation": {
+            "en": "1. Rh8+ Kxh8 2. Nf7+! A classic two-move combination: decoy followed by a royal fork winning the Queen.",
+            "de": "1. Th8+ Kxh8 2. Sf7+! Eine klassische Kombination: Erst Hinlenkung, dann die königliche Gabel auf die Dame."
+          },
+          "fen": "3q2k1/5pp1/8/4N3/8/8/5PP1/6KR w - - 0 1",
+          "moves": ["h1h8", "g8h8", "e5f7", "h8g8", "f7d8"]
+        }
+      ]
+    },
+    {
+      "id": "pins-skewers",
+      "category": "tactics",
+      "difficulty": "beginner",
+      "icon": "📌",
+      "title_key": "course.pins_skewers.title",
+      "desc_key": "course.pins_skewers.desc",
+      "lessons": [
+        {
+          "id": "ps-1",
+          "title": {
+            "en": "The Absolute Pin",
+            "de": "Die echte Fesselung"
+          },
+          "intro": {
+            "en": "An absolute pin traps a piece in front of its own King so it legally cannot move. Pin Black's queen to the king and win it!",
+            "de": "Bei einer echten Fesselung steht eine Figur vor dem eigenen König und darf sich nicht wegbewegen. Fessle die schwarze Dame an den König!"
+          },
+          "hint": {
+            "en": "Place your bishop on a4 to pin the queen on d7 to the king on e8.",
+            "de": "Stelle deinen Läufer nach a4, um die Dame auf d7 an den König auf e8 zu fesseln."
+          },
+          "explanation": {
+            "en": "Ba4! Black's Queen is pinned to the King and has no escape – it can only trade itself for your Bishop.",
+            "de": "La4! Die schwarze Dame ist an den König gefesselt und geht verloren."
+          },
+          "fen": "4k3/3q1ppp/8/8/8/8/5PPP/R2B2K1 w - - 0 1",
+          "moves": ["d1a4", "d7a4", "a1a4"]
+        },
+        {
+          "id": "ps-2",
+          "title": {
+            "en": "Pile Up on the Pinned Piece",
+            "de": "Druck auf die gefesselte Figur"
+          },
+          "intro": {
+            "en": "PP on the PP – Put Pressure on the Pinned Piece! Black's knight on e7 is pinned to the king by your rook. Attack it with a pawn to win it!",
+            "de": "Greife gefesselte Figuren an – am besten mit einem Bauern! Der schwarze Springer auf e7 ist an den König gefesselt. Greife ihn an!"
+          },
+          "hint": {
+            "en": "Advance your d-pawn to d6, attacking the pinned knight on e7.",
+            "de": "Ziehe deinen d-Bauern nach d6, um den gefesselten Springer auf e7 anzugreifen."
+          },
+          "explanation": {
+            "en": "d6! Because the knight cannot move without exposing the king to check, it is completely lost.",
+            "de": "d6! Da der Springer nicht wegziehen darf, ohne den König ins Schach zu stellen, ist er verloren."
+          },
+          "fen": "4k3/4nppp/8/3P4/8/8/5PPP/4R1K1 w - - 0 1",
+          "moves": ["d5d6", "e8d7", "d6e7"]
+        },
+        {
+          "id": "ps-3",
+          "title": {
+            "en": "The Royal Skewer",
+            "de": "Der königliche Spieß"
+          },
+          "intro": {
+            "en": "A skewer is the reverse of a pin: you attack the more valuable piece (the King!) in front, forcing it to move and expose the piece behind it.",
+            "de": "Ein Spieß ist das Gegenstück zur Fesselung: Du greifst die wertvollere Figur (den König!) vorne an, damit sie ausweichen muss und die Figur dahinter fällt."
+          },
+          "hint": {
+            "en": "Check the king along the diagonal with Bb5+ to skewer the queen on e8!",
+            "de": "Gib mit Lb5+ Schach auf der Diagonale und spieße die schwarze Dame auf e8 auf!"
+          },
+          "explanation": {
+            "en": "Bb5+! The King must step out of check, leaving the Queen on e8 defenseless.",
+            "de": "Lb5+! Der König muss aus dem Schach ziehen und lässt die Dame auf e8 im Stich."
+          },
+          "fen": "4q3/3k4/8/8/2B5/8/5PPP/6K1 w - - 0 1",
+          "moves": ["c4b5", "d7c7", "b5e8"]
+        },
+        {
+          "id": "ps-4",
+          "title": {
+            "en": "Back-Rank Rook Skewer",
+            "de": "Turmspieß auf der Grundreihe"
+          },
+          "intro": {
+            "en": "Endgame skewers win games every day! Use your rook to check Black's king on the 8th rank and win the rook on the far side.",
+            "de": "Turmspieße entscheiden unzählige Endspiele! Gib mit deinem Turm Schach auf der 8. Reihe und gewinne den Turm auf der anderen Seite."
+          },
+          "hint": {
+            "en": "Move your rook to a8 to check the king on d8 and skewer the rook on h8.",
+            "de": "Ziehe deinen Turm nach a8 – Schach dem König auf d8 und Spieß auf den Turm auf h8!"
+          },
+          "explanation": {
+            "en": "Ra8+! Black's king has to move off the 8th rank and White captures the rook on h8.",
+            "de": "Ta8+! Der schwarze König muss die 8. Reihe verlassen, und Weiß schlägt den Turm auf h8."
+          },
+          "fen": "3k3r/8/8/8/8/8/5PPP/R5K1 w - - 0 1",
+          "moves": ["a1a8", "d8d7", "a8h8"]
+        }
+      ]
+    },
+    {
+      "id": "discovered-attacks",
+      "category": "tactics",
+      "difficulty": "intermediate",
+      "icon": "⚡",
+      "title_key": "course.discovered_attacks.title",
+      "desc_key": "course.discovered_attacks.desc",
+      "lessons": [
+        {
+          "id": "da-1",
+          "title": {
+            "en": "Discovered Check Wins the Queen",
+            "de": "Abzugsschach gewinnt die Dame"
+          },
+          "intro": {
+            "en": "Your bishop sits between your rook on e1 and Black's king on e8. Move the bishop to unleash a discovered check while capturing Black's queen!",
+            "de": "Dein Läufer steht zwischen deinem Turm auf e1 und dem schwarzen König auf e8. Ziehe den Läufer weg, um ein Abzugsschach zu geben und die Dame zu gewinnen!"
+          },
+          "hint": {
+            "en": "Capture the undefended queen on b8 with your bishop on e5 – your rook simultaneously gives check!",
+            "de": "Schlage mit dem Läufer auf e5 die schwarze Dame auf b8 – gleichzeitig gibt dein Turm auf e1 Schach!"
+          },
+          "explanation": {
+            "en": "Bxb8+! The bishop takes the Queen while uncovering check from the rook on e1.",
+            "de": "Lxb8+! Der Läufer schlägt die Dame, und gleichzeitig deckt er das Schach des Turms auf e1 auf."
+          },
+          "fen": "1q2k3/pp3ppp/8/4B3/8/8/PPP2PPP/4R1K1 w - - 0 1",
+          "moves": ["e5b8"]
+        },
+        {
+          "id": "da-2",
+          "title": {
+            "en": "Double Check Checkmate",
+            "de": "Doppelschach-Matt"
+          },
+          "intro": {
+            "en": "A double check is the deadliest form of discovered attack: two pieces give check at once, so the opponent CANNOT block or capture – only move the king!",
+            "de": "Ein Doppelschach ist die gefährlichste Form des Abzugsangriffs: Zwei Figuren geben gleichzeitig Schach, sodass der Gegner weder dazwischenziehen noch schlagen kann!"
+          },
+          "hint": {
+            "en": "Move your knight from h6 to f7 – both your knight and your rook on h1 give check at the exact same time!",
+            "de": "Springe mit dem Springer von h6 nach f7 – gleichzeitig gibt dein Turm auf h1 Schach!"
+          },
+          "explanation": {
+            "en": "Nf7# is a double check from both the Knight and the Rook – Black's King has zero escape squares!",
+            "de": "Sf7# ist ein Doppelschach von Springer und Turm zugleich – der schwarze König hat kein einziges Fluchtfeld!"
+          },
+          "fen": "6rk/6p1/6PN/8/8/8/6P1/6KR w - - 0 1",
+          "moves": ["h6f7"],
+          "mate_in": 1
+        },
+        {
+          "id": "da-3",
+          "title": {
+            "en": "Deflection",
+            "de": "Ablenkung"
+          },
+          "intro": {
+            "en": "Black's queen on c7 is overworked: it is the ONLY piece guarding the back-rank square d8. Deflect it away to deliver checkmate!",
+            "de": "Die schwarze Dame auf c7 ist überlastet: Sie allein deckt das Mattfeld d8. Lenke sie ab, um Grundreihenmatt zu setzen!"
+          },
+          "hint": {
+            "en": "Sacrifice your queen by capturing on c7 (Qxc7)! Black's rook must recapture, leaving d8 undefended.",
+            "de": "Opfere deine Dame auf c7 (Dxc7)! Der schwarze Turm muss zurückschlagen und gibt das Mattfeld d8 frei."
+          },
+          "explanation": {
+            "en": "1. Qxc7! Black's rook is forced to capture Rxc7, abandoning the back rank and allowing 2. Rd8#!",
+            "de": "1. Dxc7! Der schwarze Turm muss auf c7 zurückschlagen, verlässt die Grundreihe und erlaubt 2. Td8#!"
+          },
+          "fen": "2r3k1/2q2ppp/8/8/8/2Q5/5PPP/3R2K1 w - - 0 1",
+          "moves": ["c3c7", "c8c7", "d1d8"],
+          "mate_in": 2
+        },
+        {
+          "id": "da-4",
+          "title": {
+            "en": "Removing the Defender",
+            "de": "Beseitigung des Verteidigers"
+          },
+          "intro": {
+            "en": "Black's knight on f6 is the sole defender of the h7 square. Eliminate the defender so your queen can invade with checkmate!",
+            "de": "Der schwarze Springer auf f6 ist der einzige Verteidiger des Feldes h7. Beseitige den Verteidiger, damit deine Dame mattsetzen kann!"
+          },
+          "hint": {
+            "en": "Capture the knight on f6 with your rook! If Black recaptures with the g7 pawn, Qxh7# is checkmate.",
+            "de": "Schlage den Springer auf f6 mit deinem Turm! Nach gxf6 folgt Dxh7#."
+          },
+          "explanation": {
+            "en": "1. Rxf6! Removing the defending knight leaves h7 completely helpless against Qxh7#.",
+            "de": "1. Txf6! Nach dem Entfernen des Verteidigers ist h7 gegen Dxh7# völlig schutzlos."
+          },
+          "fen": "5rk1/5ppp/5n2/8/8/3B1R1Q/5PPP/6K1 w - - 0 1",
+          "moves": ["f3f6", "g7f6", "h3h7"],
+          "mate_in": 2
+        }
+      ]
+    },
+    {
+      "id": "mating-patterns",
+      "category": "patterns",
+      "difficulty": "intermediate",
+      "icon": "👑",
+      "title_key": "course.mating_patterns.title",
+      "desc_key": "course.mating_patterns.desc",
+      "lessons": [
+        {
+          "id": "mp-1",
+          "title": {
+            "en": "Back-Rank Mate",
+            "de": "Grundreihenmatt"
+          },
+          "intro": {
+            "en": "When a castled king is trapped behind its own pawns with no 'luft' (escape square), a rook or queen on the back rank delivers instant mate.",
+            "de": "Steht der rochierte König ohne Luftloch hinter seinen eigenen Bauern, setzt ein Turm auf der Grundreihe sofort schachmatt."
+          },
+          "hint": {
+            "en": "Bring your rook all the way to e8!",
+            "de": "Ziehe deinen Turm bis ganz nach e8!"
+          },
+          "explanation": {
+            "en": "Re8#! Always watch out for back-rank weaknesses – both to attack your opponent and to create an escape square for your own king.",
+            "de": "Te8#! Achte in deinen Partien immer auf Grundreihenschwächen – sowohl im Angriff als auch für die eigene Sicherheit."
+          },
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+          "moves": ["e1e8"],
+          "mate_in": 1
+        },
+        {
+          "id": "mp-2",
+          "title": {
+            "en": "Arabian Mate",
+            "de": "Arabisches Matt"
+          },
+          "intro": {
+            "en": "One of the oldest checkmate patterns in history: a Rook and Knight team up to trap the enemy king in the corner. The knight guards the rook and covers the diagonal escape.",
+            "de": "Eines der ältesten Mattbilder der Schachgeschichte: Turm und Springer arbeiten perfekt zusammen, um den König in der Ecke mattzusetzen."
+          },
+          "hint": {
+            "en": "Deliver checkmate with your rook on h7, protected by the knight on f6!",
+            "de": "Setze mit deinem Turm auf h7 matt – dein Springer auf f6 deckt ihn und nimmt dem König das Feld g8!"
+          },
+          "explanation": {
+            "en": "Rh7#! The knight on f6 simultaneously protects the rook on h7 and controls g8.",
+            "de": "Th7#! Der Springer auf f6 deckt gleichzeitig den Turm auf h7 und kontrolliert das Fluchtfeld g8."
+          },
+          "fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+          "moves": ["a7h7"],
+          "mate_in": 1
+        },
+        {
+          "id": "mp-3",
+          "title": {
+            "en": "Anastasia's Mate",
+            "de": "Anastasias Matt"
+          },
+          "intro": {
+            "en": "Your knight on e7 already seals off g8 and g6. Sacrifice your queen on h7 to open the h-file for a decisive rook checkmate!",
+            "de": "Dein Springer auf e7 sperrt bereits g8 und g6 ab. Opfere deine Dame auf h7, um die h-Linie für das tödliche Turmmatt zu öffnen!"
+          },
+          "hint": {
+            "en": "Start with Qxh7+! After Black is forced to capture Kxh7, slide your rook to h3.",
+            "de": "Beginne mit Dxh7+! Nach dem erzwungenen Kxh7 setzt dein Turm auf h3 schachmatt."
+          },
+          "explanation": {
+            "en": "1. Qxh7+ Kxh7 2. Rh3#! Classic Anastasia's Mate: the knight traps the king on the edge while the rook delivers the final blow.",
+            "de": "1. Dxh7+ Kxh7 2. Th3#! Klassisches Anastasias Matt: Der Springer sperrt die Fluchtfelder ab und der Turm gibt Matt."
+          },
+          "fen": "5r1k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1",
+          "moves": ["h5h7", "h8h7", "d3h3"],
+          "mate_in": 2
+        },
+        {
+          "id": "mp-4",
+          "title": {
+            "en": "The Opera Mate (Morphy, 1858)",
+            "de": "Das Opernmatt (Morphy, 1858)"
+          },
+          "intro": {
+            "en": "Paul Morphy's most famous combination, played in a Paris opera box! Sacrifice your queen to clear the way for a Rook + Bishop checkmate.",
+            "de": "Paul Morphys berühmteste Kombination aus der Pariser Oper! Opfere die Dame, um das klassische Turm-Läufer-Matt vorzubereiten."
+          },
+          "hint": {
+            "en": "Sacrifice the queen with Qb8+! After Nxb8, your rook lands on d8 with checkmate.",
+            "de": "Opfere die Dame mit Db8+! Nach Sxb8 setzt dein Turm auf d8 schachmatt."
+          },
+          "explanation": {
+            "en": "1. Qb8+! Nxb8 2. Rd8#! The bishop on g5 protects the rook and seals off the king's escape.",
+            "de": "1. Db8+! Sxb8 2. Td8#! Der Läufer auf g5 deckt den Turm und macht die Flucht unmöglich."
+          },
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 1 16",
+          "moves": ["b3b8", "d7b8", "d1d8"],
+          "mate_in": 2
+        },
+        {
+          "id": "mp-5",
+          "title": {
+            "en": "Smothered Mate",
+            "de": "Ersticktes Matt"
+          },
+          "intro": {
+            "en": "Force the enemy king to be completely boxed in by its own pieces, then finish it off with a single knight!",
+            "de": "Zwinge den gegnerischen König, sich von seinen eigenen Figuren einzumauern, und vollende mit dem Springer!"
+          },
+          "hint": {
+            "en": "Sacrifice your queen on g8 with check (Qg8+)! Black must recapture Rxg8, smothering the king for Nf7#.",
+            "de": "Opfere deine Dame mit Dg8+! Schwarz muss mit Txg8 schlagen und erstickt den eigenen König – dann folgt Sf7#."
+          },
+          "explanation": {
+            "en": "1. Qg8+! Rxg8 2. Nf7#! The queen sacrifice is protected by the knight, forcing Black's rook onto g8 and sealing the king's tomb.",
+            "de": "1. Dg8+! Txg8 2. Sf7#! Der Springer deckt g8, zwingt den Turm zum Schlagen und setzt danach erstickt matt."
+          },
+          "fen": "5r1k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 0 1",
+          "moves": ["b3g8", "f8g8", "h6f7"],
+          "mate_in": 2
+        }
+      ]
+    },
+    {
+      "id": "mate-in-1",
+      "category": "mates",
+      "difficulty": "beginner",
+      "icon": "1️⃣",
+      "title_key": "course.mate_in_1.title",
+      "desc_key": "course.mate_in_1.desc",
+      "lessons": [
+        {
+          "id": "m1-1",
+          "title": {
+            "en": "Queen & Bishop Battery",
+            "de": "Dame-Läufer-Batterie"
+          },
+          "intro": {
+            "en": "White to move – find checkmate in 1!",
+            "de": "Weiß am Zug – finde das Matt in 1!"
+          },
+          "hint": {
+            "en": "Your bishop on c3 supports your queen on g7.",
+            "de": "Dein Läufer auf c3 deckt das Feld g7 für deine Dame."
+          },
+          "explanation": {
+            "en": "Qxg7#! The bishop protects the queen on the long diagonal, leaving the black king with no escape.",
+            "de": "Dxg7#! Der Läufer auf der langen Diagonale deckt die Dame und lässt dem König kein Fluchtfeld."
+          },
+          "fen": "5rk1/5ppp/8/8/8/2B5/5P1P/6QK w - - 0 1",
+          "moves": ["g1g7"],
+          "mate_in": 1
+        },
+        {
+          "id": "m1-2",
+          "title": {
+            "en": "Knight in the Corner",
+            "de": "Springer in der Ecke"
+          },
+          "intro": {
+            "en": "Black's king is boxed in by its own rook and pawns. Find the knight checkmate in 1!",
+            "de": "Der schwarze König ist von seinem eigenen Turm und den Bauern eingesperrt. Finde das Springermatt in 1!"
+          },
+          "hint": {
+            "en": "Jump your knight from e5 to f7.",
+            "de": "Springe mit deinem Springer von e5 nach f7."
+          },
+          "explanation": {
+            "en": "Nf7#! A textbook smothered checkmate in one move.",
+            "de": "Sf7#! Ein ersticktes Matt wie aus dem Lehrbuch."
+          },
+          "fen": "6rk/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1",
+          "moves": ["e5f7"],
+          "mate_in": 1
+        },
+        {
+          "id": "m1-3",
+          "title": {
+            "en": "Black Back-Rank Strike",
+            "de": "Grundreihenmatt für Schwarz"
+          },
+          "intro": {
+            "en": "Black to move – White left the back rank undefended. Deliver mate in 1!",
+            "de": "Schwarz am Zug – Weiß hat die Grundreihe ungedeckt gelassen. Setze in 1 Zug matt!"
+          },
+          "hint": {
+            "en": "Drop your rook down to d1.",
+            "de": "Ziehe deinen Turm auf die Grundreihe nach d1."
+          },
+          "explanation": {
+            "en": "Rd1#! White's pawns block the king from escaping to the second rank.",
+            "de": "Td1#! Die weißen Bauern versperren dem eigenen König den Ausweg."
+          },
+          "fen": "3r2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+          "moves": ["d8d1"],
+          "mate_in": 1
+        },
+        {
+          "id": "m1-4",
+          "title": {
+            "en": "King & Rook Endgame Mate",
+            "de": "Turm-König-Endspielmatt"
+          },
+          "intro": {
+            "en": "The opposing kings stand face to face (opposition). Use your rook to finish the game in 1 move!",
+            "de": "Die Könige stehen in Opposition einander gegenüber. Vollende mit deinem Turm in einem Zug!"
+          },
+          "hint": {
+            "en": "Give check along the 8th rank with your rook.",
+            "de": "Gib mit deinem Turm Schach auf der 8. Reihe."
+          },
+          "explanation": {
+            "en": "Rd8#! White's king cuts off e7, f7, and g7 while the rook sweeps the 8th rank.",
+            "de": "Td8#! Der weiße König schneidet die 7. Reihe ab, während der Turm die 8. Reihe beherrscht."
+          },
+          "fen": "5k2/8/5K2/8/8/8/8/3R4 w - - 0 1",
+          "moves": ["d1d8"],
+          "mate_in": 1
+        },
+        {
+          "id": "m1-5",
+          "title": {
+            "en": "Queen Kiss of Death",
+            "de": "Todeskuss der Dame"
+          },
+          "intro": {
+            "en": "Black to move – combine your queen and pawn to deliver checkmate right in front of White's king!",
+            "de": "Schwarz am Zug – nutze Dame und Bauer zusammen für das Matt direkt vor dem weißen König!"
+          },
+          "hint": {
+            "en": "Move your queen to g2, protected by your pawn on f3.",
+            "de": "Ziehe deine Dame nach g2 – gedeckt von deinem Bauern auf f3."
+          },
+          "explanation": {
+            "en": "Qg2#! Protected by the pawn on f3, the queen covers every square around White's king.",
+            "de": "Dg2#! Gedeckt vom Bauern auf f3 nimmt die Dame dem weißen König jedes Feld."
+          },
+          "fen": "6k1/5ppp/8/8/8/5p1q/5P1P/5R1K b - - 0 1",
+          "moves": ["h3g2"],
+          "mate_in": 1
+        }
+      ]
+    },
+    {
+      "id": "mate-in-2",
+      "category": "mates",
+      "difficulty": "beginner",
+      "icon": "2️⃣",
+      "title_key": "course.mate_in_2.title",
+      "desc_key": "course.mate_in_2.desc",
+      "lessons": [
+        {
+          "id": "m2-1",
+          "title": {
+            "en": "Boden's Mate",
+            "de": "Bodens Matt"
+          },
+          "intro": {
+            "en": "White to move – find forced mate in 2! Sacrifice your queen to rip open the diagonal for a devastating two-bishop checkmate.",
+            "de": "Weiß am Zug – Matt in 2! Opfere deine Dame, um die Diagonale für das berühmte Läuferpaar-Matt zu öffnen."
+          },
+          "hint": {
+            "en": "Sacrifice your queen on c6 with check (Qxc6+)! After bxc6, finish with Ba6#.",
+            "de": "Opfere deine Dame mit Dxc6+! Nach bxc6 setzt dein Läufer auf a6 schachmatt."
+          },
+          "explanation": {
+            "en": "1. Qxc6+! bxc6 2. Ba6#! Classic Boden's Mate: the two bishops crisscross and seal every escape square.",
+            "de": "1. Dxc6+! bxc6 2. La6#! Klassisches Bodens Matt: Beide Läufer überkreuzen sich und lassen dem König keinen Ausweg."
+          },
+          "fen": "2kr4/pp1p1ppp/2n5/8/5B2/5Q2/PPP2PPP/2K2B1R w - - 0 1",
+          "moves": ["f3c6", "b7c6", "f1a6"],
+          "mate_in": 2
+        },
+        {
+          "id": "m2-2",
+          "title": {
+            "en": "Legal's Mate",
+            "de": "Legals Matt"
+          },
+          "intro": {
+            "en": "Black greedily captured your queen! Punish it immediately with the famous 2-move Legal's Mate using your minor pieces.",
+            "de": "Schwarz hat gierig deine Dame geschlagen! Bestrafe das sofort mit dem berühmten zweizügigen Legal-Matt deiner Leichtfiguren."
+          },
+          "hint": {
+            "en": "Start with Bxf7+! After Ke7, your knight on c3 jumps to d5 with checkmate.",
+            "de": "Beginne mit Lxf7+! Nach Ke7 springt dein Springer nach d5 und setzt matt."
+          },
+          "explanation": {
+            "en": "1. Bxf7+ Ke7 2. Nd5#! Three minor pieces weave a spotless mating net in the center of the board.",
+            "de": "1. Lxf7+ Ke7 2. Sd5#! Drei Leichtfiguren spinnen ein perfektes Mattnetz mitten auf dem Brett."
+          },
+          "fen": "rn1qkbnr/ppp2ppp/3p4/4N3/2B1P3/2N5/PPP2PPP/R1BbK2R w KQkq - 0 6",
+          "moves": ["c4f7", "e8e7", "c3d5"],
+          "mate_in": 2
+        },
+        {
+          "id": "m2-3",
+          "title": {
+            "en": "Black's Queen Sacrifice",
+            "de": "Schwarzes Damenopfer"
+          },
+          "intro": {
+            "en": "Black to move – find forced mate in 2! Sacrifice your queen to force open the back rank.",
+            "de": "Schwarz am Zug – finde das erzwungene Matt in 2! Opfere deine Dame, um die Grundreihe zu sprengen."
+          },
+          "hint": {
+            "en": "Sacrifice your queen on h2 (Qxh2+)! After Kxh2, your rook slides to h6 with checkmate.",
+            "de": "Opfere deine Dame auf h2 (Dxh2+), sodass nach Kxh2 dein Turm auf h6 mattsetzt!"
+          },
+          "explanation": {
+            "en": "1... Qxh2+ 2. Kxh2 Rh6#! Classic Anastasia pattern for Black – the knight on e2 seals off g1 and g3.",
+            "de": "1... Dxh2+ 2. Kxh2 Th6#! Klassisches Anastasias Matt mit Schwarz – der Springer auf e2 sperrt g1 und g3 ab."
+          },
+          "fen": "6k1/5ppp/4r3/8/7q/8/4nPPP/5R1K b - - 0 1",
+          "moves": ["h4h2", "h1h2", "e6h6"],
+          "mate_in": 2
+        },
+        {
+          "id": "m2-4",
+          "title": {
+            "en": "Back-Rank Queen Decoy",
+            "de": "Damenopfer auf der Grundreihe"
+          },
+          "intro": {
+            "en": "White to move – find mate in 2! Black's rook guards e8, so lure it away with a stunning queen sacrifice.",
+            "de": "Weiß am Zug – Matt in 2! Der schwarze Turm bewacht e8 – locke ihn mit einem Damenopfer weg."
+          },
+          "hint": {
+            "en": "Sacrifice your queen on e8 (Qxe8+)! After Rxe8, your rook recaptures with checkmate.",
+            "de": "Opfere deine Dame auf e8 (Dxe8+)! Nach Txe8 schlägt dein Turm auf e8 mit Schachmatt."
+          },
+          "explanation": {
+            "en": "1. Qxe8+! Rxe8 2. Rxe8#! Because Black's pawns block the 7th rank, the rook recapture delivers mate.",
+            "de": "1. Dxe8+! Txe8 2. Txe8#! Da die schwarzen Bauern die 7. Reihe blockieren, ist das Grundreihenmatt unausweichlich."
+          },
+          "fen": "2r1r1k1/5ppp/8/8/8/4Q3/5PPP/4R1K1 w - - 0 1",
+          "moves": ["e3e8", "c8e8", "e1e8"],
+          "mate_in": 2
+        }
+      ]
+    },
+    {
+      "id": "mate-in-3",
+      "category": "mates",
+      "difficulty": "intermediate",
+      "icon": "3️⃣",
+      "title_key": "course.mate_in_3.title",
+      "desc_key": "course.mate_in_3.desc",
+      "lessons": [
+        {
+          "id": "m3-1",
+          "title": {
+            "en": "Réti's Double Check (1910)",
+            "de": "Rétis Doppelschach (1910)"
+          },
+          "intro": {
+            "en": "From Richard Réti vs Savielly Tartakower (Vienna, 1910)! Sacrifice your queen to unleash a devastating double check and mate in 3.",
+            "de": "Aus Richard Réti gegen Savielly Tartakower (Wien 1910)! Opfere deine Dame für ein vernichtendes Doppelschach und Matt in 3."
+          },
+          "hint": {
+            "en": "Play 1. Qd8+! Kxd8, then deliver a discovered double check with 2. Bg5+!",
+            "de": "Spiele 1. Dd8+! Kxd8 und dann das Abzugs-Doppelschach 2. Lg5+!"
+          },
+          "explanation": {
+            "en": "1. Qd8+! Kxd8 2. Bg5+ Ke8 3. Rd8#! One of the most famous double-check checkmates ever played.",
+            "de": "1. Dd8+! Kxd8 2. Lg5+ Ke8 3. Td8#! Eines der berühmtesten Doppelschach-Matts der Schachgeschichte."
+          },
+          "fen": "r1b1kb1r/ppp2ppp/8/4q3/4n3/3Q4/PPPB1PPP/2KR1B1R w kq - 0 1",
+          "moves": ["d3d8", "e8d8", "d2g5", "d8e8", "d1d8"],
+          "mate_in": 3
+        },
+        {
+          "id": "m3-2",
+          "title": {
+            "en": "The Immortal Game Finale (1851)",
+            "de": "Finale der Unsterblichen Partie (1851)"
+          },
+          "intro": {
+            "en": "Adolf Anderssen's Immortal Game! White has sacrificed both rooks and a bishop – finish the masterpiece with forced mate in 3!",
+            "de": "Adolf Anderssens Unsterbliche Partie! Weiß hat beide Türme und einen Läufer geopfert – vollende das Meisterwerk mit Matt in 3!"
+          },
+          "hint": {
+            "en": "Start with 1. Nxg7+! After Kd8, sacrifice the queen too with 2. Qf6+!",
+            "de": "Beginne mit 1. Sxg7+! Nach Kd8 opferst du sogar noch die Dame mit 2. Df6+!"
+          },
+          "explanation": {
+            "en": "1. Nxg7+ Kd8 2. Qf6+! Nxf6 3. Be7#! Three minor pieces checkmate Black's king despite Black having almost their entire army left.",
+            "de": "1. Sxg7+ Kd8 2. Df6+! Sxf6 3. Le7#! Drei Leichtfiguren setzen den schwarzen König mitten im Zentrum matt."
+          },
+          "fen": "r1b1k1nr/p2p1ppp/n2B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 w kq - 2 21",
+          "moves": ["f5g7", "e8d8", "f3f6", "g8f6", "d6e7"],
+          "mate_in": 3
+        },
+        {
+          "id": "m3-3",
+          "title": {
+            "en": "Black's Anastasia Mate in 3",
+            "de": "Anastasias Matt in 3 (Schwarz)"
+          },
+          "intro": {
+            "en": "Black to move – force checkmate in 3 moves! First drive White's king into the corner, then sacrifice your queen on h2.",
+            "de": "Schwarz am Zug – erzwinge Matt in 3! Treibe zuerst den weißen König in die Ecke und opfere dann deine Dame auf h2."
+          },
+          "hint": {
+            "en": "Check with 1... Ne2+ to force 2. Kh1, then sacrifice with 2... Qxh2+!",
+            "de": "Gib zuerst 1... Se2+ (erzwingt 2. Kh1), dann 2... Dxh2+ und 3... Th6#!"
+          },
+          "explanation": {
+            "en": "1... Ne2+ 2. Kh1 Qxh2+! 3. Kxh2 Rh6#! A crisp 3-move Anastasia's Mate from the Black side.",
+            "de": "1... Se2+ 2. Kh1 Dxh2+! 3. Kxh2 Th6#! Ein lehrbuchhaftes dreizügiges Anastasias Matt mit Schwarz."
+          },
+          "fen": "6k1/5ppp/4r3/8/5n1q/8/5PPP/5RK1 b - - 0 1",
+          "moves": ["f4e2", "g1h1", "h4h2", "h1h2", "e6h6"],
+          "mate_in": 3
+        }
+      ]
+    },
+    {
+      "id": "mate-in-4",
+      "category": "mates",
+      "difficulty": "intermediate",
+      "icon": "4️⃣",
+      "title_key": "course.mate_in_4.title",
+      "desc_key": "course.mate_in_4.desc",
+      "lessons": [
+        {
+          "id": "m4-1",
+          "title": {
+            "en": "Philidor's Legacy",
+            "de": "Philidors Vermächtnis"
+          },
+          "intro": {
+            "en": "The most famous 4-move smothered mate combination in chess! Use your knight and queen to dance around Black's king and seal it in.",
+            "de": "Die berühmteste vierzügige Ersticktes-Matt-Kombination im Schach! Nutze Springer und Dame zusammen, um den König einzumauern."
+          },
+          "hint": {
+            "en": "Start with 1. Nf7+ Kg8, then give a double check with 2. Nh6+!",
+            "de": "Beginne mit 1. Sf7+ Kg8 und gib dann mit 2. Sh6+ ein Doppelschach!"
+          },
+          "explanation": {
+            "en": "1. Nf7+ Kg8 2. Nh6+ Kh8 3. Qg8+! Rxg8 4. Nf7#! Double check forces the king back into the corner for the classic queen sacrifice.",
+            "de": "1. Sf7+ Kg8 2. Sh6+ Kh8 3. Dg8+! Txg8 4. Sf7#! Das Doppelschach zwingt den König in die Ecke zurück und bereitet das Damenopfer vor."
+          },
+          "fen": "5r1k/6pp/8/6N1/2Q5/8/6PP/6K1 w - - 0 1",
+          "moves": ["g5f7", "h8g8", "f7h6", "g8h8", "c4g8", "f8g8", "h6f7"],
+          "mate_in": 4
+        },
+        {
+          "id": "m4-2",
+          "title": {
+            "en": "Damiano's Mate in 4",
+            "de": "Damianos Matt in 4"
+          },
+          "intro": {
+            "en": "Your pawn on g6 is a dagger aimed at Black's king! Sacrifice your rook to open the h-file so your queen can hunt the king down in 4 moves.",
+            "de": "Dein Bauer auf g6 schneidet dem schwarzen König die Flucht ab! Opfere den Turm auf h8, damit deine Dame die h-Linie übernimmt."
+          },
+          "hint": {
+            "en": "Play 1. Rh8+! Kxh8, then swing your queen to h1 with check (2. Qh1+).",
+            "de": "Spiele 1. Th8+! Kxh8 und schwenke dann deine Dame mit Schach nach h1 (2. Dh1+)."
+          },
+          "explanation": {
+            "en": "1. Rh8+! Kxh8 2. Qh1+ Kg8 3. Qh7+ Kf8 4. Qh8#! Damiano's Mate – published in 1512 and still lethal today.",
+            "de": "1. Th8+! Kxh8 2. Dh1+ Kg8 3. Dh7+ Kf8 4. Dh8#! Damianos Matt – schon 1512 veröffentlicht und bis heute gefürchtet."
+          },
+          "fen": "r3r1k1/4p1p1/6P1/8/8/8/1PPPP1P1/2K1Q2R w - - 0 1",
+          "moves": ["h1h8", "g8h8", "e1h1", "h8g8", "h1h7", "g8f8", "h7h8"],
+          "mate_in": 4
+        },
+        {
+          "id": "m4-3",
+          "title": {
+            "en": "Black's Smothered Mate in 4",
+            "de": "Ersticktes Matt in 4 (Schwarz)"
+          },
+          "intro": {
+            "en": "Now execute Philidor's Legacy from the Black side! Force mate in 4 moves.",
+            "de": "Jetzt spielst du Philidors Vermächtnis mit Schwarz! Erzwinge das erstickte Matt in 4 Zügen."
+          },
+          "hint": {
+            "en": "Start with 1... Nf2+ 2. Kg1 Nh3+ (double check!), then sacrifice your queen on g1!",
+            "de": "Starte mit 1... Sf2+ 2. Kg1 Sh3+ (Doppelschach!) und opfere dann deine Dame auf g1!"
+          },
+          "explanation": {
+            "en": "1... Nf2+ 2. Kg1 Nh3+ 3. Kh1 Qg1+! 4. Rxg1 Nf2#! Mastering patterns from both sides doubles your tactical vision.",
+            "de": "1... Sf2+ 2. Kg1 Sh3+ 3. Kh1 Dg1+! 4. Txg1 Sf2#! Wer Mattbilder von beiden Seiten beherrscht, sieht sie in der Partie doppelt so schnell."
+          },
+          "fen": "6k1/6pp/8/2q5/6n1/8/6PP/5R1K b - - 0 1",
+          "moves": ["g4f2", "h1g1", "f2h3", "g1h1", "c5g1", "f1g1", "h3f2"],
+          "mate_in": 4
+        }
+      ]
+    },
+    {
+      "id": "mate-in-5-6",
+      "category": "mates",
+      "difficulty": "advanced",
+      "icon": "🔥",
+      "title_key": "course.mate_in_5_6.title",
+      "desc_key": "course.mate_in_5_6.desc",
+      "lessons": [
+        {
+          "id": "m5-1",
+          "title": {
+            "en": "Mate in 5: The Evergreen Game (1852)",
+            "de": "Matt in 5: Die Immergrüne Partie (1852)"
+          },
+          "intro": {
+            "en": "Adolf Anderssen vs Jean Dufresne (Berlin, 1852)! Black threatens mate in 1 on g2, so every single move must be a forcing check. Find mate in 5!",
+            "de": "Adolf Anderssen gegen Jean Dufresne (Berlin 1852)! Schwarz droht Matt in 1 auf g2 – jeder Zug muss zwingend sein. Finde das Matt in 5!"
+          },
+          "hint": {
+            "en": "Begin with 1. Rxe7+! Nxe7, then sacrifice the queen with 2. Qxd7+!",
+            "de": "Starte mit 1. Txe7+! Sxe7 und opfere dann die Dame mit 2. Dxd7+!"
+          },
+          "explanation": {
+            "en": "1. Rxe7+ Nxe7 2. Qxd7+! Kxd7 3. Bf5+ Ke8 4. Bd7+ Kf8 5. Bxe7#! Two bishops finish off the king after a breathtaking queen sacrifice.",
+            "de": "1. Txe7+ Sxe7 2. Dxd7+! Kxd7 3. Lf5+ Ke8 4. Ld7+ Kf8 5. Lxe7#! Zwei Läufer setzen nach dem spektakulären Damenopfer matt."
+          },
+          "fen": "1r2k1r1/pbppnp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3RR1K1 w - - 0 20",
+          "moves": ["e1e7", "c6e7", "a4d7", "e8d7", "d3f5", "d7e8", "f5d7", "e8f8", "a3e7"],
+          "mate_in": 5
+        },
+        {
+          "id": "m5-2",
+          "title": {
+            "en": "Mate in 5: The Discovered King Hunt",
+            "de": "Matt in 5: Die Königsjagd"
+          },
+          "intro": {
+            "en": "White to move – find forced mate in 5! Sacrifice your queen to expose the king, then hunt it down the board with a discovered double check.",
+            "de": "Weiß am Zug – erzwinge Matt in 5! Opfere deine Dame, um den König herauszulocken, und jage ihn mit einem Doppelschach über das Brett."
+          },
+          "hint": {
+            "en": "1. Qxh7+! Kxh7 2. Ng5+ (discovered double check!) forces Kg6, then drive the king forward with 3. Bf7+!",
+            "de": "1. Dxh7+! Kxh7 2. Sg5+ (Abzugs-Doppelschach!) zwingt Kg6 – danach treibst du den König mit 3. Lf7+ weiter!"
+          },
+          "explanation": {
+            "en": "1. Qxh7+ Kxh7 2. Ng5+ Kg6 3. Bf7+ Kf5 4. g4+ Kxg4 5. Be6#! Every single reply by Black is completely forced!",
+            "de": "1. Dxh7+ Kxh7 2. Sg5+ Kg6 3. Lf7+ Kf5 4. g4+ Kxg4 5. Le6#! Jede einzelne Antwort von Schwarz ist zu 100 % erzwungen!"
+          },
+          "fen": "r3rbk1/ppp1pppp/8/4P3/3P1P1Q/1B2P2N/PPP2KP1/2B4R w - - 0 1",
+          "moves": ["h4h7", "g8h7", "h3g5", "h7g6", "b3f7", "g6f5", "g2g4", "f5g4", "f7e6"],
+          "mate_in": 5
+        },
+        {
+          "id": "m6-1",
+          "title": {
+            "en": "Mate in 6: Double-Rook Sacrifice",
+            "de": "Matt in 6: Das doppelte Turmopfer"
+          },
+          "intro": {
+            "en": "White to move – find forced mate in 6! You have TWO rooks blocking your queen from reaching the h-file. Sacrifice BOTH of them!",
+            "de": "Weiß am Zug – Matt in 6! Zwei Türme stehen deiner Dame vor der h-Linie im Weg. Opfere einfach beide!"
+          },
+          "hint": {
+            "en": "Sacrifice the first rook with 1. Rh8+ Kxh8, swing the second rook to h1 (2. Rh1+ Kg8) and sacrifice it on h8 too!",
+            "de": "Opfere den ersten Turm mit 1. Th8+ Kxh8, schwenke den zweiten nach h1 (2. Th1+ Kg8) und opfere ihn ebenfalls auf h8!"
+          },
+          "explanation": {
+            "en": "1. Rh8+ Kxh8 2. Rh1+ Kg8 3. Rh8+ Kxh8 4. Qh1+ Kg8 5. Qh7+ Kf8 6. Qh8#! A 100% forced double-rook clearance sacrifice.",
+            "de": "1. Th8+ Kxh8 2. Th1+ Kg8 3. Th8+ Kxh8 4. Dh1+ Kg8 5. Dh7+ Kf8 6. Dh8#! Ein völlig erzwungenes doppeltes Turmopfer zur Linienräumung."
+          },
+          "fen": "r3r1k1/4p1p1/6P1/8/8/8/1PPPP1P1/2KQR2R w - - 0 1",
+          "moves": ["h1h8", "g8h8", "e1h1", "h8g8", "h1h8", "g8h8", "d1h1", "h8g8", "h1h7", "g8f8", "h7h8"],
+          "mate_in": 6
+        },
+        {
+          "id": "m6-2",
+          "title": {
+            "en": "Mate in 6: The King Walk to h6",
+            "de": "Matt in 6: Der Königsmarsch nach h6"
+          },
+          "intro": {
+            "en": "Black to move – find forced mate in 6! Sacrifice your queen on h2 and march the white king all the way up the h-file to h6!",
+            "de": "Schwarz am Zug – Matt in 6! Opfere deine Dame auf h2 und treibe den weißen König die gesamte h-Linie hinauf bis nach h6!"
+          },
+          "hint": {
+            "en": "Start with 1... Qxh2+ 2. Kxh2 Rh6+ 3. Kg3 Rg6+! Keep driving the king upward.",
+            "de": "Beginne mit 1... Dxh2+ 2. Kxh2 Th6+ 3. Kg3 Tg6+! Treibe den König immer weiter nach oben."
+          },
+          "explanation": {
+            "en": "1... Qxh2+ 2. Kxh2 Rh6+ 3. Kg3 Rg6+ 4. Kh4 Rg4+ 5. Kh5 g6+ 6. Kh6 Bf8#! A stunning quiet bishop retreat delivers checkmate on h6.",
+            "de": "1... Dxh2+ 2. Kxh2 Th6+ 3. Kg3 Tg6+ 4. Kh4 Tg4+ 5. Kh5 g6+ 6. Kh6 Lf8#! Ein eleganter Läuferrückzug setzt auf h6 matt."
+          },
+          "fen": "6k1/ppp3pp/3r4/2b5/Q2PpP1q/8/PPP2nPP/3R1BK1 b - - 0 1",
+          "moves": ["h4h2", "g1h2", "d6h6", "h2g3", "h6g6", "g3h4", "g6g4", "h4h5", "g7g6", "h5h6", "c5f8"],
+          "mate_in": 6
+        }
+      ]
+    },
+    {
+      "id": "mate-in-7-9",
+      "category": "mates",
+      "difficulty": "master",
+      "icon": "🏆",
+      "title_key": "course.mate_in_7_9.title",
+      "desc_key": "course.mate_in_7_9.desc",
+      "lessons": [
+        {
+          "id": "m7-1",
+          "title": {
+            "en": "Mate in 7: Across the 8th Rank",
+            "de": "Matt in 7: Quer über die 8. Reihe"
+          },
+          "intro": {
+            "en": "White to move – calculate a forced 7-move checkmate! Sacrifice your rook on h8, then chase Black's king all the way from h8 to c6.",
+            "de": "Weiß am Zug – berechne ein erzwungenes Matt in 7! Opfere den Turm auf h8 und jage den schwarzen König von h8 bis nach c6."
+          },
+          "hint": {
+            "en": "1. Rh8+ Kxh8 2. Qh3+ Kg8 3. Qh7+ Kf8 4. Qh8+ Ke7 – keep giving forcing checks with your bishop and queen!",
+            "de": "1. Th8+ Kxh8 2. Dh3+ Kg8 3. Dh7+ Kf8 4. Dh8+ Ke7 – bleibe mit Läufer und Dame am König dran!"
+          },
+          "explanation": {
+            "en": "1. Rh8+ Kxh8 2. Qh3+ Kg8 3. Qh7+ Kf8 4. Qh8+ Ke7 5. Bg5+ Kd7 6. Qd8+ Kc6 7. Qe8#! Every single move by Black is 100% forced!",
+            "de": "1. Th8+ Kxh8 2. Dh3+ Kg8 3. Dh7+ Kf8 4. Dh8+ Ke7 5. Lg5+ Kd7 6. Dd8+ Kc6 7. De8#! Jeder einzelne Zug von Schwarz ist vollkommen erzwungen!"
+          },
+          "fen": "r1n3k1/ppp3p1/3pp1P1/8/N1P1q3/Q7/PP2rPP1/1BB3KR w - - 0 1",
+          "moves": ["h1h8", "g8h8", "a3h3", "h8g8", "h3h7", "g8f8", "h7h8", "f8e7", "c1g5", "e7d7", "h8d8", "d7c6", "d8e8"],
+          "mate_in": 7
+        },
+        {
+          "id": "m8-1",
+          "title": {
+            "en": "Mate in 8: Fatal Attraction (Lasker, 1912)",
+            "de": "Matt in 8: Der Königsmarsch (Lasker, 1912)"
+          },
+          "intro": {
+            "en": "Edward Lasker vs Sir George Thomas (London, 1912) – the most famous king hunt in chess history! March Black's king from g8 all the way down to g1 in 8 moves.",
+            "de": "Edward Lasker gegen Sir George Thomas (London 1912) – die berühmteste Königsjagd der Schachgeschichte! Treibe den schwarzen König in 8 Zügen von g8 bis nach g1."
+          },
+          "hint": {
+            "en": "Start with the iconic queen sacrifice 1. Qxh7+! Kxh7, followed by the double check 2. Nxf6+!",
+            "de": "Beginne mit dem legendären Damenopfer 1. Dxh7+! Kxh7, gefolgt vom Doppelschach 2. Sxf6+!"
+          },
+          "explanation": {
+            "en": "1. Qxh7+ Kxh7 2. Nxf6+ Kh6 3. Neg4+ Kg5 4. h4+ Kf4 5. g3+ Kf3 6. Be2+ Kg2 7. Rh2+ Kg1 8. Kd2# (or O-O-O#)! Pure chess immortality.",
+            "de": "1. Dxh7+ Kxh7 2. Sxf6+ Kh6 3. Seg4+ Kg5 4. h4+ Kf4 5. g3+ Kf3 6. Le2+ Kg2 7. Th2+ Kg1 8. Kd2# (oder 0-0-0#)! Schachgeschichte pur."
+          },
+          "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 0 1",
+          "moves": ["h5h7", "g8h7", "e4f6", "h7h6", "e5g4", "h6g5", "h2h4", "g5f4", "g2g3", "f4f3", "d3e2", "f3g2", "h1h2", "g2g1", "e1d2"],
+          "mate_in": 8
+        },
+        {
+          "id": "m9-1",
+          "title": {
+            "en": "Mate in 9: Steinitz vs Bardeleben (1895)",
+            "de": "Matt in 9: Steinitz gegen Bardeleben (1895)"
+          },
+          "intro": {
+            "en": "Hastings 1895 – World Champion Wilhelm Steinitz's legendary 9-move checkmate! Sacrifice your rook on g7 and hunt Black's king across the entire back rank.",
+            "de": "Hastings 1895 – Weltmeister Wilhelm Steinitz' legendäres Matt in 9! Lass deinen Turm auf g7 stehen und jage den schwarzen König über die gesamte Grundreihe."
+          },
+          "hint": {
+            "en": "Leave the rook on g7 en prise and play 1. Qh4+! After Kxg7, follow with 2. Qh7+ Kf8 3. Qh8+ Ke7!",
+            "de": "Lass den Turm auf g7 stehen und spiele 1. Dh4+! Nach Kxg7 geht es weiter mit 2. Dh7+ Kf8 3. Dh8+ Ke7!"
+          },
+          "explanation": {
+            "en": "1. Qh4+ Kxg7 2. Qh7+ Kf8 3. Qh8+ Ke7 4. Qg7+ Ke8 5. Qg8+ Ke7 6. Qf7+ Kd8 7. Qf8+ Qe8 8. Nf7+ Kd7 9. Qd6#! A breathtaking 9-move calculation by the first World Champion.",
+            "de": "1. Dh4+ Kxg7 2. Dh7+ Kf8 3. Dh8+ Ke7 4. Dg7+ Ke8 5. Dg8+ Ke7 6. Df7+ Kd8 7. Df8+ De8 8. Sf7+ Kd7 9. Dd6#! Ein atemberaubendes Matt in 9 vom ersten Schachweltmeister."
+          },
+          "fen": "r1r4k/pp1q2R1/5pp1/3p2N1/6Q1/8/PP3PPP/2R3K1 w - - 3 27",
+          "moves": ["g4h4", "h8g7", "h4h7", "g7f8", "h7h8", "f8e7", "h8g7", "e7e8", "g7g8", "e8e7", "g8f7", "e7d8", "f7f8", "d7e8", "g5f7", "d8d7", "f8d6"],
+          "mate_in": 9
+        }
+      ]
+    }
+  ]
+}

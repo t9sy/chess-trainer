@@ -106,3 +106,34 @@ export interface LiveStatus {
   games_dir: string;
   frozen: boolean;
 }
+
+export type LocalizedText = { en: string; de?: string; [k: string]: string | undefined };
+export type CourseCategory = "basics" | "tactics" | "patterns" | "mates";
+export type CourseDifficulty = "beginner" | "intermediate" | "advanced" | "master";
+
+export interface CourseLesson {
+  id: string;
+  title: LocalizedText;
+  intro: LocalizedText;
+  hint: LocalizedText;
+  explanation: LocalizedText;
+  fen: string;
+  setup_move?: string;
+  moves: string[];
+  mate_in?: number | null;
+}
+
+export interface Course {
+  id: string;
+  category: CourseCategory;
+  difficulty: CourseDifficulty;
+  icon: string;
+  title_key: string;
+  desc_key: string;
+  lessons: CourseLesson[];
+}
+
+export interface CoursesResponse {
+  courses: Course[];
+  completed: string[];
+}

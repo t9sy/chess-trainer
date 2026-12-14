@@ -2,7 +2,7 @@ import { t } from "./i18n";
 
 export interface AppConfig { engine_ok: boolean; language: string; language_setting: string }
 
-import type { GameDetail, GameListItem, JobStatus, LiveEval, LiveStatus } from "./types";
+import type { CoursesResponse, GameDetail, GameListItem, JobStatus, LiveEval, LiveStatus } from "./types";
 
 async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
   const res = await fetch(url, {
@@ -31,4 +31,9 @@ export const api = {
   startOverlay: () => req<{ ok: boolean }>("POST", "/api/live/start"),
   stopOverlay: () => req<{ ok: boolean }>("POST", "/api/live/stop"),
   openGamesFolder: () => req<{ ok: boolean }>("POST", "/api/open-games-folder"),
+  courses: () => req<CoursesResponse>("GET", "/api/courses"),
+  markLesson: (lesson_id: string, completed = true) =>
+    req<{ completed: string[] }>("POST", "/api/courses/progress", { lesson_id, completed }),
+  resetCourseProgress: (course_id?: string) =>
+    req<{ completed: string[] }>("POST", "/api/courses/progress", { reset: true, course_id }),
 };

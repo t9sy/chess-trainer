@@ -42,6 +42,11 @@ and is free.
 - Import PGNs from chess.com or lichess
 - Opening names from the lichess opening database
 
+**Interactive courses**
+- 12 playable courses (48 lessons): En Passant, Castling & Promotion (with promotion picker for underpromotions),
+  Forks, Pins & Skewers, Discovered Attacks & Deflection, Classic Mating Patterns, and forced Mate in 1 through Mate in 9
+- Animated setup moves, automatic opponent replies on multi-move puzzles, progressive hints and persistent progress
+
 **General**
 - One `ChessTrainer.exe` with Stockfish built in – nothing to install
 - 10 languages: English (US/UK), Deutsch, Français, Čeština, Polski, Русский, 日本語, 中文（简体）,
@@ -155,6 +160,7 @@ npm run build                        # rebuild web/dist (commit it – the exe a
 | `overlay.py`, `settings.py`, `calibrate.py`, `winutil.py` | Tk overlay (click-through, excluded from screen capture), settings window, calibration |
 | `main.py`, `recorder.py` | Overlay loop, automatic PGN recording |
 | `analysis.py` | Game review: classification, accuracy, phases, opening names |
+| `courses.py`, `data/courses.json` | Interactive playable courses and persistent lesson progress |
 | `server.py`, `analyzer.py` | Local backend (127.0.0.1 only) and app window (pywebview / browser) |
 | `web/` | UI: Vite + React + TypeScript, board by [chessground](https://github.com/lichess-org/chessground) |
 | `locales/` | Translations, shared by overlay and UI |

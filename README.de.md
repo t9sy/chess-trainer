@@ -39,6 +39,11 @@ und kostenlos.
 - PGN-Import von chess.com oder lichess
 - Eröffnungsnamen aus der lichess-Eröffnungsdatenbank
 
+**Interaktive Kurse**
+- 12 spielbare Kurse (48 Lektionen): En Passant, Rochade & Umwandlung (inkl. Unterverwandlung zum Springer),
+  Gabeln, Fesselung & Spieß, Abzug & Ablenkung, klassische Mattbilder sowie erzwungene Matts von Matt in 1 bis Matt in 9
+- Animierte Ausgangszüge, automatische Gegnerantworten bei mehrzügigen Aufgaben, zweistufige Hinweise und gespeicherter Fortschritt
+
 **Allgemein**
 - Eine einzige `ChessTrainer.exe`, Stockfish ist eingebaut – nichts zu installieren
 - 10 Sprachen: Deutsch, English (US/UK), Français, Čeština, Polski, Русский, 日本語, 中文（简体）,

@@ -5,7 +5,7 @@ import { LanguagePicker } from "../components/LanguagePicker";
 import { displayName, isMeName, num, t, tr } from "../i18n";
 import type { Color, GameListItem, JobStatus } from "../types";
 
-interface Props { onOpen: (id: string, practice?: boolean) => void }
+interface Props { onOpen: (id: string, practice?: boolean) => void; onOpenCourses: () => void }
 
 type Filter = "all" | "scan" | "import";
 
@@ -23,7 +23,7 @@ function outcome(g: GameListItem): "win" | "loss" | "draw" | null {
   return (g.result === "1-0") === (me === "white") ? "win" : "loss";
 }
 
-export function Library({ onOpen }: Props) {
+export function Library({ onOpen, onOpenCourses }: Props) {
   const [games, setGames] = useState<GameListItem[] | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [showImport, setShowImport] = useState(false);
@@ -75,7 +75,13 @@ export function Library({ onOpen }: Props) {
   return (
     <div className="library">
       <header className="topbar">
-        <div className="brand">♞ Chess Trainer</div>
+        <div className="brand-nav">
+          <div className="brand">♞ Chess Trainer</div>
+          <nav className="topnav">
+            <button className="nav-tab active">{t("nav.games")}</button>
+            <button className="nav-tab" onClick={onOpenCourses}>{t("nav.courses")}</button>
+          </nav>
+        </div>
         <div className="topbar-right">
           {langSetting !== null && <LanguagePicker setting={langSetting} />}
           <button className="btn primary" onClick={() => setShowImport(true)}>{t("lib.import")}</button>

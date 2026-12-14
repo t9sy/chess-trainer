@@ -8,6 +8,8 @@ API:
   POST   /api/games/<id>/analyze    {"preset": "fast|normal|deep"}
   GET    /api/games/<id>/status     Fortschritt der Analyse
   POST   /api/eval                  {"fen": "...", "multipv": 3}  Live-Bewertung (Erkunden)
+  GET    /api/courses               Interaktive Kurse + Fortschritt
+  POST   /api/courses/progress      {"lesson_id": "...", "completed": true} / {"reset": true}
   GET    /api/config                Einstellungen fuers Frontend
 """
 from __future__ import annotations
@@ -32,6 +34,7 @@ import chess.pgn
 
 import analysis
 import config
+import courses
 import i18n
 
 WEB_DIR = config.WEB_DIR
@@ -272,6 +275,7 @@ class Handler(BaseHTTPRequestHandler):
     analyzer: Analyzer
     live: LiveEval
     control: LiveControl
+    progress: courses.ProgressStore
     cfg: dict
 
     def log_message(self, *a):  # ruhig
@@ -322,6 +326,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(self.analyzer.get(p[2]))
             if p == ["api", "config"]:
                 return self._json(self._config())
+            if p == ["api", "courses"]:
+                return self._json({"courses": courses.load(), "completed": self.progress.get()})
             if p == ["api", "live"]:
                 return self._json(self.control.status())
             return self._static()
@@ -356,6 +362,17 @@ class Handler(BaseHTTPRequestHandler):
                 self.cfg["language"] = lang
                 i18n.set_language(lang)
                 return self._json(self._config())
+            if p == ["api", "courses", "progress"]:
+                try:
+                    if body.get("reset"):
+                        cid = body.get("course_id")
+                        return self._json({"completed": self.progress.reset(cid if isinstance(cid, str) else None)})
+                    lid = body.get("lesson_id")
+                    if not isinstance(lid, str):
+                        return self._err(i18n.t("err.not_found"))
+                    return self._json({"completed": self.progress.mark(lid, bool(body.get("completed", True)))})
+                except ValueError as ex:
+                    return self._err(str(ex))
             if p == ["api", "live", "calibrate"]:
                 return self._json(self.control.calibrate())
             if p == ["api", "live", "start"]:
@@ -409,6 +426,7 @@ def make_server(cfg: dict, port: int = 0) -> ThreadingHTTPServer:
     Handler.analyzer = Analyzer(store, cfg)
     Handler.live = LiveEval(cfg["stockfish_path"])
     Handler.control = LiveControl()
+    Handler.progress = courses.ProgressStore(config.COURSES_PROGRESS_PATH)
     Handler.cfg = cfg
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     srv.daemon_threads = True

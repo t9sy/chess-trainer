@@ -8,6 +8,7 @@ stockfish/*
 !stockfish/.gitkeep
 games/
 config.json
+courses_progress.json
 templates.npz
 log.txt
 selftest.txt

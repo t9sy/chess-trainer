@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chessground } from "chessground";
 import type { Api } from "chessground/api";
 import type { DrawShape } from "chessground/draw";
@@ -10,7 +10,7 @@ import "chessground/assets/chessground.cburnett.css";
 import { Badge } from "./Badge";
 import type { Cls, Color } from "../types";
 
-export interface Arrow { from: string; to: string; brush: "green" | "blue" | "red" | "yellow" | "paleGrey" }
+export interface Arrow { from: string; to?: string; brush: "green" | "blue" | "red" | "yellow" | "paleGrey" }
 
 interface Props {
   fen: string;
@@ -18,26 +18,43 @@ interface Props {
   lastMove?: [string, string] | null;
   arrows?: Arrow[];
   badge?: { square: string; cls: Cls } | null;
-  movable?: boolean; // Figuren ziehen erlaubt (Erkunden / Üben)
+  movable?: boolean; // Figuren ziehen erlaubt (Erkunden / Üben / Kurse)
+  askPromotion?: boolean; // Auswahlfenster bei Bauernumwandlung (z. B. Unterverwandlung in Kursen)
+  snapTick?: number; // bei unveränderter FEN erhöhen, um einen abgelehnten Zug zurückzusetzen
   onMove?: (uci: string) => void;
 }
+
+const PROMO_PIECES: { role: "q" | "r" | "b" | "n"; white: string; black: string }[] = [
+  { role: "q", white: "♕", black: "♛" },
+  { role: "r", white: "♖", black: "♜" },
+  { role: "b", white: "♗", black: "♝" },
+  { role: "n", white: "♘", black: "♞" },
+];
 
 function destsFor(fen: string): Map<Key, Key[]> {
   const c = new Chess(fen);
   const dests = new Map<Key, Key[]>();
   for (const m of c.moves({ verbose: true })) {
     const arr = dests.get(m.from as Key) || [];
-    arr.push(m.to as Key);
+    if (!arr.includes(m.to as Key)) arr.push(m.to as Key);
     dests.set(m.from as Key, arr);
   }
   return dests;
 }
 
-export function Board({ fen, orientation, lastMove, arrows = [], badge, movable = false, onMove }: Props) {
+export function Board({ fen, orientation, lastMove, arrows = [], badge, movable = false, askPromotion = false, snapTick = 0, onMove }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const cg = useRef<Api | null>(null);
   const onMoveRef = useRef(onMove);
   onMoveRef.current = onMove;
+  const askPromoRef = useRef(askPromotion);
+  askPromoRef.current = askPromotion;
+  const [pendingPromo, setPendingPromo] = useState<{ orig: Key; dest: Key; color: Color } | null>(null);
+  const [resetTick, setResetTick] = useState(0);
+
+  useEffect(() => {
+    setPendingPromo(null);
+  }, [fen]);
 
   useEffect(() => {
     if (!el.current) return;
@@ -72,17 +89,26 @@ export function Board({ fen, orientation, lastMove, arrows = [], badge, movable 
             events: {
               after: (orig: Key, dest: Key) => {
                 const piece = chess.get(orig as Square);
-                const promo = piece?.type === "p" && (dest[1] === "8" || dest[1] === "1") ? "q" : "";
+                const isPromo = piece?.type === "p" && (dest[1] === "8" || dest[1] === "1");
+                if (isPromo && askPromoRef.current) {
+                  setPendingPromo({ orig, dest, color: turn });
+                  return;
+                }
+                const promo = isPromo ? "q" : "";
                 onMoveRef.current?.(`${orig}${dest}${promo}`);
               },
             },
           }
         : { color: undefined, dests: new Map() },
     });
-  }, [fen, orientation, lastMove?.[0], lastMove?.[1], movable]);
+  }, [fen, orientation, lastMove?.[0], lastMove?.[1], movable, resetTick, snapTick]);
 
   useEffect(() => {
-    const shapes: DrawShape[] = arrows.map((a) => ({ orig: a.from as Key, dest: a.to as Key, brush: a.brush }));
+    const shapes: DrawShape[] = arrows.map((a) =>
+      a.to && a.to !== a.from
+        ? { orig: a.from as Key, dest: a.to as Key, brush: a.brush }
+        : { orig: a.from as Key, brush: a.brush },
+    );
     cg.current?.setAutoShapes(shapes);
   }, [JSON.stringify(arrows)]);
 
@@ -105,6 +131,25 @@ export function Board({ fen, orientation, lastMove, arrows = [], badge, movable 
       {badge && badgeStyle && (
         <div className="board-badge" style={badgeStyle} key={badge.square + badge.cls}>
           <Badge cls={badge.cls} size={30} />
+        </div>
+      )}
+      {pendingPromo && (
+        <div className="promo-backdrop" onClick={() => { setPendingPromo(null); setResetTick((n) => n + 1); }}>
+          <div className="promo-picker" onClick={(e) => e.stopPropagation()}>
+            {PROMO_PIECES.map((p) => (
+              <button
+                key={p.role}
+                className="promo-btn"
+                onClick={() => {
+                  const uci = `${pendingPromo.orig}${pendingPromo.dest}${p.role}`;
+                  setPendingPromo(null);
+                  onMoveRef.current?.(uci);
+                }}
+              >
+                {pendingPromo.color === "white" ? p.white : p.black}
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </div>
