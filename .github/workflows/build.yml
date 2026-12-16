@@ -1,7 +1,7 @@
-# Baut ChessTrainer.exe in der Cloud (Windows) und haengt sie an ein GitHub-Release.
-#   - manuell: Actions -> "Build Windows exe" -> Run workflow
-#   - automatisch bei einem Tag wie v1.0.0:  git tag v1.0.0 && git push --tags
-name: Build Windows exe
+# Baut ChessTrainer fuer Windows, macOS und Linux in der Cloud und haengt die Pakete an ein GitHub-Release.
+#   - manuell: Actions -> "Build & Release" -> Run workflow
+#   - automatisch bei einem Tag wie v1.1.4:  git tag v1.1.4 && git push --tags
+name: Build & Release
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,11 +54,118 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ChessTrainer
+          name: ChessTrainer-Windows
           path: dist/ChessTrainer.exe
 
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build web UI
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Python dependencies
+        run: pip install -r requirements-dev.txt pywebview
+
+      - name: Download Stockfish
+        run: ./tools/get-stockfish.sh
+
+      - name: Build macOS app
+        run: pyinstaller --noconfirm --clean ChessTrainer.spec
+
+      - name: Selftest
+        run: |
+          set +e
+          ./dist/ChessTrainer.app/Contents/MacOS/ChessTrainer --selftest
+          code=$?
+          cat "$HOME/ChessTrainer/selftest.txt" || true
+          exit $code
+
+      - name: Package DMG
+        run: |
+          rm -rf dist/dmg_src
+          mkdir -p dist/dmg_src
+          cp -R dist/ChessTrainer.app dist/dmg_src/
+          ln -s /Applications dist/dmg_src/Applications
+          size_mb=$(( $(du -sm dist/dmg_src | awk '{print $1}') + 128 ))
+          hdiutil create -volname "ChessTrainer" -srcfolder dist/dmg_src -size "${size_mb}m" -fs HFS+ -ov -format UDZO dist/ChessTrainer-macOS-arm64.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChessTrainer-macOS-arm64
+          path: dist/ChessTrainer-macOS-arm64.dmg
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build web UI
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Python dependencies
+        run: |
+          pip install -r requirements-dev.txt
+          pip install pywebview || true
+
+      - name: Download Stockfish
+        run: ./tools/get-stockfish.sh
+
+      - name: Build Linux binary
+        run: pyinstaller --noconfirm --clean ChessTrainer.spec
+
+      - name: Selftest
+        run: |
+          set +e
+          ./dist/ChessTrainer --selftest
+          code=$?
+          cat "$HOME/ChessTrainer/selftest.txt" || true
+          exit $code
+
+      - name: Package tarball
+        run: tar -C dist -czf dist/ChessTrainer-Linux-x86_64.tar.gz ChessTrainer
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChessTrainer-Linux-x86_64
+          path: dist/ChessTrainer-Linux-x86_64.tar.gz
+
+  release:
+    needs: [windows, macos, linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+
       - name: Release-Notizen erstellen
-        if: startsWith(github.ref, 'refs/tags/v')
         shell: python
         env:
           TAG: ${{ github.ref_name }}
@@ -73,16 +180,17 @@ jobs:
           if changes:
               parts.append("### Changes & Bug Fixes\n\n" + changes)
           parts.append(
-              "**Download:** `ChessTrainer.exe` below – no installation needed.\n"
-              "Windows may show a SmartScreen warning because the exe is not signed: *More info → Run anyway*.\n"
+              "### Downloads\n\n"
+              "- **Windows:** `ChessTrainer.exe` (no installation needed; if SmartScreen warns: *More info → Run anyway*)\n"
+              "- **macOS (Apple Silicon):** `ChessTrainer-macOS-arm64.dmg` (unsigned app: right-click → *Open*, or run `xattr -cr /Applications/ChessTrainer.app`)\n"
+              "- **Linux (x86_64):** `ChessTrainer-Linux-x86_64.tar.gz` (`tar -xzf ChessTrainer-Linux-x86_64.tar.gz && ./ChessTrainer`)\n\n"
               "Source code for this release: see the archives below (GPL-3.0)."
           )
           pathlib.Path("release_notes.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/ChessTrainer.exe
+          files: release-artifacts/*
           generate_release_notes: true
           body_path: release_notes.md

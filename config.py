@@ -112,5 +112,7 @@ def save(cfg: dict):
         if sf.startswith(base):
             out["stockfish_path"] = os.path.relpath(sf, base).replace(os.sep, "/")
             break
-    with open(CONFIG_PATH, "w", encoding="utf-8") as f:
+    tmp = CONFIG_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
+    os.replace(tmp, CONFIG_PATH)

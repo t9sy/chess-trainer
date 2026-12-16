@@ -402,11 +402,7 @@ class App:
             if mt != self._cfg_mtime and not (self.settings_win is not None and self.settings_win.exists()):
                 self._cfg_mtime = mt
                 try:
-                    fresh = config.load()
-                    merged = dict(self.cfg)
-                    merged["hotkeys"] = fresh["hotkeys"]
-                    merged["language"] = fresh["language"]
-                    self.apply_settings(merged)
+                    self.apply_settings(config.load())
                 except Exception:
                     pass
         self.root.after(30, self.poll)

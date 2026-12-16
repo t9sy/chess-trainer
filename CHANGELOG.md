@@ -10,6 +10,12 @@ Versions follow `vMAJOR.MINOR.PATCH`:
 
 When releasing a new version, update `CHANGELOG.md` and `USER_AGENT` in `accounts.py`, then push a matching `vX.Y.Z` tag.
 
+## v1.1.4
+
+- Add macOS (Apple Silicon `.dmg`) and Linux (`x86_64` `.tar.gz`) builds to GitHub Actions releases, with cross-platform Stockfish packaging and `pynput` Darwin support in `ChessTrainer.spec` (#5)
+- Fix settings synchronization so changes saved on disk reach a running overlay and saving overlay settings no longer overwrites account/sync settings (#6)
+- Install CI Python dependencies directly from `requirements-dev.txt` to prevent dependency drift (#7)
+
 ## v1.1.3
 
 - Automatically detect chessboards in the starting position across all connected monitors during calibration, falling back to manual marking only if no board is found automatically

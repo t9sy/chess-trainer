@@ -17,8 +17,7 @@ jobs:
       - name: Stockfish
         run: sudo apt-get update -q && sudo apt-get install -yq stockfish
       - name: Pakete
-        # mss und pynput brauchen einen Bildschirm und werden in den Tests nicht benutzt
-        run: pip install numpy pillow chess pytest
+        run: pip install -r requirements-dev.txt
       - name: Tests
         env:
           STOCKFISH: /usr/games/stockfish

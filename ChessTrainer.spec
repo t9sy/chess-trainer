@@ -12,8 +12,12 @@ else:
 hiddenimports = ["hotkeys", "courses", "accounts"]
 if sys.platform == "win32":
     hiddenimports += ["pynput.keyboard._win32", "pynput.mouse._win32"]
+elif sys.platform == "darwin":
+    hiddenimports += ["pynput.keyboard._darwin", "pynput.mouse._darwin"]
 else:
     hiddenimports += ["pynput.keyboard._xorg", "pynput.mouse._xorg"]
+
+icon_path = "assets/icon.ico" if sys.platform == "win32" else "assets/icon.png"
 
 a = Analysis(
     ["app.py"],
@@ -30,8 +34,16 @@ exe = EXE(
     a.binaries,
     a.datas,
     name="ChessTrainer",
-    icon="assets/icon.ico",
+    icon=icon_path,
     console=False,          # kein Konsolenfenster; Ausgaben -> %APPDATA%\ChessTrainer\log.txt
     upx=False,
     disable_windowed_traceback=False,
 )
+
+if sys.platform == "darwin":
+    app = BUNDLE(
+        exe,
+        name="ChessTrainer.app",
+        icon=icon_path,
+        bundle_identifier="com.t9sy.chesstrainer",
+    )

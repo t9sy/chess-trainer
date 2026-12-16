@@ -334,8 +334,14 @@ class SettingsWindow:
         self._recording_action = None
         self._refresh_hotkey_ui()
         new = self.collect()
-        self.on_apply(new)
-        config.save(new)
+        stored = config.load()
+        for k in self.vars:
+            stored[k] = new[k]
+        stored["arrow_colors"] = list(new["arrow_colors"])
+        stored["hotkeys"] = dict(new["hotkeys"])
+        self.cfg = dict(stored)
+        self.on_apply(stored)
+        config.save(stored)
         self.saved_lbl.config(text=t("set.saved"))
 
     def defaults(self):
