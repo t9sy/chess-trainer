@@ -1,9 +1,9 @@
-"""Chess Trainer – gemeinsamer Einstiegspunkt (auch fuer die exe).
+"""Chess Trainer – shared entry point (also used by the packaged executable).
 
-  ChessTrainer.exe               Analyse-App (Bibliothek, Review, Live-Trainer starten)
-  ChessTrainer.exe --overlay     nur das Overlay
-  ChessTrainer.exe --calibrate   nur die Kalibrierung
-  ChessTrainer.exe --browser     Analyse im Browser statt im eigenen Fenster
+  ChessTrainer.exe               Analysis app (library, review, courses, live trainer)
+  ChessTrainer.exe --overlay     Overlay only
+  ChessTrainer.exe --calibrate   Board calibration only
+  ChessTrainer.exe --browser     Open analysis UI in the browser instead of a native window
 """
 import argparse
 import sys
@@ -12,7 +12,7 @@ import config
 
 
 def _setup_logging():
-    # Ohne Konsole (exe) landen Ausgaben und Fehler in %APPDATA%\ChessTrainer\log.txt
+    # Without a console (packaged app), redirect stdout/stderr to the user log file
     if config.FROZEN or sys.stdout is None:
         try:
             log = open(config.LOG_PATH, "a", encoding="utf-8", buffering=1)
@@ -22,7 +22,7 @@ def _setup_logging():
 
 
 def selftest() -> int:
-    """Prueft, ob alle Teile in der exe vorhanden sind und Stockfish rechnet."""
+    """Checks that all bundled modules, data, and Stockfish work."""
     import os
     out = open(os.path.join(config.USER_DIR, "selftest.txt"), "w", encoding="utf-8")
 
@@ -30,46 +30,48 @@ def selftest() -> int:
         print(msg, file=out, flush=True)
     try:
         import numpy, PIL, chess, mss, tkinter  # noqa: F401
-        import vision, tracker, engine, hints, hotkeys, overlay, settings, calibrate, recorder, players, server, analysis, courses, accounts  # noqa: F401
-        log("Module: ok")
-        assert os.path.isfile(os.path.join(config.WEB_DIR, "index.html")), "web/dist fehlt"
-        assert len(analysis.openings()) > 1000, "Eröffnungsdatenbank fehlt"
-        assert len(courses.load()) >= 10, "Kursdatenbank fehlt"
-        assert hotkeys.normalize_map({"reveal": "Alt+H"})["reveal"] == "<alt>+h", "Hotkeys fehlerhaft"
-        assert accounts.clean_username(" @MagnusCarlsen ") == "MagnusCarlsen", "Accounts fehlerhaft"
+        import vision, tracker, engine, hints, hotkeys, overlay, settings, calibrate, recorder, players, server, analysis, courses, accounts, fairplay  # noqa: F401
+        log("Modules: ok")
+        assert os.path.isfile(os.path.join(config.WEB_DIR, "index.html")), "web/dist missing"
+        assert len(analysis.openings()) > 1000, "Openings database missing"
+        assert len(courses.load()) >= 10, "Courses database missing"
+        assert hotkeys.normalize_map({"reveal": "Alt+H"})["reveal"] == "<alt>+h", "Hotkeys check failed"
+        assert accounts.clean_username(" @MagnusCarlsen ") == "MagnusCarlsen", "Accounts check failed"
+        assert fairplay.classify_window("Blitz Chess • lichess.org") is not None, "Fairplay check failed"
+        assert fairplay.classify_window("Play Chess Against the Computer - Chess.com") is None, "Fairplay check failed"
         import i18n
         for code in i18n.CODES:
-            assert i18n._load_file(code), f"Sprachdatei fehlt: {code}"
-            assert i18n.table(code).get("set.title"), f"Sprachdatei unvollständig: {code}"
-        log("Daten: ok")
-        log(f"Sprachen: {len(i18n.CODES)} ({i18n.current()} aktiv)")
+            assert i18n._load_file(code), f"Locale file missing: {code}"
+            assert i18n.table(code).get("set.title"), f"Locale file incomplete: {code}"
+        log("Data: ok")
+        log(f"Languages: {len(i18n.CODES)} ({i18n.current()} active)")
         cfg = config.load()
         log(f"Stockfish: {cfg['stockfish_path']}")
         r = analysis.analyse_game("1. e4 e5 2. Nf3 Nc6 3. Bb5 a6", cfg["stockfish_path"], "fast")
-        assert len(r["moves"]) == 6 and r["opening"], "Analyse unvollständig"
-        log(f"Analyse: ok ({r['opening']['name']})")
+        assert len(r["moves"]) == 6 and r["opening"], "Analysis incomplete"
+        log(f"Analysis: ok ({r['opening']['name']})")
         try:
             import webview  # noqa: F401
             log("pywebview: ok")
         except Exception as ex:
-            log(f"pywebview: fehlt ({ex}) -> Browser-Fallback")
+            log(f"pywebview: unavailable ({ex}) -> browser fallback")
         log("SELFTEST OK")
         return 0
     except Exception as ex:
         import traceback
-        log("SELFTEST FEHLER: " + repr(ex))
+        log("SELFTEST ERROR: " + repr(ex))
         log(traceback.format_exc())
         return 1
 
 
 def main():
     ap = argparse.ArgumentParser(prog="ChessTrainer")
-    ap.add_argument("--overlay", action="store_true")
-    ap.add_argument("--calibrate", action="store_true")
-    ap.add_argument("--manual", action="store_true", help="Brett manuell markieren (Auto-Erkennung ueberspringen)")
-    ap.add_argument("--browser", action="store_true")
+    ap.add_argument("--overlay", action="store_true", help="Run the live overlay only")
+    ap.add_argument("--calibrate", action="store_true", help="Run board calibration only")
+    ap.add_argument("--manual", action="store_true", help="Mark the board manually (skip auto-detection)")
+    ap.add_argument("--browser", action="store_true", help="Open the UI in the default browser")
     ap.add_argument("--port", type=int, default=0)
-    ap.add_argument("--selftest", action="store_true", help="prüft die exe (für den Build)")
+    ap.add_argument("--selftest", action="store_true", help="Verify packaged build and Stockfish")
     args, _ = ap.parse_known_args()
     if args.selftest:
         sys.exit(selftest())

@@ -334,5 +334,9 @@
   "acc.manage": "Edit",
   "acc.auto_analyzing": "Auto-analyzing ({n} left) …",
   "live.cal_auto_saved": "Board automatically detected & calibrated ✓",
-  "cal.auto_not_found": "No board detected automatically – drag a rectangle around the starting position on any monitor  |  Esc = cancel"
+  "cal.auto_not_found": "No board detected automatically – drag a rectangle around the starting position on any monitor  |  Esc = cancel",
+  "fp.warning_title": "Overlay shut down — cheating restriction",
+  "fp.warning_body": "An active online match was detected ({site}). Chess Trainer shut down and blocked the overlay due to cheating restrictions, regardless of your settings.",
+  "fp.online_detected": "Online match active ({site})",
+  "fp.dismiss": "OK"
 }

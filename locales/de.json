@@ -334,5 +334,9 @@
   "acc.manage": "Bearbeiten",
   "acc.auto_analyzing": "Auto-Analyse ({n} offen) …",
   "live.cal_auto_saved": "Brett automatisch erkannt & kalibriert ✓",
-  "cal.auto_not_found": "Kein Brett automatisch erkannt – Rechteck um die Grundstellung auf einem beliebigen Monitor ziehen  |  Esc = Abbrechen"
+  "cal.auto_not_found": "Kein Brett automatisch erkannt – Rechteck um die Grundstellung auf einem beliebigen Monitor ziehen  |  Esc = Abbrechen",
+  "fp.warning_title": "Overlay beendet — Anti-Cheat-Sperre",
+  "fp.warning_body": "Eine laufende Online-Partie wurde erkannt ({site}). Chess Trainer hat das Overlay aufgrund der Anti-Cheat-Beschränkung unabhängig von den Einstellungen beendet und blockiert.",
+  "fp.online_detected": "Online-Partie aktiv ({site})",
+  "fp.dismiss": "OK"
 }

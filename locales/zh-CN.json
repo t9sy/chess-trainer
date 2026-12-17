@@ -331,5 +331,9 @@
   "acc.manage": "编辑",
   "acc.auto_analyzing": "后台自动分析中（剩余 {n} 局）……",
   "live.cal_auto_saved": "已自动检测并校准棋盘 ✓",
-  "cal.auto_not_found": "未自动检测到棋盘 – 请在任意显示器上围绕初始局面拖出一个矩形  |  Esc = 取消"
+  "cal.auto_not_found": "未自动检测到棋盘 – 请在任意显示器上围绕初始局面拖出一个矩形  |  Esc = 取消",
+  "fp.warning_title": "悬浮层已关闭 — 反作弊限制",
+  "fp.warning_body": "检测到正在进行的在线对局（{site}）。出于反作弊限制，无论当前设置如何，Chess Trainer 均已关闭并阻止加载悬浮层。",
+  "fp.online_detected": "在线对局进行中（{site}）",
+  "fp.dismiss": "确定"
 }

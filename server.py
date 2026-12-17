@@ -40,6 +40,7 @@ import accounts
 import analysis
 import config
 import courses
+import fairplay
 import hotkeys
 import i18n
 
@@ -349,6 +350,7 @@ class LiveControl:
         self.calibrating = False
         self.hooks: dict = {}     # {"hide": fn, "show": fn} vom App-Fenster
         self.lock = threading.Lock()
+        self.last_block: dict | None = None
 
     def _hook(self, name):
         fn = self.hooks.get(name)
@@ -361,6 +363,11 @@ class LiveControl:
     def status(self) -> dict:
         cfg = config.load()
         running = self.proc is not None and self.proc.poll() is None
+        disk_block = fairplay.read_block()
+        if disk_block is not None:
+            if self.last_block is None or float(disk_block.get("ts", 0)) >= float(self.last_block.get("ts", 0)):
+                self.last_block = disk_block
+        online = fairplay.check_online_match(board=cfg.get("board"), check_urls=False)
         return {
             "engine_ok": os.path.exists(cfg["stockfish_path"]),
             "calibrated": bool(cfg.get("board")) and os.path.exists(config.TEMPLATES_PATH),
@@ -370,6 +377,8 @@ class LiveControl:
             "games_dir": config.GAMES_DIR,
             "frozen": config.FROZEN,
             "hotkeys": cfg["hotkeys"],
+            "blocked": self.last_block,
+            "online_match": online.site if online else None,
         }
 
     def calibrate(self) -> dict:
@@ -408,9 +417,23 @@ class LiveControl:
 
     def start(self) -> dict:
         import launcher
+        cfg = config.load()
         with self.lock:
             if self.proc is not None and self.proc.poll() is None:
                 return {"ok": True}
+            match = fairplay.check_online_match(board=cfg.get("board"))
+            if match is not None:
+                fairplay.record_block(match)
+                self.last_block = {"site": match.site, "source": match.source, "ts": time.time()}
+                return {
+                    "ok": False,
+                    "blocked": True,
+                    "site": match.site,
+                    "ts": self.last_block["ts"],
+                    "error": i18n.t("fp.warning_body", site=match.site),
+                }
+            self.last_block = None
+            fairplay.clear_block()
             try:
                 os.remove(config.STOP_FLAG)
             except OSError:

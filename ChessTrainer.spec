@@ -1,15 +1,15 @@
-# PyInstaller-Spec: baut eine einzelne ChessTrainer.exe
+# PyInstaller spec: builds a standalone ChessTrainer executable / app bundle
 #   pyinstaller --noconfirm --clean ChessTrainer.spec
 import os
 import sys
 
 datas = [("web/dist", "web/dist"), ("data", "data"), ("locales", "locales")]
 if os.path.isdir("stockfish") and any(f.startswith("stockfish") for f in os.listdir("stockfish")):
-    datas.append(("stockfish", "stockfish"))          # mitgelieferte Engine
+    datas.append(("stockfish", "stockfish"))          # bundled engine
 else:
-    print("WARNUNG: kein Stockfish im Ordner 'stockfish' - exe sucht dann zur Laufzeit danach")
+    print("WARNING: no Stockfish found in 'stockfish' folder - the app will look for it at runtime")
 
-hiddenimports = ["hotkeys", "courses", "accounts"]
+hiddenimports = ["hotkeys", "courses", "accounts", "fairplay"]
 if sys.platform == "win32":
     hiddenimports += ["pynput.keyboard._win32", "pynput.mouse._win32"]
 elif sys.platform == "darwin":
@@ -35,7 +35,7 @@ exe = EXE(
     a.datas,
     name="ChessTrainer",
     icon=icon_path,
-    console=False,          # kein Konsolenfenster; Ausgaben -> %APPDATA%\ChessTrainer\log.txt
+    console=False,          # no console window; output goes to %APPDATA%\ChessTrainer\log.txt (or ~/ChessTrainer/log.txt)
     upx=False,
     disable_windowed_traceback=False,
 )

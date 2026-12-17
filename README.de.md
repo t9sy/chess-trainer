@@ -1,9 +1,9 @@
 # ♞ Chess Trainer
 
-**Stockfish-Overlay und kostenlose Partieanalyse für Windows – ein Lerntool.**
+**Stockfish-Overlay, interaktive Kurse und kostenlose lokale Partieanalyse für Windows, macOS und Linux – ein Lerntool.**
 
-Chess Trainer scannt ein Schachbrett auf dem Bildschirm (chess.com, lichess, jede Seite oder App), erkennt
-die Stellung und zeigt die Vorschläge von Stockfish als Pfeile direkt über dem Brett. Jede mitverfolgte
+Chess Trainer scannt ein Schachbrett auf dem Bildschirm (lokale Apps, Bot-Partien, Analysebretter oder Trainingspartien),
+erkennt die Stellung und zeigt die Vorschläge von Stockfish als Pfeile direkt über dem Brett. Jede mitverfolgte
 Partie wird automatisch gespeichert und lässt sich danach wie bei chess.com analysieren: brillante Züge,
 Patzer, Genauigkeit, ein Coach, der deine Fehler erklärt, und Übungen aus deinen Fehlern. Alles läuft lokal
 und kostenlos.
@@ -13,21 +13,30 @@ und kostenlos.
 ![Partieanalyse](docs/screenshots/review.png)
 
 > [!IMPORTANT]
-> **Fair Play.** Das ist ein Trainingstool: für Analyse, Partien gegen Bots und private Partien mit
-> Freunden, die Bescheid wissen. In gewerteten Partien gegen echte Gegner ist das Betrug – chess.com und
-> lichess erkennen Engine-Hilfe und sperren dafür. Chess Trainer gehört nicht zu chess.com oder lichess.
+> **Fair Play & integrierter Online-Match-Blocker.** Chess Trainer ist ausschließlich ein Trainingstool für
+> Analyse, Bot-/Computerpartien, Aufgaben und Offline-Training. **Das Overlay erkennt laufende Online-Partien
+> automatisch** (Chess.com, Lichess, Chess24 und weitere Plattformen) und **blockiert das Laden bzw. beendet
+> sich sofort** mit einer blinkenden Anti-Cheat-Warnung – unabhängig von deinen Einstellungen. Chess Trainer
+> gehört nicht zu chess.com oder lichess.
 
 ## Funktionen
 
 **Live-Trainer (Overlay)**
+- **Automatische Bretterkennung & Multi-Monitor-Unterstützung:** findet ein Brett in der Grundstellung automatisch
+  auf allen angeschlossenen Monitoren (inkl. Zweitmonitoren mit negativen Koordinaten und gemischter DPI-Skalierung);
+  nur wenn kein Brett automatisch gefunden wird, öffnet sich die manuelle Auswahl über alle Monitore
+- **Online-Match-Blocker (Fair Play):** blockiert oder beendet das Overlay sofort mit blinkender Warnung, sobald
+  eine aktive Online-Partie erkannt wird – unabhängig von den Einstellungen; Bot-Partien, Analysebretter,
+  Aufgaben, Studien und lokale Schach-Apps bleiben erlaubt
 - Erkennt das Brett vom Bildschirm – ohne Browser-Erweiterung, funktioniert mit den meisten 2D-Brettdesigns
-- Pfeile für den besten Zug, Bewertung und Varianten in einem kleinen, verschiebbaren Panel
+- Pfeile für den besten Zug, Bewertung und Varianten in einem kleinen, verschiebbaren Panel auf dem Monitor des Bretts
 - **Trainingsmodus:** Während du überlegst, ist nichts zu sehen. Nach deinem Zug wird er bewertet
   (Bester Zug / Gut / Ungenau / Fehler / Patzer) und der bessere Zug erscheint
 - Einstellbare Spielstärke (Elo 1320–3190 oder Skill 0–20) für die Vorschläge; die Bewertung rechnet
   immer mit voller Stärke
 - Hinweis nur auf Tastendruck oder mit Verzögerung, damit du erst selbst denkst
-- Partien werden automatisch als PGN gespeichert
+- Frei anpassbare und optional deaktivierbare Hotkeys
+- Partien werden automatisch als PGN gespeichert (inkl. automatischer Spieler- und Seitenerkennung unter Windows)
 
 **Partieanalyse**
 - Zugklassifizierung: Brillant !!, Großartig !, Bester Zug, Exzellent, Gut, Buchzug, Ungenauigkeit ?!,
@@ -46,23 +55,26 @@ und kostenlos.
 - Animierte Ausgangszüge, automatische Gegnerantworten bei mehrzügigen Aufgaben, zweistufige Hinweise und gespeicherter Fortschritt
 
 **Allgemein**
-- Eine einzige `ChessTrainer.exe`, Stockfish ist eingebaut – nichts zu installieren
+- Fertige Standalone-Pakete mit eingebautem Stockfish für **Windows** (`ChessTrainer.exe`), **macOS Apple Silicon**
+  (`ChessTrainer-macOS-arm64.dmg`) und **Linux x86_64** (`ChessTrainer-Linux-x86_64.tar.gz`) – nichts zu installieren
 - 10 Sprachen: Deutsch, English (US/UK), Français, Čeština, Polski, Русский, 日本語, 中文（简体）,
   الدارجة المغربية (marokkanisches Darija, rechts nach links)
 
 ## Schnellstart
 
-1. **`ChessTrainer.exe`** aus dem [neuesten Release](../../releases/latest) herunterladen.
-2. Doppelklicken. Windows SmartScreen warnt eventuell, weil die exe nicht signiert ist:
-   *Weitere Informationen → Trotzdem ausführen*. Der erste Start dauert ein paar Sekunden.
-3. Die App öffnet sich mit deiner Bibliothek. Öffne im Browser eine Partie **in der Grundstellung**
-   (chess.com, lichess, …) und klicke in der Karte *Live-Trainer* auf **Brett kalibrieren**.
-   Die App minimiert sich – zieh ein Rechteck um das Brett und drück **Enter**.
-4. **▶ Overlay starten** und spielen. Pfeile und Info-Panel erscheinen über dem Brett.
-5. **Overlay stoppen** (oder F12), wenn du fertig bist. Die Partie wird gespeichert und erscheint in der
+1. Passendes Paket aus dem [neuesten Release](../../releases/latest) herunterladen:
+   - **Windows:** `ChessTrainer.exe` (falls SmartScreen warnt, weil die exe nicht signiert ist: *Weitere Informationen → Trotzdem ausführen*).
+   - **macOS (Apple Silicon):** `ChessTrainer-macOS-arm64.dmg` (unsignierte App: Rechtsklick → *Öffnen*, oder `xattr -cr /Applications/ChessTrainer.app`).
+   - **Linux (x86_64):** `ChessTrainer-Linux-x86_64.tar.gz` (`tar -xzf ChessTrainer-Linux-x86_64.tar.gz && ./ChessTrainer`).
+2. Die App öffnet sich mit deiner Bibliothek. Öffne ein Brett **in der Grundstellung** auf einem **beliebigen Monitor**
+   (Bot-Partie, Analysebrett oder lokale Schach-App) und klicke in der Karte *Live-Trainer* auf **Brett kalibrieren**.
+   Chess Trainer sucht das Brett automatisch auf allen Monitoren; nur falls es nicht gefunden wird, ziehst du auf
+   einem beliebigen Monitor ein Rechteck ums Brett und drückst **Enter**.
+3. **▶ Overlay starten** und spielen. Pfeile und Info-Panel erscheinen über dem Brett.
+4. **Overlay stoppen** (oder F12), wenn du fertig bist. Die Partie wird gespeichert und erscheint in der
    Bibliothek – dort auf **Analysieren** / **Review** klicken.
 
-Kalibrieren musst du nur einmal – erneut nur, wenn du Seite, Brettgröße oder Zoom änderst.
+Kalibrieren musst du nur einmal – erneut nur, wenn du Seite, Monitor, Brettgröße oder Zoom änderst.
 
 ### Hotkeys (während das Overlay läuft)
 
@@ -82,7 +94,7 @@ In der Analyse: ← → durch die Züge, Pos1/Ende, F Brett drehen, Esc Erkunden
 
 ## Einstellungen
 
-Mit F6 öffnen. Änderungen wirken sofort, **Speichern** behält sie für den nächsten Start.
+Mit F6 öffnen. Änderungen wirken sofort und bleiben zwischen App und laufendem Overlay synchron; **Speichern** behält sie für den nächsten Start.
 
 | Reiter | Optionen |
 |---|---|
@@ -92,28 +104,31 @@ Mit F6 öffnen. Änderungen wirken sofort, **Speichern** behält sie für den n�
 | Hotkeys | Eigene Tasten oder `Ctrl`/`Alt`/`Shift`-Kombinationen für jede Overlay-Aktion aufnehmen oder einzelne Hotkeys deaktivieren |
 | Allgemein | Sprache, Scan-Intervall, Erkennungs-Schwelle |
 
-Einstellungen, Kalibrierung, Partien und `log.txt` liegen in `%APPDATA%\ChessTrainer` und bleiben bei
-einem Update der exe erhalten. Beim Start aus dem Quellcode liegen sie stattdessen im Projektordner.
+Einstellungen, Kalibrierung, Partien und `log.txt` liegen unter Windows in `%APPDATA%\ChessTrainer` (unter macOS/Linux in `~/ChessTrainer`) und bleiben bei Updates erhalten. Beim Start aus dem Quellcode liegen sie stattdessen im Projektordner.
 
 ## Probleme lösen
 
+- **Overlay blockiert / mit blinkender Warnung beendet:** Es wurde eine laufende Online-Partie erkannt.
+  Beende oder schließe die Online-Partie und nutze das Overlay für Bot-Partien, Analysebretter oder lokale Apps.
+- **Brett nicht automatisch erkannt:** Achte darauf, dass die **Grundstellung** unverdeckt sichtbar ist, oder
+  markiere das Brett einfach manuell im Multi-Monitor-Auswahlfenster (alternativ `--calibrate --manual`).
 - **Figuren werden nicht oder falsch erkannt:** neu kalibrieren, dabei muss die Grundstellung zu sehen sein.
   Hilft das nicht, eine Erkennungs-Schwelle zwischen 20 und 45 probieren (F6 → Allgemein). 3D- oder sehr
   ungewöhnliche Figurensets funktionieren nicht.
 - **Falsche Seite am Zug:** passiert, wenn du mitten in der Partie startest. F9 drücken; nach dem nächsten
   Zug stimmt es wieder von selbst.
-- **Pfeile an falscher Stelle:** Windows-Skalierung oder Browser-Zoom hat sich geändert → neu kalibrieren.
+- **Pfeile an falscher Stelle:** Display-Skalierung, Monitor-Anordnung oder Browser-Zoom hat sich geändert → neu kalibrieren.
 - **Overlay blinkt:** Windows älter als 10 Version 2004 kann das Overlay nicht aus Screenshots ausblenden,
   deshalb wird es beim Scannen kurz versteckt.
 - **Virenscanner schlägt an:** Manche Scanner melden PyInstaller-exes mit Tastatur-Hotkeys fälschlich.
   Die exe selbst bauen (unten) oder eine Ausnahme setzen.
-- **Etwas anderes:** `%APPDATA%\ChessTrainer\log.txt` ansehen und `ChessTrainer.exe --selftest` ausführen
-  (Ergebnis in `selftest.txt` im selben Ordner), dann [ein Issue öffnen](../../issues/new/choose).
+- **Etwas anderes:** `log.txt` in `%APPDATA%\ChessTrainer` (bzw. `~/ChessTrainer`) ansehen und `ChessTrainer --selftest`
+  ausführen (Ergebnis in `selftest.txt` im selben Ordner), dann [ein Issue öffnen](../../issues/new/choose).
 
 ## Selbst bauen
 
-**Auf GitHub (ohne lokale Einrichtung):** Repo forken, dann *Actions → Build Windows exe → Run workflow*.
-Die exe hängt am Workflow-Lauf. Ein Tag wie `v1.0.0` veröffentlicht sie zusätzlich als Release.
+**Auf GitHub (ohne lokale Einrichtung):** Repo forken, dann *Actions → Build & Release → Run workflow*.
+Fertige Pakete für Windows, macOS und Linux hängen am Workflow-Lauf. Ein Tag wie `v1.2.0` veröffentlicht sie zusätzlich als Release.
 
 **Lokal unter Windows:** [Python 3.10+](https://www.python.org/downloads/) installieren (*Add to PATH*
 anhaken), dann **`build.bat`** doppelklicken. Das Skript richtet eine Build-Umgebung ein, lädt das aktuelle
@@ -121,21 +136,31 @@ Stockfish, baut `dist\ChessTrainer.exe` und führt einen Selbsttest aus. **Node.
 Oberfläche liegt fertig gebaut in `web/dist`. Nur wenn du etwas in `web/src` oder `locales/` geändert hast:
 `build.bat ui` (dafür braucht es Node.js).
 
-**Aus dem Quellcode starten:** **`start.bat`** doppelklicken – außer Python musst du nichts installieren
+**Aus dem Quellcode starten (Windows):** **`start.bat`** doppelklicken – außer Python musst du nichts installieren
 (kein Node.js, kein manuelles `pip install`). Beim ersten Mal legt es eine virtuelle Umgebung in `.venv`
 an, installiert die Pakete und lädt Stockfish (1–2 Minuten); danach startet es sofort. Das Konsolenfenster
 offen lassen, solange du die App nutzt – dort erscheinen eventuelle Fehler.
 
 ```
-start.bat                 # die App (Bibliothek + Live-Trainer), wie die exe
-start.bat --browser       # App im Browser statt im eigenen Fenster
-start.bat --overlay       # nur das Overlay
-start.bat --calibrate     # nur die Kalibrierung
+start.bat                       # die App (Bibliothek + Live-Trainer), wie die exe
+start.bat --browser             # App im Browser statt im eigenen Fenster
+start.bat --overlay             # nur das Overlay
+start.bat --calibrate           # nur die Kalibrierung (Auto-Erkennung + manueller Fallback)
+start.bat --calibrate --manual  # manuelle Multi-Monitor-Auswahl erzwingen
+```
+
+**Aus dem Quellcode starten (macOS / Linux):**
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+./tools/get-stockfish.sh
+python app.py
 ```
 
 ## Entwicklung
 
-Nur nötig, wenn du am Code etwas ändern willst. Node.js braucht es nur für Änderungen an der Oberfläche (`web/`).
+Nur nötig, wenn du am Code etwas ändern willst. Node.js braucht es nur für Änderungen an der Oberfläche (`web/`) oder Übersetzungen (`locales/`).
 
 ```
 pip install -r requirements-dev.txt
@@ -145,7 +170,7 @@ cd web
 npm ci
 npm run dev                          # Oberfläche mit Live-Reload; Backend im zweiten Terminal:
 python ..\app.py --browser --port 8765
-npm run build                        # web/dist neu bauen (mit committen – exe und start.bat nutzen es)
+npm run build                        # web/dist neu bauen (mit committen – Pakete und start.bat nutzen es)
 ```
 
 Aufbau des Projekts, Funktionsweise des Overlays und die Regeln der Zugklassifizierung stehen in der
@@ -162,4 +187,4 @@ Oberfläche neu bauen. `pytest tests/test_locales.py` prüft, ob alles vollstän
 
 Chess Trainer ist freie Software unter der [GNU General Public License v3.0](LICENSE) (oder einer späteren
 Version). Eingebunden sind Stockfish, chessground und python-chess, ebenfalls GPL-3.0 – siehe
-[THIRD-PARTY.md](THIRD-PARTY.md). Wer die exe weitergibt, muss auch den Quellcode verfügbar machen.
+[THIRD-PARTY.md](THIRD-PARTY.md). Wer ein Paket weitergibt, muss auch den Quellcode verfügbar machen.

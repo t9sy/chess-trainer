@@ -341,5 +341,9 @@
   "acc.manage": "Edytuj",
   "acc.auto_analyzing": "Auto-analiza (pozostało {n}) …",
   "live.cal_auto_saved": "Szachownica wykryta i skalibrowana automatycznie ✓",
-  "cal.auto_not_found": "Nie wykryto szachownicy automatycznie – zaznacz prostokąt wokół pozycji wyjściowej na dowolnym monitorze  |  Esc = anuluj"
+  "cal.auto_not_found": "Nie wykryto szachownicy automatycznie – zaznacz prostokąt wokół pozycji wyjściowej na dowolnym monitorze  |  Esc = anuluj",
+  "fp.warning_title": "Nakładka wyłączona — blokada anty-cheat",
+  "fp.warning_body": "Wykryto trwającą partię online ({site}). Chess Trainer wyłączył i zablokował nakładkę z powodu zasad fair play, niezależnie od ustawień.",
+  "fp.online_detected": "Aktywna partia online ({site})",
+  "fp.dismiss": "OK"
 }

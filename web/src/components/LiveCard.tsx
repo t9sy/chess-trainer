@@ -16,14 +16,23 @@ export function LiveCard({ onChange }: { onChange?: () => void }) {
   const [s, setS] = useState<LiveStatus | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [blockedAlert, setBlockedAlert] = useState<{ site: string; ts: number } | null>(null);
+  const [dismissedTs, setDismissedTs] = useState<number>(0);
   const [showHotkeys, setShowHotkeys] = useState(false);
 
-  const refresh = () => api.live().then(setS).catch(() => {});
+  const refresh = () =>
+    api.live().then((data) => {
+      setS(data);
+      if (data.blocked && data.blocked.ts > dismissedTs) {
+        setBlockedAlert((cur) => (!cur || data.blocked!.ts > cur.ts ? data.blocked! : cur));
+      }
+    }).catch(() => {});
+
   useEffect(() => {
     refresh();
-    const t = setInterval(refresh, 2000);
-    return () => clearInterval(t);
-  }, []);
+    const timer = setInterval(refresh, 2000);
+    return () => clearInterval(timer);
+  }, [dismissedTs]);
 
   const run = async (key: string, fn: () => Promise<{ ok: boolean; error?: string }>, okMsg?: string, failMsg?: string) => {
     setBusy(key); setMsg(null);
@@ -34,8 +43,24 @@ export function LiveCard({ onChange }: { onChange?: () => void }) {
     setBusy(null); refresh(); onChange?.();
   };
 
+  const startOverlay = async () => {
+    setBusy("start"); setMsg(null);
+    try {
+      const r = await api.startOverlay();
+      if (r.blocked) {
+        setBlockedAlert({ site: r.site || "Online", ts: r.ts || Date.now() / 1000 });
+      } else if (!r.ok) {
+        setMsg(r.error || t("common.failed"));
+      } else {
+        setBlockedAlert(null);
+      }
+    } catch (e) { setMsg((e as Error).message); }
+    setBusy(null); refresh(); onChange?.();
+  };
+
   if (!s) return null;
   const ready = s.engine_ok && s.calibrated;
+  const activeBlock = blockedAlert && blockedAlert.ts > dismissedTs ? blockedAlert : null;
   return (
     <section className="live">
       <div className="live-head">
@@ -45,6 +70,7 @@ export function LiveCard({ onChange }: { onChange?: () => void }) {
             <span className={`st ${s.engine_ok ? "ok" : "bad"}`}>{s.engine_ok ? "✓" : "✗"} Stockfish</span>
             <span className={`st ${s.calibrated ? "ok" : "warn"}`}>{s.calibrated ? `✓ ${t("live.calibrated")}` : `○ ${t("live.not_calibrated")}`}</span>
             {s.overlay_running && <span className="st run">● {t("live.running")}</span>}
+            {s.online_match && <span className="st bad">⛔ {t("fp.online_detected", { site: s.online_match })}</span>}
           </div>
         </div>
         <div className="live-actions">
@@ -64,7 +90,7 @@ export function LiveCard({ onChange }: { onChange?: () => void }) {
               {t("live.stop")}
             </button>
           ) : (
-            <button className="btn primary" disabled={!!busy || !ready} onClick={() => run("start", api.startOverlay)}
+            <button className="btn primary" disabled={!!busy || !ready} onClick={startOverlay}
               title={ready ? "" : t("live.calibrate_first")}>
               {t("live.start")}
             </button>
@@ -73,6 +99,21 @@ export function LiveCard({ onChange }: { onChange?: () => void }) {
           <button className="btn ghost" onClick={() => api.openGamesFolder()} title={s.games_dir}>{t("live.games")}</button>
         </div>
       </div>
+      {activeBlock && (
+        <div key={activeBlock.ts} className="live-blocked" role="alert">
+          <div className="live-blocked-content">
+            <strong>⚠ {t("fp.warning_title")}</strong>
+            <p>{t("fp.warning_body", { site: activeBlock.site })}</p>
+          </div>
+          <button
+            className="btn small ghost"
+            aria-label={t("fp.dismiss")}
+            onClick={() => { setDismissedTs(activeBlock.ts); setBlockedAlert(null); }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
       <p className="muted small live-hint">
         {!s.calibrated
           ? t("live.hint_cal", { button: t("live.calibrate") })

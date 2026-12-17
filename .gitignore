@@ -13,6 +13,7 @@ templates.npz
 log.txt
 selftest.txt
 overlay.stop
+overlay.blocked.json
 .pytest_cache/
 *.pyc
 .DS_Store

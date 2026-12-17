@@ -1,7 +1,7 @@
-"""Analyse-Oberflaeche starten: gespeicherte Partien ansehen und auswerten.
+"""Launch the analysis UI: view and review saved games.
 
-  python analyzer.py            eigenes Fenster (WebView2), sonst Browser
-  python analyzer.py --browser  immer im Browser oeffnen
+  python analyzer.py            Native window (pywebview), otherwise default browser
+  python analyzer.py --browser  Always open in the default browser
 """
 import argparse
 import os
@@ -17,7 +17,7 @@ import server
 
 def main(browser: bool = False, port: int = 0):
     cfg = config.load()
-    # Beispielpartie beim ersten Start
+    # Copy sample game on first launch
     example = os.path.join(config.DATA_DIR, "beispiel_opernpartie.pgn")
     os.makedirs(config.GAMES_DIR, exist_ok=True)
     if os.path.exists(example) and not any(f.endswith(".pgn") for f in os.listdir(config.GAMES_DIR)):
@@ -26,19 +26,19 @@ def main(browser: bool = False, port: int = 0):
     srv = server.make_server(cfg, port)
     url = f"http://127.0.0.1:{srv.server_address[1]}/"
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    print(f"Analyse läuft auf {url}")
+    print(f"Analysis UI running at {url}")
 
     if not browser:
         try:
-            import webview  # pywebview -> unter Windows Edge WebView2
+            import webview  # pywebview -> Edge WebView2 on Windows
             win = webview.create_window("Chess Trainer", url, width=1400, height=900, min_size=(1000, 680),
                                         background_color="#161512")
-            # Beim Kalibrieren muss das Brett sichtbar sein -> App-Fenster kurz minimieren
+            # Minimize the app window briefly during calibration so the board is visible
             server.Handler.control.hooks = {"hide": win.minimize, "show": win.restore}
             webview.start()
             return
         except Exception as ex:
-            print(f"Eigenes Fenster nicht verfügbar ({ex}), öffne Browser …")
+            print(f"Native window unavailable ({ex}), opening browser ...")
     webbrowser.open(url)
     try:
         while True:
@@ -49,7 +49,7 @@ def main(browser: bool = False, port: int = 0):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--browser", action="store_true", help="im Standardbrowser öffnen")
+    ap.add_argument("--browser", action="store_true", help="Open in the default browser")
     ap.add_argument("--port", type=int, default=0)
     args = ap.parse_args()
     main(args.browser, args.port)

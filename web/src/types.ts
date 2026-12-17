@@ -118,6 +118,8 @@ export interface LiveStatus {
   games_dir: string;
   frozen: boolean;
   hotkeys?: HotkeyMap;
+  blocked?: { site: string; ts: number } | null;
+  online_match?: string | null;
 }
 
 export type LocalizedText = { en: string; de?: string; [k: string]: string | undefined };

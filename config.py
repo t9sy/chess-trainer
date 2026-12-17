@@ -20,6 +20,7 @@ GAMES_DIR = os.path.join(USER_DIR, "games")
 COURSES_PROGRESS_PATH = os.path.join(USER_DIR, "courses_progress.json")
 LOG_PATH = os.path.join(USER_DIR, "log.txt")
 STOP_FLAG = os.path.join(USER_DIR, "overlay.stop")
+BLOCKED_FLAG = os.path.join(USER_DIR, "overlay.blocked.json")
 DATA_DIR = os.path.join(RES_DIR, "data")
 WEB_DIR = os.path.join(RES_DIR, "web", "dist")
 STOCKFISH_DEFAULT = "stockfish/stockfish.exe" if sys.platform == "win32" else "stockfish/stockfish"

@@ -4,5 +4,5 @@
 *.png binary
 *.ico binary
 *.gz binary
-# Gebaute Oberflaeche nicht in Diffs/Statistiken zeigen
+# Hide built frontend assets from diffs and language stats
 web/dist/** linguist-generated=true -diff

@@ -335,5 +335,9 @@
   "acc.manage": "Modifier",
   "acc.auto_analyzing": "Analyse auto ({n} restantes) …",
   "live.cal_auto_saved": "Échiquier détecté et calibré automatiquement ✓",
-  "cal.auto_not_found": "Aucun échiquier détecté automatiquement – tracez un rectangle autour de la position initiale sur n'importe quel écran  |  Échap = annuler"
+  "cal.auto_not_found": "Aucun échiquier détecté automatiquement – tracez un rectangle autour de la position initiale sur n'importe quel écran  |  Échap = annuler",
+  "fp.warning_title": "Overlay désactivé — restriction anti-triche",
+  "fp.warning_body": "Une partie en ligne active a été détectée ({site}). Chess Trainer a arrêté et bloqué l'overlay en raison des restrictions anti-triche, quels que soient vos paramètres.",
+  "fp.online_detected": "Partie en ligne active ({site})",
+  "fp.dismiss": "OK"
 }

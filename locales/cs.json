@@ -336,5 +336,9 @@
   "acc.manage": "Upravit",
   "acc.auto_analyzing": "Auto-analýza (zbývá {n}) …",
   "live.cal_auto_saved": "Šachovnice automaticky rozpoznána a zkalibrována ✓",
-  "cal.auto_not_found": "Šachovnice nebyla automaticky rozpoznána – natáhněte obdélník kolem výchozího postavení na libovolném monitoru  |  Esc = zrušit"
+  "cal.auto_not_found": "Šachovnice nebyla automaticky rozpoznána – natáhněte obdélník kolem výchozího postavení na libovolném monitoru  |  Esc = zrušit",
+  "fp.warning_title": "Overlay ukončen — omezení proti podvádění",
+  "fp.warning_body": "Byla rozpoznána probíhající online partie ({site}). Chess Trainer kvůli pravidlům proti podvádění overlay bez ohledu na nastavení ukončil a zablokoval.",
+  "fp.online_detected": "Online partie aktivní ({site})",
+  "fp.dismiss": "OK"
 }

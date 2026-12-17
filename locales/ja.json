@@ -331,5 +331,9 @@
   "acc.manage": "編集",
   "acc.auto_analyzing": "自動解析中（残り {n} 局）…",
   "live.cal_auto_saved": "盤面を自動検出してキャリブレーションしました ✓",
-  "cal.auto_not_found": "盤面を自動検出できませんでした – 任意のモニターで初期配置の盤面を四角で囲んでください  |  Esc = キャンセル"
+  "cal.auto_not_found": "盤面を自動検出できませんでした – 任意のモニターで初期配置の盤面を四角で囲んでください  |  Esc = キャンセル",
+  "fp.warning_title": "オーバーレイ停止 — 不正防止制限",
+  "fp.warning_body": "オンライン対局の進行を検出しました（{site}）。不正防止制限のため、設定にかかわらず Chess Trainer はオーバーレイを終了・ブロックしました。",
+  "fp.online_detected": "オンライン対局中（{site}）",
+  "fp.dismiss": "OK"
 }

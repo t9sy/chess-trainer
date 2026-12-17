@@ -10,6 +10,12 @@ Versions follow `vMAJOR.MINOR.PATCH`:
 
 When releasing a new version, update `CHANGELOG.md` and `USER_AGENT` in `accounts.py`, then push a matching `vX.Y.Z` tag.
 
+## v1.2.0
+
+- **Online Match Blocker (Fair Play):** Automatically detects active online chess matches (Chess.com, Lichess, and other online platforms via window titles, browser URLs, and live player-strip clocks) and blocks the overlay from loading — or shuts it down immediately mid-session — regardless of user settings
+- Displays a flashing anti-cheat restriction warning both on-screen and inside the Live Trainer panel whenever the overlay is blocked or shut down, while still allowing offline/local boards, bot games, puzzles, studies, and analysis boards
+- Full warning translations across all 10 supported languages
+
 ## v1.1.4
 
 - Add macOS (Apple Silicon `.dmg`) and Linux (`x86_64` `.tar.gz`) builds to GitHub Actions releases, with cross-platform Stockfish packaging and `pynput` Darwin support in `ChessTrainer.spec` (#5)

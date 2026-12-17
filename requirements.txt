@@ -1,8 +1,8 @@
-# Laufzeit (Overlay + Analyse)
+# Runtime dependencies (overlay + analysis)
 mss>=9.0
 numpy>=1.24
 pillow>=10.0
 chess>=1.10
 pynput>=1.7
-# Optional: pywebview (natives App-Fenster). Wird von start.bat/build.bat separat installiert,
-# weil die Installation auf manchen Systemen scheitert – dann öffnet sich die Analyse im Browser.
+# Optional: pywebview (native app window). Installed separately by start.bat/build.bat
+# because installation can fail on some systems - the app then opens in the browser instead.

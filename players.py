@@ -285,9 +285,27 @@ def parse_player_name(lines: list[dict], strip_h: int = 56, prefer_bottom: bool 
     return candidates[0][1]
 
 
-def read_players(top_rgb: np.ndarray | None, bottom_rgb: np.ndarray | None,
-                 white_bottom: bool) -> tuple[str | None, str | None]:
-    """Liest (white_name, black_name) aus den Screenshots ueber und unter dem Brett."""
+def lines_have_clock(lines: list[dict]) -> bool:
+    """Prueft, ob in den OCR-Zeilen einer Spielerleiste eine Schachuhr (z.B. 09:45) steht."""
+    for ln in lines or []:
+        words = ln.get("words") or []
+        if words:
+            for w in words:
+                if _CLOCK_RE.match(str(w.get("t", "")).strip()):
+                    return True
+        elif ln.get("text"):
+            for tok in str(ln["text"]).split():
+                if _CLOCK_RE.match(tok.strip()):
+                    return True
+    return False
+
+
+def read_players_with_clocks(
+    top_rgb: np.ndarray | None,
+    bottom_rgb: np.ndarray | None,
+    white_bottom: bool,
+) -> tuple[str | None, str | None, bool]:
+    """Liest (white_name, black_name, has_clocks) aus den Spielerleisten."""
     imgs: list[Image.Image] = []
     slots: list[tuple[str, int]] = []
     if top_rgb is not None and top_rgb.size:
@@ -297,13 +315,24 @@ def read_players(top_rgb: np.ndarray | None, bottom_rgb: np.ndarray | None,
         imgs.append(preprocess_strip(bottom_rgb))
         slots.append(("bottom", int(bottom_rgb.shape[0])))
     if not imgs:
-        return None, None
+        return None, None, False
 
     results = ocr_images(imgs)
     names: dict[str, str | None] = {"top": None, "bottom": None}
+    clocks = 0
     for (slot, h), lines in zip(slots, results):
         names[slot] = parse_player_name(lines, strip_h=h, prefer_bottom=(slot == "top"))
+        if lines_have_clock(lines):
+            clocks += 1
 
+    has_clocks = clocks > 0
     if white_bottom:
-        return names["bottom"], names["top"]
-    return names["top"], names["bottom"]
+        return names["bottom"], names["top"], has_clocks
+    return names["top"], names["bottom"], has_clocks
+
+
+def read_players(top_rgb: np.ndarray | None, bottom_rgb: np.ndarray | None,
+                 white_bottom: bool) -> tuple[str | None, str | None]:
+    """Liest (white_name, black_name) aus den Screenshots ueber und unter dem Brett."""
+    white, black, _ = read_players_with_clocks(top_rgb, bottom_rgb, white_bottom)
+    return white, black

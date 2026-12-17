@@ -17,10 +17,10 @@ body:
     validations:
       required: true
   - type: input
-    id: windows
+    id: os
     attributes:
-      label: Windows version and display scaling
-      placeholder: Windows 11 23H2, 150 %
+      label: OS version and display scaling
+      placeholder: Windows 11 23H2 (150 %), macOS 15, or Ubuntu 24.04
   - type: input
     id: site
     attributes:

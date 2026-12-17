@@ -1,12 +1,12 @@
-"""Chess Trainer: scannt das Brett auf dem Bildschirm und zeigt Stockfish-Vorschlaege als Overlay.
+"""Chess Trainer: scans a chess board on screen and displays Stockfish suggestions as an overlay.
 
-  python main.py --calibrate   Brett markieren (Grundstellung muss sichtbar sein)
-  python main.py               Overlay starten
+  python main.py --calibrate   Calibrate board (starting position must be visible)
+  python main.py               Start the overlay
 
-Analyse gespeicherter Partien:  python analyzer.py
+Analyze saved games:  python analyzer.py
 
-Hotkeys:  F6 Einstellungen | F7 Hinweis zeigen | F8 Overlay an/aus | F9 Zugrecht wechseln |
-          F10 Brett drehen | F11 Partie zuruecksetzen | F12 Beenden
+Default hotkeys:  F6 Settings | F7 Show hint | F8 Overlay on/off | F9 Switch side to move |
+                  F10 Flip board | F11 Reset game | F12 Quit
 """
 import argparse
 import os
@@ -23,6 +23,7 @@ MSS = getattr(mss, "MSS", None) or mss.mss
 import numpy as np
 
 import config
+import fairplay
 import hotkeys
 import i18n
 from i18n import t
@@ -76,6 +77,7 @@ class App:
         self._eng_reconfig: dict | None = None
         self._eng_reset_prev = False
         self._ocr_busy = False
+        self._blocked_match: fairplay.OnlineMatch | None = None
 
         self.root = tk.Tk()
         self.root.withdraw()
@@ -262,8 +264,12 @@ class App:
 
         def run():
             try:
-                white_name, black_name = players.read_players(top_rgb, bot_rgb, white_bottom)
+                white_name, black_name, has_clocks = players.read_players_with_clocks(top_rgb, bot_rgb, white_bottom)
                 self.recorder.set_metadata(board, white=white_name, black=black_name, site=site)
+                ocr_match = fairplay.check_ocr_online_match(site, white_name, black_name, has_clocks=has_clocks)
+                if ocr_match is not None and self.running:
+                    self.running = False
+                    self.q.put(("blocked", ocr_match))
             except Exception:
                 pass
             finally:
@@ -292,6 +298,14 @@ class App:
                     except OSError:
                         pass
                     self.q.put(("quit",))
+                    return
+
+                # Online-Match-Blocker: unabhaengig von allen Einstellungen pruefen
+                online_match = fairplay.check_online_match(board=b)
+                if online_match is not None:
+                    self.running = False
+                    self.q.put(("blocked", online_match))
+                    return
                 while not self.cmd.empty():
                     c = self.cmd.get()
                     if c[0] == "flip_turn":
@@ -390,6 +404,11 @@ class App:
                     self.capture_ok.set()
                 elif kind == "unhide":
                     self.overlay.hide_for_capture(False)
+                elif kind == "blocked":
+                    self._blocked_match = msg[1]
+                    fairplay.record_block(msg[1])
+                    self.quit()
+                    return
                 elif kind == "quit":
                     self.quit()
                     return
@@ -421,6 +440,8 @@ class App:
 
     def run(self):
         self.root.mainloop()
+        if self._blocked_match is not None:
+            fairplay.show_blocked_warning(self._blocked_match.site, board=self.cfg.get("board"))
 
 
 def _error_box(msg: str):
@@ -442,6 +463,13 @@ def run_overlay():
         os.remove(config.STOP_FLAG)
     except OSError:
         pass
+    fairplay.clear_block()
+    match = fairplay.check_online_match(board=cfg.get("board"))
+    if match is not None:
+        fairplay.record_block(match)
+        print(t("fp.warning_body", site=match.site))
+        fairplay.show_blocked_warning(match.site, board=cfg.get("board"))
+        return
     if not cfg["board"] or not os.path.exists(config.TEMPLATES_PATH):
         return _error_box(t("err.not_calibrated"))
     if not os.path.exists(cfg["stockfish_path"]):
@@ -450,27 +478,35 @@ def run_overlay():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Stockfish-Trainingsoverlay")
-    ap.add_argument("--calibrate", action="store_true", help="Brett neu kalibrieren (automatisch oder manuell)")
-    ap.add_argument("--manual", action="store_true", help="Automatische Bretterkennung ueberspringen")
+    ap = argparse.ArgumentParser(description="Stockfish training overlay")
+    ap.add_argument("--calibrate", action="store_true", help="Recalibrate board (automatic or manual)")
+    ap.add_argument("--manual", action="store_true", help="Skip automatic board detection")
     args = ap.parse_args()
     cfg = config.load()
 
     if args.calibrate or not cfg["board"] or not os.path.exists(config.TEMPLATES_PATH):
         import calibrate
-        print("Kalibrierung: Suche Brett in Grundstellung auf allen Monitoren ...")
+        print("Calibration: searching for a starting-position board across all monitors ...")
         time.sleep(1.5)
         if not calibrate.run(cfg, auto=not args.manual):
-            print("Kalibrierung abgebrochen.")
+            print("Calibration canceled.")
             return
-        print(f"Gespeichert. Weiss unten: {cfg['white_bottom']}")
+        print(f"Saved. White at bottom: {cfg['white_bottom']}")
         if args.calibrate:
             return
 
+    fairplay.clear_block()
+    match = fairplay.check_online_match(board=cfg.get("board"))
+    if match is not None:
+        fairplay.record_block(match)
+        print(t("fp.warning_body", site=match.site))
+        fairplay.show_blocked_warning(match.site, board=cfg.get("board"))
+        return
+
     if not os.path.exists(cfg["stockfish_path"]):
-        print(f"Stockfish nicht gefunden: {cfg['stockfish_path']}\n"
-              "-> stockfish.exe von https://stockfishchess.org/download/ in den Ordner 'stockfish' legen "
-              "oder 'stockfish_path' in config.json anpassen.")
+        print(f"Stockfish not found: {cfg['stockfish_path']}\n"
+              "-> Download Stockfish from https://stockfishchess.org/download/ into the 'stockfish' folder "
+              "or update 'stockfish_path' in config.json.")
         sys.exit(1)
     App(cfg).run()
 

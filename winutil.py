@@ -144,16 +144,72 @@ def exclude_from_capture(tk_window) -> bool:
         return False
 
 
-def window_title_at(x: int, y: int) -> str:
-    """Titel des obersten fremden sichtbaren Fensters an Bildschirmkoordinate (x, y)."""
+def _visible_windows_macos() -> list[tuple[int, str, dict]]:
+    """Best-Effort Fensterliste unter macOS (Browser-Fenstertitel via AppleScript)."""
+    try:
+        import subprocess
+        script = (
+            'set out to ""\n'
+            'tell application "System Events"\n'
+            '  repeat with p in (application processes whose visible is true)\n'
+            '    try\n'
+            '      repeat with w in windows of p\n'
+            '        set t to name of w\n'
+            '        if t is not "" then set out to out & t & linefeed\n'
+            '      end repeat\n'
+            '    end try\n'
+            '  end repeat\n'
+            'end tell\n'
+            'return out'
+        )
+        res = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=1.5)
+        if res.returncode != 0:
+            return []
+        return [(0, ln.strip(), {"left": 0, "top": 0, "width": 0, "height": 0})
+                for ln in (res.stdout or "").splitlines() if ln.strip()]
+    except Exception:
+        return []
+
+
+def _visible_windows_linux() -> list[tuple[int, str, dict]]:
+    """Best-Effort Fensterliste unter Linux (wmctrl -lG)."""
+    try:
+        import subprocess
+        res = subprocess.run(["wmctrl", "-lG"], capture_output=True, text=True, timeout=1.5)
+        if res.returncode != 0:
+            return []
+        out: list[tuple[int, str, dict]] = []
+        for ln in (res.stdout or "").splitlines():
+            parts = ln.split(None, 7)
+            if len(parts) < 8:
+                continue
+            try:
+                hwnd = int(parts[0], 16)
+                l, t, w, h = int(parts[2]), int(parts[3]), int(parts[4]), int(parts[5])
+                title = parts[7].strip()
+                if title and w > 0 and h > 0:
+                    out.append((hwnd, title, {"left": l, "top": t, "width": w, "height": h}))
+            except ValueError:
+                continue
+        return out
+    except Exception:
+        return []
+
+
+def visible_windows(*, skip_self: bool = True) -> list[tuple[int, str, dict]]:
+    """Gibt alle sichtbaren, nicht minimierten Fenster als [(hwnd, title, rect), ...] in Z-Order zurueck."""
     if not IS_WIN:
-        return ""
+        if sys.platform == "darwin":
+            return _visible_windows_macos()
+        if sys.platform.startswith("linux"):
+            return _visible_windows_linux()
+        return []
     try:
         from ctypes import wintypes
 
         u = ctypes.windll.user32
         my_pid = os.getpid()
-        found = [""]
+        out: list[tuple[int, str, dict]] = []
 
         class RECT(ctypes.Structure):
             _fields_ = [("left", ctypes.c_long), ("top", ctypes.c_long),
@@ -164,26 +220,91 @@ def window_title_at(x: int, y: int) -> str:
         def cb(hwnd, _lparam):
             if not u.IsWindowVisible(hwnd) or u.IsIconic(hwnd):
                 return True
-            pid = wintypes.DWORD()
-            u.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
-            if pid.value == my_pid:
+            if skip_self:
+                pid = wintypes.DWORD()
+                u.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+                if pid.value == my_pid:
+                    return True
+            length = u.GetWindowTextLengthW(hwnd)
+            if length <= 0:
+                return True
+            buf = ctypes.create_unicode_buffer(length + 1)
+            u.GetWindowTextW(hwnd, buf, length + 1)
+            title = buf.value.strip()
+            if not title:
                 return True
             rc = RECT()
             if not u.GetWindowRect(hwnd, ctypes.byref(rc)):
                 return True
-            if rc.left <= x < rc.right and rc.top <= y < rc.bottom:
-                length = u.GetWindowTextLengthW(hwnd)
-                if length > 0:
-                    buf = ctypes.create_unicode_buffer(length + 1)
-                    u.GetWindowTextW(hwnd, buf, length + 1)
-                    title = buf.value.strip()
-                    if title:
-                        found[0] = title
-                        return False
+            w, h = rc.right - rc.left, rc.bottom - rc.top
+            if w <= 0 or h <= 0:
+                return True
+            out.append((int(hwnd), title, {"left": int(rc.left), "top": int(rc.top), "width": int(w), "height": int(h)}))
             return True
 
         u.EnumWindows(enum_proc(cb), 0)
-        return found[0]
+        return out
+    except Exception:
+        return []
+
+
+def window_title_at(x: int, y: int) -> str:
+    """Titel des obersten fremden sichtbaren Fensters an Bildschirmkoordinate (x, y)."""
+    for _hwnd, title, rc in visible_windows(skip_self=True):
+        if rc["left"] <= x < rc["left"] + rc["width"] and rc["top"] <= y < rc["top"] + rc["height"]:
+            return title
+    return ""
+
+
+_PS_BROWSER_URL_SCRIPT = r"""
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName UIAutomationClient
+Add-Type -AssemblyName UIAutomationTypes
+$hwnd = [IntPtr]([long]$env:CT_UIA_HWND)
+$root = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+if ($null -eq $root) { exit 0 }
+$cond = New-Object System.Windows.Automation.PropertyCondition(
+    [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+    [System.Windows.Automation.ControlType]::Edit
+)
+$edits = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+foreach ($el in $edits) {
+    $pat = $null
+    if ($el.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$pat)) {
+        $val = [string]$pat.Current.Value
+        if ($val -match '(?i)(^https?://|[a-z0-9-]+\.(com|org|net|io|gg|game)(/|$))') {
+            [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+            Write-Output $val.Trim()
+            exit 0
+        }
+    }
+}
+"""
+
+
+def browser_url_for_hwnd(hwnd: int, timeout: float = 2.0) -> str:
+    """Liest die aktive Adresszeilen-URL eines Browser-Fensters via Windows UI Automation."""
+    if not IS_WIN or not hwnd:
+        return ""
+    try:
+        import subprocess
+        env = dict(os.environ, CT_UIA_HWND=str(int(hwnd)))
+        kwargs: dict = {
+            "capture_output": True,
+            "text": True,
+            "encoding": "utf-8",
+            "timeout": timeout,
+            "env": env,
+        }
+        if hasattr(subprocess, "CREATE_NO_WINDOW"):
+            kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+        res = subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", _PS_BROWSER_URL_SCRIPT],
+            **kwargs,
+        )
+        if res.returncode != 0:
+            return ""
+        return (res.stdout or "").strip().splitlines()[0].strip() if (res.stdout or "").strip() else ""
     except Exception:
         return ""
 

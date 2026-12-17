@@ -3,7 +3,7 @@
 Chess Trainer is licensed under the GNU GPL v3.0 or later (see [LICENSE](LICENSE)). It includes or uses the
 following components. Their licenses apply to the respective parts.
 
-## Bundled in `ChessTrainer.exe`
+## Bundled in releases (Windows, macOS, Linux)
 
 | Component | Use | License | Source |
 |---|---|---|---|

@@ -1,13 +1,13 @@
 # ♞ Chess Trainer
 
-**Stockfish overlay and free game review for Windows – a learning tool.**
+**Stockfish overlay, interactive courses, and free local game review for Windows, macOS, and Linux – a learning tool.**
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
-Chess Trainer scans a chess board on your screen (chess.com, lichess, any site or app), recognizes the
-position and shows Stockfish's suggestions as arrows right on top of the board. Every game it follows is
-saved automatically, and you can review it afterwards with a chess.com-style analysis – brilliant moves,
+Chess Trainer scans a chess board on your screen (local apps, bot games, analysis boards, or training sessions),
+recognizes the position and shows Stockfish's suggestions as arrows right on top of the board. Every game it
+follows is saved automatically, and you can review it afterwards with a chess.com-style analysis – brilliant moves,
 blunders, accuracy, a coach that explains your mistakes and drills built from them. Everything runs locally
 and is free.
 
@@ -16,21 +16,30 @@ and is free.
 ![Game review](docs/screenshots/review.png)
 
 > [!IMPORTANT]
-> **Fair play.** This is a training tool. Use it for analysis, games against bots and private games with
-> friends who know about it. Using it in rated games against real people is cheating – chess.com and lichess
-> detect engine assistance and ban for it. Chess Trainer is not affiliated with chess.com or lichess.
+> **Fair play & built-in Online Match Blocker.** Chess Trainer is strictly a training tool for analysis,
+> bot/computer games, puzzles, and offline practice. **The overlay automatically detects active online matches**
+> (Chess.com, Lichess, Chess24, and other online platforms) and **blocks loading or shuts itself down immediately**
+> with a flashing warning due to cheating restrictions – regardless of your settings. Chess Trainer is not
+> affiliated with chess.com or lichess.
 
 ## Features
 
 **Live trainer (overlay)**
+- **Automatic board detection & multi-monitor support:** automatically finds a starting-position board across
+  all connected monitors (including secondary monitors with negative coordinates and mixed DPI scaling); only
+  opens the multi-monitor manual selector if no board is detected automatically
+- **Online match blocker (Fair Play):** automatically blocks or shuts down the overlay with a flashing warning
+  whenever an active online match is detected, regardless of settings, while allowing bot games, analysis boards,
+  puzzles, studies, and local chess apps
 - Recognizes the board from the screen – no browser extension, works with most 2D board themes
-- Arrows for the best move(s), evaluation and engine lines in a small movable panel
+- Arrows for the best move(s), evaluation and engine lines in a small movable panel that stays on the board's monitor
 - **Training mode:** nothing is shown while you think; after your move it is rated
   (best / good / inaccuracy / mistake / blunder) and the better move appears
 - Adjustable playing strength (Elo 1320–3190 or skill 0–20) for the suggestions; the evaluation always
   uses full strength
 - Hint only on key press, or with a delay so you think first
-- Games are saved automatically as PGN
+- Fully customizable and optional hotkeys
+- Games are saved automatically as PGN (with automatic player-name and site detection on Windows)
 
 **Game review**
 - Move classification: Brilliant !!, Great !, Best, Excellent, Good, Book, Inaccuracy ?!, Mistake ?,
@@ -49,7 +58,8 @@ and is free.
 - Animated setup moves, automatic opponent replies on multi-move puzzles, progressive hints and persistent progress
 
 **General**
-- One `ChessTrainer.exe` with Stockfish built in – nothing to install
+- Prebuilt standalone releases with Stockfish built in for **Windows** (`ChessTrainer.exe`), **macOS Apple Silicon**
+  (`ChessTrainer-macOS-arm64.dmg`), and **Linux x86_64** (`ChessTrainer-Linux-x86_64.tar.gz`) – nothing to install
 - 10 languages: English (US/UK), Deutsch, Français, Čeština, Polski, Русский, 日本語, 中文（简体）,
   الدارجة المغربية (Moroccan Darija, right-to-left) –
   screenshots: [Darija](docs/screenshots/rtl-darija.png), [Japanese](docs/screenshots/review-japanese.png)
@@ -60,17 +70,19 @@ and is free.
 
 ## Quick start
 
-1. Download **`ChessTrainer.exe`** from the [latest release](../../releases/latest).
-2. Double-click it. Windows SmartScreen may warn you because the exe is not signed:
-   *More info → Run anyway*. The first start takes a few seconds.
-3. The app opens with your library. Open a game **in the starting position** in your browser
-   (chess.com, lichess, …), then click **Calibrate board** in the *Live trainer* card.
-   The app minimizes – drag a rectangle around the board and press **Enter**.
-4. Click **▶ Start overlay** and play. Arrows and the info panel appear over the board.
-5. Click **Stop overlay** (or press F12) when you're done. The game is saved and shows up in the library –
+1. Download the package for your OS from the [latest release](../../releases/latest):
+   - **Windows:** `ChessTrainer.exe` (if SmartScreen warns because it's unsigned: *More info → Run anyway*).
+   - **macOS (Apple Silicon):** `ChessTrainer-macOS-arm64.dmg` (unsigned app: right-click → *Open*, or run `xattr -cr /Applications/ChessTrainer.app`).
+   - **Linux (x86_64):** `ChessTrainer-Linux-x86_64.tar.gz` (`tar -xzf ChessTrainer-Linux-x86_64.tar.gz && ./ChessTrainer`).
+2. The app opens with your library. Open a board **in the starting position** on **any monitor**
+   (bot game, analysis board, or local chess app), then click **Calibrate board** in the *Live trainer* card.
+   Chess Trainer automatically scans all monitors and calibrates the board; if it isn't found automatically,
+   drag a rectangle around the board on any monitor and press **Enter**.
+3. Click **▶ Start overlay** and play. Arrows and the info panel appear over the board.
+4. Click **Stop overlay** (or press F12) when you're done. The game is saved and shows up in the library –
    click **Analyze** / **Review**.
 
-You only need to calibrate once – again only if you change the site, board size or zoom level.
+You only need to calibrate once – again only if you change the site, monitor, board size, or zoom level.
 
 ### Hotkeys (while the overlay runs)
 
@@ -90,7 +102,7 @@ In the review: ← → to step through moves, Home/End, F to flip the board, Esc
 
 ## Settings
 
-Open with F6. Changes apply immediately; **Save** keeps them for the next start.
+Open with F6. Changes apply immediately and stay synchronized between the app and a running overlay; **Save** keeps them for the next start.
 
 | Tab | Options |
 |---|---|
@@ -100,47 +112,61 @@ Open with F6. Changes apply immediately; **Save** keeps them for the next start.
 | Hotkeys | Click-to-record custom keys or `Ctrl`/`Alt`/`Shift` combinations for every overlay action, or disable individual hotkeys |
 | General | Language, scan interval, detection threshold |
 
-Settings, calibration, games and `log.txt` live in `%APPDATA%\ChessTrainer` and survive updates of the exe.
+Settings, calibration, games, and `log.txt` live in `%APPDATA%\ChessTrainer` on Windows (or `~/ChessTrainer` on macOS/Linux) and survive updates.
 When running from source they're stored in the project folder instead.
 
 ## Troubleshooting
 
+- **Overlay blocked / shut down with a flashing warning:** an active online chess match was detected on screen.
+  Close or finish the online match and use the overlay on bot games, analysis boards, or local chess apps instead.
+- **Auto-detection didn't find the board:** make sure the board is unobstructed and showing the **starting position**,
+  or simply mark the board manually when the multi-monitor selector opens (you can also pass `--calibrate --manual`).
 - **Pieces aren't recognized / wrong position:** recalibrate with the starting position visible. If it still
   fails, try a detection threshold between 20 and 45 (F6 → General). 3D or very unusual piece sets don't work.
 - **Wrong side to move:** happens if you start mid-game. Press F9; after the next move it's correct again.
-- **Arrows in the wrong place:** Windows scaling or browser zoom changed → recalibrate.
+- **Arrows in the wrong place:** display scaling, monitor layout, or browser zoom changed → recalibrate.
 - **Overlay flickers:** Windows older than 10 version 2004 can't hide the overlay from screenshots, so it's
   hidden briefly while scanning.
 - **Antivirus warning:** some scanners flag PyInstaller executables that use keyboard hotkeys. Build the exe
   yourself (below) or add an exception.
-- **Something else:** check `%APPDATA%\ChessTrainer\log.txt` and run `ChessTrainer.exe --selftest`
+- **Something else:** check `log.txt` in `%APPDATA%\ChessTrainer` (or `~/ChessTrainer`) and run `ChessTrainer --selftest`
   (result in `selftest.txt` in the same folder), then [open an issue](../../issues/new/choose).
 
 ## Build it yourself
 
-**On GitHub (no local setup):** fork the repo, then *Actions → Build Windows exe → Run workflow*. The exe is
-attached to the workflow run. Pushing a tag like `v1.0.0` also publishes it as a release.
+**On GitHub (no local setup):** fork the repo, then *Actions → Build & Release → Run workflow*. Packaged builds
+for Windows, macOS, and Linux are attached to the workflow run. Pushing a tag like `v1.2.0` also publishes them as a release.
 
 **Locally on Windows:** install [Python 3.10+](https://www.python.org/downloads/) (tick *Add to PATH*),
 then double-click **`build.bat`**. It sets up a build environment, downloads the current Stockfish, builds
 `dist\ChessTrainer.exe` and runs a self-test. **Node.js is not needed** – the UI is included prebuilt in
 `web/dist`. Only if you changed something in `web/src` or `locales/`, run `build.bat ui` (needs Node.js).
 
-**Run from source:** double-click **`start.bat`** – nothing else to install except Python (no Node.js,
+**Run from source (Windows):** double-click **`start.bat`** – nothing else to install except Python (no Node.js,
 no manual `pip install`). On the first start it creates a virtual environment in `.venv`, installs the
 packages and downloads Stockfish (1–2 minutes); afterwards it starts right away. Keep its console window
 open while you use the app – errors show up there.
 
 ```
-start.bat                 # the app (library + live trainer), same as the exe
-start.bat --browser       # open the app in your browser instead of a window
-start.bat --overlay       # only the overlay
-start.bat --calibrate     # only the calibration
+start.bat                       # the app (library + live trainer), same as the exe
+start.bat --browser             # open the app in your browser instead of a window
+start.bat --overlay             # only the overlay
+start.bat --calibrate           # only the calibration (auto-detect, manual fallback)
+start.bat --calibrate --manual  # force manual multi-monitor board selection
+```
+
+**Run from source (macOS / Linux):**
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+./tools/get-stockfish.sh
+python app.py
 ```
 
 ## Development
 
-Only needed if you want to change the code. Node.js is only required for changes to the UI (`web/`).
+Only needed if you want to change the code. Node.js is only required for changes to the UI (`web/`) or translations (`locales/`).
 
 ```
 pip install -r requirements-dev.txt
@@ -150,33 +176,35 @@ cd web
 npm ci
 npm run dev                          # UI with hot reload; start the backend in a second terminal:
 python ..\app.py --browser --port 8765
-npm run build                        # rebuild web/dist (commit it – the exe and start.bat use it)
+npm run build                        # rebuild web/dist (commit it – packaged builds and start.bat use it)
 ```
 
 ### Project layout
 
 | Path | What it does |
 |---|---|
-| `app.py` | Entry point of the exe: app window, `--overlay`, `--calibrate`, `--selftest` |
-| `vision.py`, `imgops.py` | Piece recognition: per-square background estimate, silhouettes, template matching |
+| `app.py` | Entry point of packaged builds: app window, `--overlay`, `--calibrate`, `--manual`, `--selftest` |
+| `vision.py`, `imgops.py` | Automatic chessboard detection across monitors, per-square background estimate, silhouettes, template matching |
 | `tracker.py` | Explains each new position by 1–2 legal moves → side to move, castling, en passant |
 | `engine.py`, `hints.py` | Stockfish (full strength + strength-limited instance), move rating |
-| `overlay.py`, `settings.py`, `hotkeys.py`, `calibrate.py`, `winutil.py` | Tk overlay (click-through, excluded from screen capture), settings window, custom hotkeys, calibration |
-| `main.py`, `recorder.py` | Overlay loop, automatic PGN recording |
+| `fairplay.py` | Online match blocker (window titles, browser URLs, OCR clocks) & flashing anti-cheat warning |
+| `overlay.py`, `settings.py`, `hotkeys.py`, `calibrate.py`, `winutil.py` | Multi-monitor Tk overlay (click-through, excluded from capture), settings window, custom hotkeys, auto/manual calibration |
+| `main.py`, `recorder.py`, `players.py` | Overlay loop, automatic PGN recording, Windows OCR player-name & clock detection |
 | `analysis.py` | Game review: classification, accuracy, phases, opening names |
 | `courses.py`, `data/courses.json` | Interactive playable courses and persistent lesson progress |
 | `accounts.py` | Public Lichess and Chess.com account game syncing |
 | `server.py`, `analyzer.py` | Local backend (127.0.0.1 only), auto-analysis queue and app window (pywebview / browser) |
 | `web/` | UI: Vite + React + TypeScript, board by [chessground](https://github.com/lichess-org/chessground) |
-| `locales/` | Translations, shared by overlay and UI |
-| `ChessTrainer.spec`, `build.bat`, `tools/` | Packaging into one exe |
+| `locales/` | Translations (10 languages), shared by overlay and UI |
+| `ChessTrainer.spec`, `build.bat`, `tools/` | Packaging for Windows, macOS, and Linux & Stockfish downloaders |
 
 ### How the overlay works
 
 ```
-screenshot (mss) → 64 squares → silhouette per square → compare with templates learned at calibration
-   → position → tracker (legal moves → side to move, castling, e.p.) → Stockfish (UCI)
-   → arrows in a transparent, click-through window that is excluded from screenshots
+online match check (fairplay) → screenshot (mss) → 64 squares → silhouette per square
+   → compare with templates learned at calibration → position
+   → tracker (legal moves → side to move, castling, e.p.) → Stockfish (UCI)
+   → arrows in a transparent, click-through window excluded from screenshots
 ```
 
 ### How moves are classified
@@ -197,4 +225,4 @@ Native speakers: please check the translation for your language in `locales/`.
 
 Chess Trainer is free software under the [GNU General Public License v3.0](LICENSE) (or any later version).
 It bundles Stockfish, chessground and python-chess, which are GPL-3.0 as well – see
-[THIRD-PARTY.md](THIRD-PARTY.md). If you distribute the exe, you must also make the source code available.
+[THIRD-PARTY.md](THIRD-PARTY.md). If you distribute a packaged build, you must also make the source code available.
