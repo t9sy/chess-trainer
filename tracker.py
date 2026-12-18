@@ -165,10 +165,7 @@ class GameTracker:
             self._set_board(b)
 
     def _confirm(self, target: _BB, needed: int) -> bool:
-        if self._pending is not None and self._pending[0] == target:
-            count = self._pending[1] + 1
-        else:
-            count = 1
+        count = self._pending[1] + 1 if (self._pending is not None and self._pending[0] == target) else 1
         self._pending = (target, count)
         return count >= needed
 

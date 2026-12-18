@@ -3,6 +3,7 @@ wird, den Nutzer auf einem beliebigen Monitor ein Rechteck ziehen lassen."""
 from __future__ import annotations
 
 import os
+from typing import Any
 import numpy as np
 
 import config
@@ -43,11 +44,11 @@ def save_calibration(
     save_cfg: bool = True,
 ) -> dict:
     """Speichert gelernte Templates und globale Bildschirmkoordinaten des Bretts."""
-    l, top, w, h = (int(v) for v in rect)
+    left, top, w, h = (int(v) for v in rect)
     rec.save(templates_path or config.TEMPLATES_PATH)
     cfg["monitor"] = int(mon_idx)
     cfg["board"] = {
-        "left": l + int(mon["left"]),
+        "left": left + int(mon["left"]),
         "top": top + int(mon["top"]),
         "width": w,
         "height": h,
@@ -102,14 +103,14 @@ def _run_manual(
     root.withdraw()
 
     initial_text = t("cal.auto_not_found") if auto_attempted else t("cal.step1")
-    state: dict = {
+    state: dict[str, Any] = {
         "start": None,
         "drag_idx": None,
         "rect": None,
         "sel_idx": None,
         "ok": False,
     }
-    overlays: list[dict] = []
+    overlays: list[dict[str, Any]] = []
 
     def set_banner(ov: dict, text: str, fill: str = "yellow"):
         cv = ov["cv"]
@@ -130,13 +131,13 @@ def _run_manual(
             ov["cv"].delete("sel")
             ov["cv"].delete("grid")
 
-    def draw_grid(cv, l: int, top: int, w: int, h: int):
+    def draw_grid(cv, left: int, top: int, w: int, h: int):
         cv.delete("grid")
         for k in range(9):
-            x = l + w * k / 8
+            x = left + w * k / 8
             y = top + h * k / 8
             cv.create_line(x, top, x, top + h, fill="#00ff66", width=2, tags="grid")
-            cv.create_line(l, y, l + w, y, fill="#00ff66", width=2, tags="grid")
+            cv.create_line(left, y, left + w, y, fill="#00ff66", width=2, tags="grid")
 
     def clamp_pt(mon: dict, x: int, y: int) -> tuple[int, int]:
         return max(0, min(int(mon["width"]) - 1, int(x))), max(0, min(int(mon["height"]) - 1, int(y)))
@@ -171,14 +172,14 @@ def _run_manual(
             state["start"] = None
             state["drag_idx"] = None
             cv.delete("sel")
-            l, top = min(x0, x1), min(y0, y1)
+            left, top = min(x0, x1), min(y0, y1)
             w, h = abs(x1 - x0), abs(y1 - y0)
             if w < 80 or h < 80:
                 return
-            l, top, w, h = refine_board_rect(ov["shot"], l, top, w, h)
-            state["rect"] = (l, top, w, h)
+            left, top, w, h = refine_board_rect(ov["shot"], left, top, w, h)
+            state["rect"] = (left, top, w, h)
             state["sel_idx"] = ov_idx
-            draw_grid(cv, l, top, w, h)
+            draw_grid(cv, left, top, w, h)
             set_all_banners(t("cal.step2"), fill="yellow")
             ov["win"].focus_force()
 
@@ -188,15 +189,15 @@ def _run_manual(
         if state["rect"] is None or state["sel_idx"] is None:
             return
         ov = overlays[state["sel_idx"]]
-        l, top, w, h = state["rect"]
+        left, top, w, h = state["rect"]
         try:
             rec, white_bottom = Recognizer.from_start_position(
-                ov["shot"][top:top + h, l:l + w], float(cfg["fg_threshold"]),
+                ov["shot"][top:top + h, left:left + w], float(cfg["fg_threshold"]),
             )
         except ValueError as ex:
             set_banner(ov, t("common.error", msg=ex), fill="#ff6b6b")
             return
-        save_calibration(cfg, ov["mon_idx"], ov["mon"], (l, top, w, h), rec, white_bottom)
+        save_calibration(cfg, ov["mon_idx"], ov["mon"], (left, top, w, h), rec, white_bottom)
         _write_result_mode("manual")
         state["ok"] = True
         root.destroy()
@@ -218,7 +219,7 @@ def _run_manual(
             w // 2, 34, fill="yellow", font=font(15, "bold"),
             text=initial_text, width=max(320, w - 80), justify="center",
         )
-        ov = {
+        ov: dict[str, Any] = {
             "win": win,
             "cv": cv,
             "photo": photo,

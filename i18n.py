@@ -46,11 +46,13 @@ def _load_file(code: str) -> dict:
 
 
 def _chain(code: str) -> list[str]:
-    out, seen = [], set()
-    while code and code not in seen:
-        seen.add(code)
-        out.append(code)
-        code = next((fb for c, _, fb in LANGUAGES if c == code), None)
+    out: list[str] = []
+    seen: set[str] = set()
+    cur: str | None = code
+    while cur and cur not in seen:
+        seen.add(cur)
+        out.append(cur)
+        cur = next((fb for c, _, fb in LANGUAGES if c == cur), None)
     if "en-US" not in out:
         out.append("en-US")
     return out

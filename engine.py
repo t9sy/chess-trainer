@@ -7,9 +7,10 @@ Zwei Instanzen:
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 import subprocess
 import sys
-from dataclasses import dataclass
+from typing import Any
 
 import chess
 import chess.engine
@@ -42,13 +43,13 @@ class Analysis:
 def _fmt(score: chess.engine.PovScore) -> str:
     s = score.white()
     if s.is_mate():
-        m = s.mate()
+        m = s.mate() or 0
         return f"#{m}" if m > 0 else f"#-{-m}"
-    return f"{s.score() / 100:+.2f}"
+    return f"{(s.score() or 0) / 100:+.2f}"
 
 
-def _popen(path):
-    kwargs = {}
+def _popen(path: str) -> chess.engine.SimpleEngine:
+    kwargs: dict[str, Any] = {}
     if sys.platform == "win32":
         kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
     return chess.engine.SimpleEngine.popen_uci(path, **kwargs)
@@ -62,14 +63,14 @@ class Engine:
     def __init__(self, cfg: dict):
         self.path = cfg["stockfish_path"]
         self.full = _popen(self.path)
-        self.weak = None
-        self.cfg = {}
+        self.weak: chess.engine.SimpleEngine | None = None
+        self.cfg: dict[str, Any] = {}
         self.apply(cfg)
 
     @property
     def elo_range(self) -> tuple[int, int]:
         o = self.full.options.get("UCI_Elo")
-        return (o.min, o.max) if o else (1320, 3190)
+        return (int(o.min or 1320), int(o.max or 3190)) if o else (1320, 3190)
 
     def apply(self, cfg: dict):
         old = self.cfg

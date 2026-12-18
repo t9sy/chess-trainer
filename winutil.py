@@ -40,20 +40,20 @@ def make_dpi_aware():
 
 def tk_geometry(left: int, top: int, width: int | None = None, height: int | None = None) -> str:
     """Erzeugt einen Tk-Geometrie-String (auch fuer negative Multi-Monitor-Koordinaten)."""
-    l, t = int(round(left)), int(round(top))
+    x, y = int(round(left)), int(round(top))
     if width is not None and height is not None:
-        return f"{int(round(width))}x{int(round(height))}+{l}+{t}"
-    return f"+{l}+{t}"
+        return f"{int(round(width))}x{int(round(height))}+{x}+{y}"
+    return f"+{x}+{y}"
 
 
 def set_window_rect(tk_window, left: int, top: int,
                     width: int | None = None, height: int | None = None,
                     *, topmost: bool = True, noactivate: bool = False):
     """Positioniert ein Tk-Fenster exakt in virtuellen Bildschirmkoordinaten (auf jedem Monitor)."""
-    l, t = int(round(left)), int(round(top))
+    x, y = int(round(left)), int(round(top))
     w = int(round(width)) if width is not None else None
     h = int(round(height)) if height is not None else None
-    tk_window.geometry(tk_geometry(l, t, w, h))
+    tk_window.geometry(tk_geometry(x, y, w, h))
     if not IS_WIN:
         return
     try:
@@ -67,7 +67,7 @@ def set_window_rect(tk_window, left: int, top: int,
             flags |= SWP_NOACTIVATE
         insert_after = ctypes.c_void_p(HWND_TOPMOST) if topmost else ctypes.c_void_p(0)
         ctypes.windll.user32.SetWindowPos(
-            ctypes.c_void_p(hwnd), insert_after, l, t, w or 0, h or 0, flags,
+            ctypes.c_void_p(hwnd), insert_after, x, y, w or 0, h or 0, flags,
         )
     except Exception:
         pass
@@ -78,9 +78,9 @@ def monitor_for_rect(rect: dict, monitors: list[dict] | None) -> dict | None:
     if not monitors:
         return None
     phys = monitors[1:] if len(monitors) > 1 else monitors
-    l, t = int(rect["left"]), int(rect["top"])
+    rx, ry = int(rect["left"]), int(rect["top"])
     w, h = int(rect["width"]), int(rect["height"])
-    cx, cy = l + w // 2, t + h // 2
+    cx, cy = rx + w // 2, ry + h // 2
     for m in phys:
         ml, mt = int(m["left"]), int(m["top"])
         if ml <= cx < ml + int(m["width"]) and mt <= cy < mt + int(m["height"]):
@@ -89,8 +89,8 @@ def monitor_for_rect(rect: dict, monitors: list[dict] | None) -> dict | None:
     best, best_area = monitors[0], -1
     for m in phys:
         ml, mt = int(m["left"]), int(m["top"])
-        ix0, iy0 = max(l, ml), max(t, mt)
-        ix1, iy1 = min(l + w, ml + int(m["width"])), min(t + h, mt + int(m["height"]))
+        ix0, iy0 = max(rx, ml), max(ry, mt)
+        ix1, iy1 = min(rx + w, ml + int(m["width"])), min(ry + h, mt + int(m["height"]))
         area = max(0, ix1 - ix0) * max(0, iy1 - iy0)
         if area > best_area:
             best_area, best = area, m
@@ -100,21 +100,18 @@ def monitor_for_rect(rect: dict, monitors: list[dict] | None) -> dict | None:
 def panel_position(board: dict, monitors: list[dict] | None = None,
                    panel_w: int = 340, panel_h: int = 180, gap: int = 10) -> tuple[int, int]:
     """Berechnet eine sichtbare Startposition fuer das Info-Panel neben dem Brett."""
-    l, t = int(board["left"]), int(board["top"])
-    w, h = int(board["width"]), int(board["height"])
+    bx, by = int(board["left"]), int(board["top"])
+    bw = int(board["width"])
     mon = monitor_for_rect(board, monitors)
     if not mon:
-        return l + w + gap, t
+        return bx + bw + gap, by
     ml, mt = int(mon["left"]), int(mon["top"])
     mr, mb = ml + int(mon["width"]), mt + int(mon["height"])
-    px = l + w + gap
+    px = bx + bw + gap
     if px + panel_w > mr:
-        left_px = l - panel_w - gap
-        if left_px >= ml:
-            px = left_px
-        else:
-            px = max(ml, mr - panel_w)
-    py = max(mt, min(t, mb - panel_h))
+        left_px = bx - panel_w - gap
+        px = left_px if left_px >= ml else max(ml, mr - panel_w)
+    py = max(mt, min(by, mb - panel_h))
     return px, py
 
 
@@ -185,10 +182,10 @@ def _visible_windows_linux() -> list[tuple[int, str, dict]]:
                 continue
             try:
                 hwnd = int(parts[0], 16)
-                l, t, w, h = int(parts[2]), int(parts[3]), int(parts[4]), int(parts[5])
+                wx, wy, w, h = int(parts[2]), int(parts[3]), int(parts[4]), int(parts[5])
                 title = parts[7].strip()
                 if title and w > 0 and h > 0:
-                    out.append((hwnd, title, {"left": l, "top": t, "width": w, "height": h}))
+                    out.append((hwnd, title, {"left": wx, "top": wy, "width": w, "height": h}))
             except ValueError:
                 continue
         return out

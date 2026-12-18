@@ -95,25 +95,31 @@ class SettingsWindow:
         row = self._row(look, t("set.colors"))
         self.color_btns = []
         for i, name in enumerate(("1.", "2.", "3.")):
+            def _pick(idx: int = i) -> None:
+                self._pick_color(idx)
             b = tk.Button(row, text=name, width=4, relief="flat", bg=self.colors[i], fg="black",
-                          activebackground=self.colors[i], command=lambda i=i: self._pick_color(i))
+                          activebackground=self.colors[i], command=_pick)
             b.pack(side="left", padx=2)
             self.color_btns.append(b)
 
         # ---------- Hotkeys ----------
         for act in hotkeys.ACTIONS:
             r = self._row(hk_tab, t(f"hk.{act}"))
+            def _rec(a: str = act) -> None:
+                self._toggle_record(a)
+            def _clr(a: str = act) -> None:
+                self._clear_hotkey(a)
             btn = tk.Button(
                 r, text="", width=22, relief="flat", bg="#2b2d31", fg=FG,
                 activebackground="#3a3c42", activeforeground=FG, font=font(10),
-                command=lambda a=act: self._toggle_record(a),
+                command=_rec,
             )
             btn.pack(side="left", padx=(0, 4))
             self.hk_btns[act] = btn
             clr = tk.Button(
                 r, text="✕", width=3, relief="flat", bg="#2b2d31", fg=MUTED,
                 activebackground="#3a3c42", activeforeground=FG, font=font(9),
-                command=lambda a=act: self._clear_hotkey(a),
+                command=_clr,
             )
             clr.pack(side="left")
         self._note(hk_tab, t("hk.note"))
@@ -233,7 +239,7 @@ class SettingsWindow:
         lbl.grid(row=r, column=1 if rtl else 0, sticky="ew", pady=4, padx=(12, 0) if rtl else (0, 12))
         row = tk.Frame(parent, bg=BG)
         row.grid(row=r, column=0 if rtl else 1, sticky="e" if rtl else "w", pady=4)
-        row.lbl = lbl
+        row.lbl = lbl  # type: ignore[attr-defined]
         return row
 
     def _combo(self, parent, key, label, cb=None):
@@ -262,7 +268,7 @@ class SettingsWindow:
         sc.bind("<ButtonRelease-1>", lambda e: self._live())
         val.pack(side="left")
         val.config(text=str(typ(var.get())))
-        sc.lbl, sc.val = row.lbl, val
+        sc.lbl, sc.val = row.lbl, val  # type: ignore[attr-defined]
         var._typ = typ  # type: ignore[attr-defined]
         self.vars[key] = var
         return sc
@@ -353,11 +359,11 @@ class SettingsWindow:
                 continue                  # Sprache bleibt beim Zuruecksetzen erhalten
             d = config.DEFAULTS[k]
             if k in CHOICES:
-                var.set(dict(CHOICES[k])[d])
+                var.set(dict(CHOICES[k])[str(d)])
             else:
                 var.set(d)
         self.colors = list(config.DEFAULTS["arrow_colors"])
-        for b, c in zip(self.color_btns, self.colors):
+        for b, c in zip(self.color_btns, self.colors, strict=False):
             b.config(bg=c, activebackground=c)
         self._update_states()
         self._live()

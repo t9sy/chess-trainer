@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import time
 import tkinter as tk
+from typing import Literal
 
 import chess
 
@@ -32,7 +33,7 @@ class Overlay:
         self.white_bottom = cfg["white_bottom"]
         self.revealed_fen = None       # F7 gedrueckt fuer diese Stellung
         self.shown_at = 0.0            # Zeitpunkt, ab dem die aktuelle Stellung gilt
-        self._timer = None
+        self._timer: str | None = None
 
         # --- Pfeil-Fenster ---
         self.win = tk.Toplevel(root)
@@ -81,7 +82,8 @@ class Overlay:
         self.mode_lbl.pack(side="right", padx=6)
 
         # Rechts-nach-links-Sprachen: Texte rechtsbuendig
-        side, just = ("e", "right") if i18n.is_rtl() else ("w", "left")
+        side: Literal["e", "w"] = "e" if i18n.is_rtl() else "w"
+        just: Literal["right", "left"] = "right" if i18n.is_rtl() else "left"
         self.eval_lbl = tk.Label(p, text=t("ov.waiting"), bg=PBG, fg=PFG, font=font(20, "bold"))
         self.eval_lbl.pack(anchor=side, padx=8)
         self.sugg_lbl = tk.Label(p, text="", bg=PBG, fg="#7fd6a0", font=font(11, "bold"), justify=just)
@@ -232,8 +234,8 @@ class Overlay:
     def _update_panel(self, a, arrows, waiting):
         cfg = self.cfg
         if a is None:
-            for l in (self.sugg_lbl, self.lines_lbl, self.grade_lbl):
-                l.config(text="")
+            for lbl in (self.sugg_lbl, self.lines_lbl, self.grade_lbl):
+                lbl.config(text="")
             return
         ev = a.lines[0].score_text if (a.lines and cfg["show_eval"]) else ""
         to_move = t("ov.to_move.white" if a.turn else "ov.to_move.black")

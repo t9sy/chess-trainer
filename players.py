@@ -111,7 +111,7 @@ def preprocess_strip(rgb: np.ndarray) -> Image.Image:
     img = Image.fromarray(rgb[..., :3]).convert("L")
     if float(np.median(np.asarray(img))) < 128.0:
         img = ImageOps.invert(img)
-    up = img.resize((img.width * OCR_SCALE, img.height * OCR_SCALE), Image.BICUBIC)
+    up = img.resize((img.width * OCR_SCALE, img.height * OCR_SCALE), Image.Resampling.BICUBIC)
     return ImageOps.expand(up, border=OCR_PAD, fill=255)
 
 
@@ -320,7 +320,7 @@ def read_players_with_clocks(
     results = ocr_images(imgs)
     names: dict[str, str | None] = {"top": None, "bottom": None}
     clocks = 0
-    for (slot, h), lines in zip(slots, results):
+    for (slot, h), lines in zip(slots, results, strict=False):
         names[slot] = parse_player_name(lines, strip_h=h, prefer_bottom=(slot == "top"))
         if lines_have_clock(lines):
             clocks += 1

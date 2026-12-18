@@ -181,9 +181,7 @@ def normalize(raw: str | None) -> str | None:
             return None  # mehr als eine Haupttaste
 
         mapped = KEY_ALIASES.get(token, token)
-        if re.fullmatch(r"f([1-9]|1\d|20)", mapped):
-            main_key = f"<{mapped}>"
-        elif mapped in SPECIAL_KEYS:
+        if re.fullmatch(r"f([1-9]|1\d|20)", mapped) or mapped in SPECIAL_KEYS:
             main_key = f"<{mapped}>"
         elif len(mapped) == 1 and mapped in ALLOWED_CHARS:
             main_key = mapped
@@ -281,9 +279,7 @@ def from_tk_event(event) -> str | None:
         key_token = TK_PUNCT_SYMS[sym]
     elif low in KEY_ALIASES:
         key_token = KEY_ALIASES[low]
-    elif low in SPECIAL_KEYS or re.fullmatch(r"f([1-9]|1\d|20)", low):
-        key_token = low
-    elif len(low) == 1 and low in ALLOWED_CHARS:
+    elif low in SPECIAL_KEYS or re.fullmatch(r"f([1-9]|1\d|20)", low) or (len(low) == 1 and low in ALLOWED_CHARS):
         key_token = low
     elif sys.platform == "win32":
         kc = int(getattr(event, "keycode", 0) or 0)

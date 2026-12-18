@@ -17,6 +17,7 @@ Gewinnchance und Genauigkeit nutzen die offenen Formeln von lichess.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 import gzip
 import io
 import json
@@ -25,7 +26,7 @@ import os
 import statistics
 import subprocess
 import sys
-from typing import Callable
+from typing import Any
 
 import chess
 import chess.engine
@@ -59,10 +60,10 @@ def move_accuracy(win_before: float, win_after: float) -> float:
     return max(0.0, min(100.0, acc))
 
 
-def game_accuracy(wins_white: list[float], move_accs: list[tuple[bool, float]]) -> dict:
+def game_accuracy(wins_white: list[float], move_accs: list[tuple[bool, float]]) -> dict[str, float | None]:
     """lichess-Verfahren: Mittel aus volatilitaetsgewichtetem und harmonischem Mittel."""
     n = len(move_accs)
-    out = {}
+    out: dict[str, float | None] = {}
     if n == 0:
         return {"white": None, "black": None}
     win = max(2, min(8, n // 10))
@@ -73,7 +74,7 @@ def game_accuracy(wins_white: list[float], move_accs: list[tuple[bool, float]]) 
         sd = statistics.pstdev(window) if len(window) > 1 else 0
         weights.append(max(0.5, min(12.0, sd)))
     for color, key in ((chess.WHITE, "white"), (chess.BLACK, "black")):
-        items = [(a, w) for (c, a), w in zip(move_accs, weights) if c == color]
+        items = [(a, w) for (c, a), w in zip(move_accs, weights, strict=True) if c == color]
         if not items:
             out[key] = None
             continue
@@ -143,8 +144,8 @@ def classify(loss: float, played_is_best: bool) -> str:
 
 
 # ---------------------------------------------------------------- Engine
-def _popen(path):
-    kw = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
+def _popen(path: str) -> chess.engine.SimpleEngine:
+    kw: dict[str, Any] = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
     return chess.engine.SimpleEngine.popen_uci(path, **kw)
 
 
@@ -222,13 +223,13 @@ def analyse_game(pgn_text: str, engine_path: str, preset: str = "normal", thread
         # Pruefdurchlauf: Wo die Engine einen Zug fuer gut hielt, die Stellung danach aber
         # viel schlechter ist, war die Suche instabil (Horizont) -> tiefer nachrechnen.
         deep = chess.engine.Limit(depth=depth + 6)
-        redone = set()
+        redone: set[int] = set()
         for i, m in enumerate(moves):
             if len(redone) >= 16:
                 break
             pb, pa = positions[i], positions[i + 1]
             sign = 1 if boards[i].turn == chess.WHITE else -1
-            line = next((l for l in pb["lines"] if l["uci"] == m.uci()), None)
+            line = next((ln for ln in pb["lines"] if ln["uci"] == m.uci()), None)
             if line is None:
                 continue
             if win_percent(sign * line["cp"]) - win_percent(sign * pa["cp"]) > 12:
@@ -247,8 +248,8 @@ def analyse_game(pgn_text: str, engine_path: str, preset: str = "normal", thread
     book = openings()
     in_book = True
     opening = None
-    out_moves = []
-    move_accs = []
+    out_moves: list[dict[str, Any]] = []
+    move_accs: list[tuple[bool, float]] = []
     for i, m in enumerate(moves):
         before, after = boards[i], boards[i + 1]
         color = before.turn
@@ -258,7 +259,7 @@ def analyse_game(pgn_text: str, engine_path: str, preset: str = "normal", thread
         wa = win_percent(sign * pa["cp"])
         best = pb["lines"][0] if pb["lines"] else None
         played_is_best = best is not None and best["uci"] == m.uci()
-        played_line = next((l for l in pb["lines"] if l["uci"] == m.uci()), None)
+        played_line = next((ln for ln in pb["lines"] if ln["uci"] == m.uci()), None)
         if played_is_best:
             wa_cls = wb                    # Engine-Bestzug: Horizont-Effekte nicht bestrafen
         elif played_line is not None:
@@ -317,18 +318,18 @@ def analyse_game(pgn_text: str, engine_path: str, preset: str = "normal", thread
                                                 and not after.is_checkmate()) else None,
         })
 
-    acc = game_accuracy([p["win"] for p in positions], move_accs)
-    summary = {}
-    for color in ("white", "black"):
-        mv = [x for x in out_moves if x["color"] == color]
-        counts = {}
+    game_acc = game_accuracy([p["win"] for p in positions], move_accs)
+    summary: dict[str, Any] = {}
+    for color_key in ("white", "black"):
+        mv = [x for x in out_moves if x["color"] == color_key]
+        counts: dict[str, int] = {}
         for x in mv:
             counts[x["cls"]] = counts.get(x["cls"], 0) + 1
-        phases = {}
+        phases: dict[str, float | None] = {}
         for ph in ("opening", "middlegame", "endgame"):
-            a = [x["acc"] for x in mv if x["phase"] == ph]
-            phases[ph] = round(sum(a) / len(a), 1) if a else None
-        summary[color] = {"accuracy": acc[color], "counts": counts, "phases": phases}
+            vals = [float(x["acc"]) for x in mv if x["phase"] == ph]
+            phases[ph] = round(sum(vals) / len(vals), 1) if vals else None
+        summary[color_key] = {"accuracy": game_acc[color_key], "counts": counts, "phases": phases}
 
     return {
         "version": 1, "preset": preset, "depth": depth,
