@@ -1,10 +1,12 @@
 {
   "name": "chess-trainer-web",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.2.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
@@ -15,11 +17,14 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@types/react": "^18.3.32",
+    "@eslint/js": "^9.22.0",
+    "@types/react": "^18.3.28",
     "@types/react-dom": "^18.3.7",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.22.0",
     "typescript": "^5.9.3",
-    "vite": "^5.4.21"
+    "typescript-eslint": "^8.26.0",
+    "vite": "^7.3.8"
   },
   "license": "GPL-3.0-or-later"
 }

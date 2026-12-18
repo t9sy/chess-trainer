@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Im Entwicklungsmodus (npm run dev) laufen API-Aufrufe an das Python-Backend.
-// Backend starten mit:  python analyzer.py --browser --port 8765
+// In development mode (npm run dev), proxy API requests to the local Python backend.
+// Start the backend with:  python app.py --browser --port 8765
 export default defineConfig({
   plugins: [react()],
   base: "./",
