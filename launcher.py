@@ -16,7 +16,10 @@ def command(mode: str) -> list[str]:
 
 def spawn(mode: str, **env_extra) -> subprocess.Popen:
     env = dict(os.environ, **{k: str(v) for k, v in env_extra.items()})
-    flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
+    if sys.platform == "win32":
+        flags = subprocess.CREATE_NO_WINDOW
+    else:
+        flags = 0
     return subprocess.Popen(command(mode), env=env, creationflags=flags, cwd=config.USER_DIR)
 
 

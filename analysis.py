@@ -145,7 +145,9 @@ def classify(loss: float, played_is_best: bool) -> str:
 
 # ---------------------------------------------------------------- Engine
 def _popen(path: str) -> chess.engine.SimpleEngine:
-    kw: dict[str, Any] = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
+    kw: dict[str, Any] = {}
+    if sys.platform == "win32":
+        kw["creationflags"] = subprocess.CREATE_NO_WINDOW
     return chess.engine.SimpleEngine.popen_uci(path, **kw)
 
 

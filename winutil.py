@@ -21,7 +21,7 @@ SWP_NOACTIVATE = 0x0010
 
 def make_dpi_aware():
     """Damit Tk-Koordinaten = echte Bildschirmpixel (wichtig bei 125%/150% und Multi-Monitor)."""
-    if not IS_WIN:
+    if sys.platform != "win32":
         return
     try:
         # Per-Monitor V2 (-4): exakte Pixelkoordinaten auch bei gemischter Monitor-Skalierung
@@ -54,7 +54,7 @@ def set_window_rect(tk_window, left: int, top: int,
     w = int(round(width)) if width is not None else None
     h = int(round(height)) if height is not None else None
     tk_window.geometry(tk_geometry(x, y, w, h))
-    if not IS_WIN:
+    if sys.platform != "win32":
         return
     try:
         hwnd = hwnd_of(tk_window)
@@ -117,11 +117,13 @@ def panel_position(board: dict, monitors: list[dict] | None = None,
 
 def hwnd_of(tk_window) -> int:
     tk_window.update_idletasks()
-    return ctypes.windll.user32.GetParent(tk_window.winfo_id()) or tk_window.winfo_id()
+    if sys.platform != "win32":
+        return int(tk_window.winfo_id())
+    return int(ctypes.windll.user32.GetParent(tk_window.winfo_id()) or tk_window.winfo_id())
 
 
 def make_click_through(tk_window):
-    if not IS_WIN:
+    if sys.platform != "win32":
         return
     u = ctypes.windll.user32
     h = hwnd_of(tk_window)
@@ -133,7 +135,7 @@ def make_click_through(tk_window):
 def exclude_from_capture(tk_window) -> bool:
     """Overlay unsichtbar fuer Screenshots machen (Windows 10 2004+),
     sonst wuerden unsere eigenen Pfeile die Erkennung stoeren."""
-    if not IS_WIN:
+    if sys.platform != "win32":
         return False
     try:
         return bool(ctypes.windll.user32.SetWindowDisplayAffinity(hwnd_of(tk_window), WDA_EXCLUDEFROMCAPTURE))
@@ -195,7 +197,7 @@ def _visible_windows_linux() -> list[tuple[int, str, dict]]:
 
 def visible_windows(*, skip_self: bool = True) -> list[tuple[int, str, dict]]:
     """Gibt alle sichtbaren, nicht minimierten Fenster als [(hwnd, title, rect), ...] in Z-Order zurueck."""
-    if not IS_WIN:
+    if sys.platform != "win32":
         if sys.platform == "darwin":
             return _visible_windows_macos()
         if sys.platform.startswith("linux"):
