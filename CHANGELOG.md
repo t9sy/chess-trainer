@@ -10,6 +10,10 @@ Versions follow `vMAJOR.MINOR.PATCH`:
 
 When releasing a new version, update `CHANGELOG.md` and `USER_AGENT` in `accounts.py`, then push a matching `vX.Y.Z` tag.
 
+## v1.2.1
+
+- Add macOS Intel (`x86_64`) build (`ChessTrainer-macOS-intel.dmg`) via `macos-15-intel` in GitHub Actions for Intel MacBooks and Hackintoshes, and update release documentation
+
 ## v1.2.0
 
 - **Online Match Blocker (Fair Play):** Automatically detects active online chess matches (Chess.com, Lichess, and other online platforms via window titles, browser URLs, and live player-strip clocks) and blocks the overlay from loading — or shuts it down immediately mid-session — regardless of user settings

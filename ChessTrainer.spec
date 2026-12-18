@@ -4,8 +4,16 @@ import os
 import sys
 
 datas = [("web/dist", "web/dist"), ("data", "data"), ("locales", "locales")]
+raw_stockfish_bin = None
 if os.path.isdir("stockfish") and any(f.startswith("stockfish") for f in os.listdir("stockfish")):
-    datas.append(("stockfish", "stockfish"))          # bundled engine
+    if sys.platform == "darwin" and os.path.isfile("stockfish/stockfish"):
+        raw_stockfish_bin = os.path.abspath("stockfish/stockfish")
+        for fname in os.listdir("stockfish"):
+            fpath = os.path.join("stockfish", fname)
+            if fname != "stockfish" and os.path.isfile(fpath):
+                datas.append((fpath, "stockfish"))
+    else:
+        datas.append(("stockfish", "stockfish"))          # bundled engine
 else:
     print("WARNING: no Stockfish found in 'stockfish' folder - the app will look for it at runtime")
 
@@ -27,6 +35,10 @@ a = Analysis(
     excludes=["scipy", "matplotlib", "pandas", "IPython", "pytest", "cairosvg", "playwright"],
     noarchive=False,
 )
+if raw_stockfish_bin is not None:
+    # Keep Stockfish as raw DATA on macOS so PyInstaller does not lipo-thin the universal binary
+    # (Stockfish 19's x86_64 slice reads embedded NNUE weights from the fat binary).
+    a.datas.append(("stockfish/stockfish", raw_stockfish_bin, "DATA"))
 pyz = PYZ(a.pure)
 exe = EXE(
     pyz,

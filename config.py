@@ -99,6 +99,11 @@ def resolve_stockfish(p: str) -> str:
     candidates.append(os.path.join(RES_DIR, STOCKFISH_DEFAULT))
     for c in candidates:
         if os.path.isfile(c):
+            if sys.platform != "win32" and not os.access(c, os.X_OK):
+                try:
+                    os.chmod(c, os.stat(c).st_mode | 0o755)
+                except OSError:
+                    pass
             return c
     return shutil.which("stockfish") or candidates[0]
 

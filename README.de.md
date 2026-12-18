@@ -56,7 +56,7 @@ und kostenlos.
 
 **Allgemein**
 - Fertige Standalone-Pakete mit eingebautem Stockfish für **Windows** (`ChessTrainer.exe`), **macOS Apple Silicon**
-  (`ChessTrainer-macOS-arm64.dmg`) und **Linux x86_64** (`ChessTrainer-Linux-x86_64.tar.gz`) – nichts zu installieren
+  (`ChessTrainer-macOS-arm64.dmg`), **macOS Intel / Hackintosh** (`ChessTrainer-macOS-intel.dmg`) und **Linux x86_64** (`ChessTrainer-Linux-x86_64.tar.gz`) – nichts zu installieren
 - 10 Sprachen: Deutsch, English (US/UK), Français, Čeština, Polski, Русский, 日本語, 中文（简体）,
   الدارجة المغربية (marokkanisches Darija, rechts nach links)
 
@@ -65,6 +65,7 @@ und kostenlos.
 1. Passendes Paket aus dem [neuesten Release](../../releases/latest) herunterladen:
    - **Windows:** `ChessTrainer.exe` (falls SmartScreen warnt, weil die exe nicht signiert ist: *Weitere Informationen → Trotzdem ausführen*).
    - **macOS (Apple Silicon):** `ChessTrainer-macOS-arm64.dmg` (unsignierte App: Rechtsklick → *Öffnen*, oder `xattr -cr /Applications/ChessTrainer.app`).
+   - **macOS (Intel / Hackintosh):** `ChessTrainer-macOS-intel.dmg` (unsignierte App: Rechtsklick → *Öffnen*, oder `xattr -cr /Applications/ChessTrainer.app`).
    - **Linux (x86_64):** `ChessTrainer-Linux-x86_64.tar.gz` (`tar -xzf ChessTrainer-Linux-x86_64.tar.gz && ./ChessTrainer`).
 2. Die App öffnet sich mit deiner Bibliothek. Öffne ein Brett **in der Grundstellung** auf einem **beliebigen Monitor**
    (Bot-Partie, Analysebrett oder lokale Schach-App) und klicke in der Karte *Live-Trainer* auf **Brett kalibrieren**.

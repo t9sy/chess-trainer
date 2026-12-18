@@ -58,7 +58,15 @@ jobs:
           path: dist/ChessTrainer.exe
 
   macos:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-latest
+          - arch: intel
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
 
@@ -100,12 +108,12 @@ jobs:
           cp -R dist/ChessTrainer.app dist/dmg_src/
           ln -s /Applications dist/dmg_src/Applications
           size_mb=$(( $(du -sm dist/dmg_src | awk '{print $1}') + 128 ))
-          hdiutil create -volname "ChessTrainer" -srcfolder dist/dmg_src -size "${size_mb}m" -fs HFS+ -ov -format UDZO dist/ChessTrainer-macOS-arm64.dmg
+          hdiutil create -volname "ChessTrainer" -srcfolder dist/dmg_src -size "${size_mb}m" -fs HFS+ -ov -format UDZO "dist/ChessTrainer-macOS-${{ matrix.arch }}.dmg"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ChessTrainer-macOS-arm64
-          path: dist/ChessTrainer-macOS-arm64.dmg
+          name: ChessTrainer-macOS-${{ matrix.arch }}
+          path: dist/ChessTrainer-macOS-${{ matrix.arch }}.dmg
 
   linux:
     runs-on: ubuntu-latest
@@ -183,6 +191,7 @@ jobs:
               "### Downloads\n\n"
               "- **Windows:** `ChessTrainer.exe` (no installation needed; if SmartScreen warns: *More info → Run anyway*)\n"
               "- **macOS (Apple Silicon):** `ChessTrainer-macOS-arm64.dmg` (unsigned app: right-click → *Open*, or run `xattr -cr /Applications/ChessTrainer.app`)\n"
+              "- **macOS (Intel / Hackintosh):** `ChessTrainer-macOS-intel.dmg` (unsigned app: right-click → *Open*, or run `xattr -cr /Applications/ChessTrainer.app`)\n"
               "- **Linux (x86_64):** `ChessTrainer-Linux-x86_64.tar.gz` (`tar -xzf ChessTrainer-Linux-x86_64.tar.gz && ./ChessTrainer`)\n\n"
               "Source code for this release: see the archives below (GPL-3.0)."
           )

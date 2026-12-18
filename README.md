@@ -59,7 +59,7 @@ and is free.
 
 **General**
 - Prebuilt standalone releases with Stockfish built in for **Windows** (`ChessTrainer.exe`), **macOS Apple Silicon**
-  (`ChessTrainer-macOS-arm64.dmg`), and **Linux x86_64** (`ChessTrainer-Linux-x86_64.tar.gz`) – nothing to install
+  (`ChessTrainer-macOS-arm64.dmg`), **macOS Intel / Hackintosh** (`ChessTrainer-macOS-intel.dmg`), and **Linux x86_64** (`ChessTrainer-Linux-x86_64.tar.gz`) – nothing to install
 - 10 languages: English (US/UK), Deutsch, Français, Čeština, Polski, Русский, 日本語, 中文（简体）,
   الدارجة المغربية (Moroccan Darija, right-to-left) –
   screenshots: [Darija](docs/screenshots/rtl-darija.png), [Japanese](docs/screenshots/review-japanese.png)
@@ -73,6 +73,7 @@ and is free.
 1. Download the package for your OS from the [latest release](../../releases/latest):
    - **Windows:** `ChessTrainer.exe` (if SmartScreen warns because it's unsigned: *More info → Run anyway*).
    - **macOS (Apple Silicon):** `ChessTrainer-macOS-arm64.dmg` (unsigned app: right-click → *Open*, or run `xattr -cr /Applications/ChessTrainer.app`).
+   - **macOS (Intel / Hackintosh):** `ChessTrainer-macOS-intel.dmg` (unsigned app: right-click → *Open*, or run `xattr -cr /Applications/ChessTrainer.app`).
    - **Linux (x86_64):** `ChessTrainer-Linux-x86_64.tar.gz` (`tar -xzf ChessTrainer-Linux-x86_64.tar.gz && ./ChessTrainer`).
 2. The app opens with your library. Open a board **in the starting position** on **any monitor**
    (bot game, analysis board, or local chess app), then click **Calibrate board** in the *Live trainer* card.
