@@ -1,8 +1,8 @@
 """Tests for config persistence and settings synchronization (issue #6)."""
 from __future__ import annotations
 
-import time
 from types import SimpleNamespace
+from typing import Any
 
 import config
 import settings
@@ -26,7 +26,7 @@ def test_config_save_preserves_other_keys_on_settings_save(tmp_path, monkeypatch
     config.save(on_disk)
 
     applied = []
-    fake_win = SimpleNamespace(
+    fake_win: Any = SimpleNamespace(
         _recording_action=None,
         _refresh_hotkey_ui=lambda: None,
         vars={"think_time": None, "hint_mode": None},
@@ -68,7 +68,7 @@ def test_overlay_poll_reloads_all_changed_settings(tmp_path, monkeypatch):
         def get_nowait(self):
             raise main.queue.Empty
 
-    fake_app = SimpleNamespace(
+    fake_app: Any = SimpleNamespace(
         q=FakeQueue(),
         _last_mtime_check=0.0,
         _cfg_mtime=0.0,

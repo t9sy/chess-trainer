@@ -9,7 +9,8 @@ import pytest
 import i18n
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = json.load(open(os.path.join(ROOT, "locales", "de.json"), encoding="utf-8"))
+with open(os.path.join(ROOT, "locales", "de.json"), encoding="utf-8") as _fh:
+    BASE = json.load(_fh)
 KEYS = {k for k in BASE if not k.startswith("_")}
 
 
@@ -33,7 +34,8 @@ def test_files_match_language_list():
 
 
 def test_web_language_list_matches_python():
-    src = open(os.path.join(ROOT, "web", "src", "i18n.tsx"), encoding="utf-8").read()
+    with open(os.path.join(ROOT, "web", "src", "i18n.tsx"), encoding="utf-8") as fh:
+        src = fh.read()
     web = re.findall(r'code: "([^"]+)"', src)
     assert web == i18n.CODES
 

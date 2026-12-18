@@ -1,12 +1,5 @@
 """Chess Trainer: scans a chess board on screen and displays Stockfish suggestions as an overlay.
-
-  python main.py --calibrate   Calibrate board (starting position must be visible)
-  python main.py               Start the overlay
-
-Analyze saved games:  python analyzer.py
-
-Default hotkeys:  F6 Settings | F7 Show hint | F8 Overlay on/off | F9 Switch side to move |
-                  F10 Flip board | F11 Reset game | F12 Quit
+  python main.py --calibrate   Calibrate board  |  python main.py   Start overlay
 """
 import argparse
 import os
@@ -18,8 +11,6 @@ import tkinter as tk
 
 import chess
 import mss
-
-MSS = getattr(mss, "MSS", None) or mss.mss
 import numpy as np
 
 import config
@@ -27,9 +18,12 @@ import fairplay
 import hotkeys
 import i18n
 from i18n import t
+import logutil
 import players
 import winutil
 
+MSS = getattr(mss, "MSS", None) or mss.mss
+logger = logutil.get_logger(__name__)
 winutil.make_dpi_aware()   # vor allem anderen, was Fenster/Screenshots anfasst
 
 
@@ -50,16 +44,15 @@ class App:
     def __init__(self, cfg):
         from engine import Engine
         from overlay import Overlay
+        from recorder import GameRecorder
         from tracker import GameTracker
         from vision import Recognizer
 
-        self.cfg = cfg
+        self.cfg, self.white_bottom = cfg, cfg["white_bottom"]
         self.rec = Recognizer.load(config.TEMPLATES_PATH)
         self.engine = Engine(cfg)
         self.tracker = GameTracker()
-        from recorder import GameRecorder
         self.recorder = GameRecorder(config.GAMES_DIR)
-        self.white_bottom = cfg["white_bottom"]
         self.q: queue.Queue = queue.Queue()     # Worker -> Tk
         self.cmd: queue.Queue = queue.Queue()   # Tk/Hotkeys -> Worker
         self.running = True
@@ -68,15 +61,11 @@ class App:
         self.settings_win = None
         self._hotkey_listener = None
         self._last_depth: int | None = None
-        self._cfg_mtime = self._read_cfg_mtime()
-        self._last_mtime_check = time.time()
-
-        # Entkoppelter Engine-Thread: Stockfish blockiert nie den Bildschirm-Scan
+        self._cfg_mtime, self._last_mtime_check = self._read_cfg_mtime(), time.time()
         self._eng_cond = threading.Condition()
         self._eng_job: tuple[chess.Board, bool] | None = None
         self._eng_reconfig: dict | None = None
-        self._eng_reset_prev = False
-        self._ocr_busy = False
+        self._eng_reset_prev = self._ocr_busy = False
         self._blocked_match: fairplay.OnlineMatch | None = None
 
         self.root = tk.Tk()
@@ -172,19 +161,17 @@ class App:
         bindings: dict[str, object] = {}
         for act, fn in actions.items():
             spec = hk_map.get(act, "")
-            if not spec:
-                continue
-            try:
-                keyboard.HotKey.parse(spec)
-                bindings[spec] = fn
-            except Exception:
-                pass
-        if not bindings:
-            return
-        hk = keyboard.GlobalHotKeys(bindings)
-        hk.daemon = True
-        hk.start()
-        self._hotkey_listener = hk
+            if spec:
+                try:
+                    keyboard.HotKey.parse(spec)
+                    bindings[spec] = fn
+                except Exception:
+                    pass
+        if bindings:
+            hk = keyboard.GlobalHotKeys(bindings)
+            hk.daemon = True
+            hk.start()
+            self._hotkey_listener = hk
 
     # ---------- Engine-Thread (laeuft unabhaengig vom Scan) ----------
     def _queue_analysis(self, board: chess.Board | None, white_bottom: bool, reset_prev: bool = False):
@@ -284,23 +271,19 @@ class App:
         region = {"left": b["left"], "top": b["top"], "width": b["width"], "height": b["height"]}
         cx, cy = b["left"] + b["width"] // 2, b["top"] + b["height"] // 2
         start_map = chess.Board().piece_map()
-        last_fen = None
-        ocr_board = None
-        ocr_attempts = 0
+        last_fen, ocr_board, ocr_attempts = None, None, 0
         with MSS() as sct:
             bounds = winutil.monitor_for_rect(b, sct.monitors)
             top_rect, bot_rect = players.strip_rects(b, bounds)
             while self.running:
                 t0 = time.time()
-                if os.path.exists(config.STOP_FLAG):      # "Overlay stoppen" in der App
+                if os.path.exists(config.STOP_FLAG):
                     try:
                         os.remove(config.STOP_FLAG)
                     except OSError:
                         pass
                     self.q.put(("quit",))
                     return
-
-                # Online-Match-Blocker: unabhaengig von allen Einstellungen pruefen
                 online_match = fairplay.check_online_match(board=b)
                 if online_match is not None:
                     self.running = False
@@ -445,7 +428,7 @@ class App:
 
 
 def _error_box(msg: str):
-    print(msg)
+    logger.error("%s", msg)
     try:
         from tkinter import messagebox
         r = tk.Tk()
@@ -456,6 +439,17 @@ def _error_box(msg: str):
         pass
 
 
+def _check_blocked(cfg: dict) -> bool:
+    fairplay.clear_block()
+    match = fairplay.check_online_match(board=cfg.get("board"))
+    if match is None:
+        return False
+    fairplay.record_block(match)
+    logger.warning("Blocked overlay start due to active online match (%s)", match.site)
+    fairplay.show_blocked_warning(match.site, board=cfg.get("board"))
+    return True
+
+
 def run_overlay():
     """Overlay starten (von der App oder app.py --overlay)."""
     cfg = config.load()
@@ -463,12 +457,7 @@ def run_overlay():
         os.remove(config.STOP_FLAG)
     except OSError:
         pass
-    fairplay.clear_block()
-    match = fairplay.check_online_match(board=cfg.get("board"))
-    if match is not None:
-        fairplay.record_block(match)
-        print(t("fp.warning_body", site=match.site))
-        fairplay.show_blocked_warning(match.site, board=cfg.get("board"))
+    if _check_blocked(cfg):
         return
     if not cfg["board"] or not os.path.exists(config.TEMPLATES_PATH):
         return _error_box(t("err.not_calibrated"))
@@ -495,12 +484,7 @@ def main():
         if args.calibrate:
             return
 
-    fairplay.clear_block()
-    match = fairplay.check_online_match(board=cfg.get("board"))
-    if match is not None:
-        fairplay.record_block(match)
-        print(t("fp.warning_body", site=match.site))
-        fairplay.show_blocked_warning(match.site, board=cfg.get("board"))
+    if _check_blocked(cfg):
         return
 
     if not os.path.exists(cfg["stockfish_path"]):

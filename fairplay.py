@@ -10,7 +10,7 @@ import time
 from urllib.parse import urlparse
 
 import config
-from i18n import font, t
+from fairplay_ui import show_blocked_warning  # noqa: F401
 import winutil
 
 
@@ -37,123 +37,38 @@ _CHESS_SITES: tuple[tuple[str, tuple[str, ...]], ...] = (
 )
 
 _ALLOWED_TITLE_WORDS = (
-    "against the computer",
-    "play computer",
-    "play bots",
-    "vs computer",
-    "vs. computer",
-    "vs bot",
-    "vs. bot",
-    "gegen den computer",
-    "gegen computer",
-    "gegen bots",
-    "contre l'ordinateur",
-    "contra la computadora",
-    "против компьютера",
-    "stockfish",
-    "ai level",
-    "ki-stufe",
-    "niveau ia",
-    "analysis",
-    "analyse",
-    "analysebrett",
-    "échiquier d'analyse",
-    "game review",
-    "partienanalyse",
-    "partiebewertung",
-    "board editor",
-    "bretteditor",
-    "puzzles",
-    "puzzle",
-    "aufgabe",
-    "aufgaben",
-    "taktik",
-    "lessons",
-    "lesson",
-    "lektion",
-    "practice",
-    "übung",
-    "drills",
-    "classroom",
-    "study",
-    "studie",
-    "étude",
-    "training",
-    "learn",
-    "lernen",
-    "explorer",
-    "openings",
-    "endgames",
-    "coordinates",
-    "broadcast",
-    "übertragung",
-    "chess.com tv",
-    "lichess tv",
-    "• tv •",
+    "against the computer", "play computer", "play bots", "vs computer", "vs. computer",
+    "vs bot", "vs. bot", "gegen den computer", "gegen computer", "gegen bots",
+    "contre l'ordinateur", "contra la computadora", "против компьютера",
+    "stockfish", "ai level", "ki-stufe", "niveau ia",
+    "analysis", "analyse", "analysebrett", "échiquier d'analyse",
+    "game review", "partienanalyse", "partiebewertung", "board editor", "bretteditor",
+    "puzzles", "puzzle", "aufgabe", "aufgaben", "taktik",
+    "lessons", "lesson", "lektion", "practice", "übung", "drills", "classroom",
+    "study", "studie", "étude", "training", "learn", "lernen",
+    "explorer", "openings", "endgames", "coordinates", "broadcast", "übertragung",
+    "chess.com tv", "lichess tv", "• tv •",
 )
 
 _CHESSCOM_LIVE_TITLES = (
-    "play chess online",
-    "play live chess",
-    "live chess",
-    "online chess",
-    "daily chess",
-    "online schach",
-    "live-schach",
-    "tägliches schach",
-    "jouer aux échecs en ligne",
-    "ajedrez en línea",
-    "играть в шахматы онлайн",
-    "your turn",
-    "dein zug",
-    "du bist am zug",
-    "à votre tour",
-    "ваш ход",
+    "play chess online", "play live chess", "live chess", "online chess", "daily chess",
+    "online schach", "live-schach", "tägliches schach", "jouer aux échecs en ligne",
+    "ajedrez en línea", "играть в шахматы онлайн",
+    "your turn", "dein zug", "du bist am zug", "à votre tour", "ваш ход",
 )
 
 _LICHESS_LIVE_TITLES = (
-    "ultrabullet",
-    "bullet",
-    "blitz",
-    "rapid",
-    "classical",
-    "correspondence",
-    "schnellschach",
-    "klassisches schach",
-    "fernschach",
-    "rapide",
-    "classique",
-    "partie par correspondance",
-    "блиц",
-    "рапид",
-    "пуля",
-    "классика",
-    "crazyhouse",
-    "chess960",
-    "king of the hill",
-    "three-check",
-    "antichess",
-    "atomic",
-    "horde",
-    "racing kings",
-    "your turn",
-    "dein zug",
-    "du bist am zug",
-    "à votre tour",
-    "ваш ход",
+    "ultrabullet", "bullet", "blitz", "rapid", "classical", "correspondence",
+    "schnellschach", "klassisches schach", "fernschach", "rapide", "classique",
+    "partie par correspondance", "блиц", "рапид", "пуля", "классика",
+    "crazyhouse", "chess960", "king of the hill", "three-check", "antichess",
+    "atomic", "horde", "racing kings",
+    "your turn", "dein zug", "du bist am zug", "à votre tour", "ваш ход",
 )
 
 _GENERIC_LIVE_TITLES = (
-    "live chess",
-    "play online",
-    "online chess",
-    "bullet",
-    "blitz",
-    "rapid",
-    "classical",
-    "your turn",
-    "dein zug",
-    "du bist am zug",
+    "live chess", "play online", "online chess", "bullet", "blitz",
+    "rapid", "classical", "your turn", "dein zug", "du bist am zug",
 )
 
 _VS_RE = re.compile(r"\bvs\.?\b", re.IGNORECASE)
@@ -295,10 +210,7 @@ def _has_allowed_title(low_title: str) -> bool:
 
 
 def _path_matches(path: str, prefixes: tuple[str, ...]) -> bool:
-    for p in prefixes:
-        if path == p or path.startswith(p + "/"):
-            return True
-    return False
+    return any(path == p or path.startswith(p + "/") for p in prefixes)
 
 
 def classify_url(url: str, title: str = "") -> OnlineMatch | None:
@@ -505,115 +417,4 @@ def clear_block(path: str | None = None):
     try:
         os.remove(target)
     except OSError:
-        pass
-
-
-# ---------- Blinkende Bildschirm-Warnung ----------
-
-def show_blocked_warning(site: str, board: dict | None = None, duration_ms: int = 5500):
-    """Zeigt eine auffaellig blinkende Warnmeldung auf dem Bildschirm an."""
-    try:
-        import tkinter as tk
-    except Exception:
-        return
-
-    try:
-        root = tk.Tk()
-        root.overrideredirect(True)
-        root.attributes("-topmost", True)
-        root.configure(bg="#ff3b30")
-
-        outer = tk.Frame(root, bg="#ff3b30", padx=4, pady=4)
-        outer.pack(fill="both", expand=True)
-        inner = tk.Frame(outer, bg="#1d1113", padx=24, pady=18)
-        inner.pack(fill="both", expand=True)
-
-        header = tk.Label(
-            inner,
-            text="⚠  " + t("fp.warning_title"),
-            bg="#1d1113",
-            fg="#ff5c5c",
-            font=font(15, "bold"),
-            justify="center",
-        )
-        header.pack(pady=(0, 8))
-
-        body = tk.Label(
-            inner,
-            text=t("fp.warning_body", site=site),
-            bg="#1d1113",
-            fg="#f4f4f6",
-            font=font(11),
-            wraplength=480,
-            justify="center",
-        )
-        body.pack(pady=(0, 14))
-
-        btn = tk.Button(
-            inner,
-            text=t("fp.dismiss"),
-            command=root.destroy,
-            relief="flat",
-            bg="#ff3b30",
-            fg="white",
-            activebackground="#d92626",
-            activeforeground="white",
-            font=font(10, "bold"),
-            padx=18,
-            pady=5,
-            cursor="hand2",
-        )
-        btn.pack()
-
-        root.update_idletasks()
-        w = max(500, root.winfo_reqwidth())
-        h = max(170, root.winfo_reqheight())
-
-        monitors = None
-        try:
-            import mss
-            mss_cls = getattr(mss, "MSS", None) or mss.mss
-            with mss_cls() as sct:
-                monitors = list(sct.monitors)
-        except Exception:
-            pass
-
-        mon = winutil.monitor_for_rect(board, monitors) if (board and monitors) else (
-            monitors[1] if (monitors and len(monitors) > 1) else (monitors[0] if monitors else None)
-        )
-        if mon:
-            px = int(mon["left"]) + (int(mon["width"]) - w) // 2
-            py = int(mon["top"]) + max(40, (int(mon["height"]) - h) // 3)
-        else:
-            px = max(40, (root.winfo_screenwidth() - w) // 2)
-            py = max(40, (root.winfo_screenheight() - h) // 3)
-        winutil.set_window_rect(root, px, py, w, h, topmost=True)
-
-        flashes = {"n": 0}
-        palette = [
-            ("#ff3b30", "#2b1014", "#ff6b6b"),
-            ("#ff9500", "#1a1113", "#ffd166"),
-        ]
-
-        def pulse():
-            border_c, bg_c, head_c = palette[flashes["n"] % len(palette)]
-            flashes["n"] += 1
-            try:
-                root.configure(bg=border_c)
-                outer.configure(bg=border_c)
-                inner.configure(bg=bg_c)
-                header.configure(bg=bg_c, fg=head_c)
-                body.configure(bg=bg_c)
-            except tk.TclError:
-                return
-            root.after(280, pulse)
-
-        root.bind("<Escape>", lambda _e: root.destroy())
-        root.bind("<Return>", lambda _e: root.destroy())
-        inner.bind("<Button-1>", lambda _e: root.destroy())
-        root.after(280, pulse)
-        root.after(duration_ms, root.destroy)
-        root.focus_force()
-        root.mainloop()
-    except Exception:
         pass

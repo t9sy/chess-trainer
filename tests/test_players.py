@@ -85,13 +85,14 @@ def test_windows_ocr_end_to_end():
         fg = (255, 255, 255) if dark else (49, 46, 43)
         img = Image.new("RGB", (500, 52), bg)
         d = ImageDraw.Draw(img)
+        fnt: ImageFont.FreeTypeFont | ImageFont.ImageFont
         try:
-            font = ImageFont.truetype("segoeuib.ttf", 16)
+            fnt = ImageFont.truetype("segoeuib.ttf", 16)
         except Exception:
-            font = ImageFont.load_default()
+            fnt = ImageFont.load_default()
         d.rectangle([4, 4, 44, 44], fill=(80, 110, 140))
-        d.text((54, 8), f"{name} ({rating})", fill=fg, font=font)
-        d.text((430, 14), "09:59", fill=fg, font=font)
+        d.text((54, 8), f"{name} ({rating})", fill=fg, font=fnt)
+        d.text((430, 14), "09:59", fill=fg, font=fnt)
         return np.asarray(img)
 
     top = render_bar("Kasparov99", "1650", dark=True)

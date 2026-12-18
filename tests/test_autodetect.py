@@ -131,11 +131,11 @@ def test_detect_start_board_white_bottom():
     shot = _render_desktop(1920, 1080, (420, 180, 640), white_bottom=True)
     hit = vision.detect_start_board(shot)
     assert hit is not None
-    (l, t, w, h), rec, white_bottom, _ = hit
+    (left, top, w, h), rec, white_bottom, _ = hit
     assert white_bottom is True
-    assert abs(l - 420) <= 3 and abs(t - 180) <= 3
+    assert abs(left - 420) <= 3 and abs(top - 180) <= 3
     assert abs(w - 640) <= 4 and abs(h - 640) <= 4
-    assert rec.recognize(shot[t:t + h, l:l + w], white_bottom) == chess.Board().piece_map()
+    assert rec.recognize(shot[top:top + h, left:left + w], white_bottom) == chess.Board().piece_map()
 
 
 def test_detect_start_board_black_bottom_lichess_1440p():
@@ -146,11 +146,11 @@ def test_detect_start_board_black_bottom_lichess_1440p():
     )
     hit = vision.detect_start_board(shot)
     assert hit is not None
-    (l, t, w, h), rec, white_bottom, _ = hit
+    (left, top, w, h), rec, white_bottom, _ = hit
     assert white_bottom is False
-    assert abs(l - 680) <= 4 and abs(t - 220) <= 4
+    assert abs(left - 680) <= 4 and abs(top - 220) <= 4
     assert abs(w - 880) <= 6 and abs(h - 880) <= 6
-    assert rec.recognize(shot[t:t + h, l:l + w], white_bottom) == chess.Board().piece_map()
+    assert rec.recognize(shot[top:top + h, left:left + w], white_bottom) == chess.Board().piece_map()
 
 
 def test_detect_start_board_textured_wood_with_frame():
@@ -161,9 +161,9 @@ def test_detect_start_board_textured_wood_with_frame():
     )
     hit = vision.detect_start_board(shot)
     assert hit is not None
-    (l, t, w, h), _, white_bottom, _ = hit
+    (left, top, w, h), _, white_bottom, _ = hit
     assert white_bottom is True
-    assert abs(l - 120) <= 4 and abs(t - 140) <= 4
+    assert abs(left - 120) <= 4 and abs(top - 140) <= 4
     assert abs(w - 576) <= 6 and abs(h - 576) <= 6
 
 
@@ -216,10 +216,11 @@ def test_calibrate_run_skips_manual_when_auto_succeeds_and_falls_back_otherwise(
 
     monkeypatch.setattr(config, "TEMPLATES_PATH", str(tmp_path / "templates.npz"))
     monkeypatch.setattr(config, "save", lambda c: None)
-    monkeypatch.setattr(
-        calibrate, "_run_manual",
-        lambda cfg, caps, auto_attempted=False: (manual_calls.append((len(caps), auto_attempted)) or True),
-    )
+    def fake_manual(_cfg, caps, auto_attempted: bool = False) -> bool:
+        manual_calls.append((len(caps), auto_attempted))
+        return True
+
+    monkeypatch.setattr(calibrate, "_run_manual", fake_manual)
 
     # Fall 1: Brett auf Monitor 2 -> Auto-Erkennung greift, manuelles Overlay wird NICHT geoeffnet
     captures_hit = [
@@ -249,15 +250,15 @@ def test_detect_small_board_and_4k_board_and_two_boards():
     small = _render_desktop(1920, 1080, (1300, 420, 280), white_bottom=True)
     hit_s = vision.detect_start_board(small)
     assert hit_s is not None
-    (l, t, w, h), _, wb, _ = hit_s
-    assert wb is True and abs(l - 1300) <= 4 and abs(t - 420) <= 4 and abs(w - 280) <= 6
+    (left, top, w, h), _, wb, _ = hit_s
+    assert wb is True and abs(left - 1300) <= 4 and abs(top - 420) <= 4 and abs(w - 280) <= 6
 
     # Grosses Brett auf 4K-Monitor (1600x1600 auf 3840x2160)
     uhd = _render_desktop(3840, 2160, (1120, 280, 1600), white_bottom=False)
     hit_4k = vision.detect_start_board(uhd)
     assert hit_4k is not None
-    (l, t, w, h), _, wb, _ = hit_4k
-    assert wb is False and abs(l - 1120) <= 6 and abs(t - 280) <= 6 and abs(w - 1600) <= 8
+    (left, top, w, h), _, wb, _ = hit_4k
+    assert wb is False and abs(left - 1120) <= 6 and abs(top - 280) <= 6 and abs(w - 1600) <= 8
 
     # Zwei Bretter gleichzeitig: links Midgame, rechts Grundstellung -> Grundstellung wird gewaehlt
     mid = chess.Board()
@@ -268,8 +269,8 @@ def test_detect_small_board_and_4k_board_and_two_boards():
     both[180:820, 960:1600] = start_crop
     hit_both = vision.detect_start_board(both)
     assert hit_both is not None
-    (l, t, w, h), _, wb, _ = hit_both
-    assert wb is True and abs(l - 960) <= 4 and abs(t - 180) <= 4 and abs(w - 640) <= 6
+    (left, top, w, h), _, wb, _ = hit_both
+    assert wb is True and abs(left - 960) <= 4 and abs(top - 180) <= 4 and abs(w - 640) <= 6
 
 
 def test_multimonitor_geometry_panel_and_player_strips():
@@ -294,7 +295,7 @@ def test_multimonitor_geometry_panel_and_player_strips():
     edge_board = {"left": -700, "top": 200, "width": 640, "height": 640}
     px2, py2 = winutil.panel_position(edge_board, monitors, panel_w=340)
     assert px2 == -700 - 340 - 10
-    assert -1920 <= px2 and px2 + 340 <= 0
+    assert px2 >= -1920 and px2 + 340 <= 0
 
     # Spielerleisten fuer Brett mit negativen Koordinaten
     top_r, bot_r = players.strip_rects(left_board, m)

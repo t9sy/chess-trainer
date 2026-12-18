@@ -17,7 +17,17 @@ if os.path.isdir("stockfish") and any(f.startswith("stockfish") for f in os.list
 else:
     print("WARNING: no Stockfish found in 'stockfish' folder - the app will look for it at runtime")
 
-hiddenimports = ["hotkeys", "courses", "accounts", "fairplay"]
+hiddenimports = [
+    "hotkeys",
+    "courses",
+    "accounts",
+    "fairplay",
+    "fairplay_ui",
+    "board_detect",
+    "services",
+    "validation",
+    "logutil",
+]
 if sys.platform == "win32":
     hiddenimports += ["pynput.keyboard._win32", "pynput.mouse._win32"]
 elif sys.platform == "darwin":
