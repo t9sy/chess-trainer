@@ -6,7 +6,7 @@ from typing import Any
 
 # Als exe (PyInstaller) liegen mitgelieferte Dateien in einem temporaeren Ordner (_MEIPASS),
 # eigene Daten (Einstellungen, Kalibrierung, Partien) in %APPDATA%\ChessTrainer.
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 FROZEN = bool(getattr(sys, "frozen", False))
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES_DIR = getattr(sys, "_MEIPASS", HERE)

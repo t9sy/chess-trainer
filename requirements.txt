@@ -1,8 +1,8 @@
-# Runtime dependencies (overlay + analysis)
-mss>=9.0
-numpy>=1.24
-pillow>=10.0
-chess>=1.10
-pynput>=1.7
+# Runtime dependencies (overlay + analysis) - pinned for reproducible installs (locked in uv.lock)
+chess==2.0.0
+mss==10.2.0
+numpy==2.5.5
+pillow==13.0.0
+pynput==1.8.2
 # Optional: pywebview (native app window). Installed separately by start.bat/build.bat
 # because installation can fail on some systems - the app then opens in the browser instead.

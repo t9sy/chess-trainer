@@ -165,16 +165,35 @@ pip install -r requirements.txt
 python app.py
 ```
 
+**Run with Docker (Web review, courses & account sync UI):**
+
+```bash
+cp .env.example .env   # optional overrides (CHESS_TRAINER_PORT, CHESS_TRAINER_LOG_LEVEL, ...)
+docker compose up --build
+# Open http://localhost:8765
+```
+
 ## Development
 
-Only needed if you want to change the code. Node.js is only required for changes to the UI (`web/`) or translations (`locales/`).
+Only needed if you want to change the code. A VS Code / GitHub Codespaces devcontainer is included in `.devcontainer/`.
+
+```bash
+make install                         # install pinned Python + web dependencies
+make check                           # run ruff, mypy, eslint, tsc, pip-audit, npm audit, pytest --cov, and web build
+```
+
+Or run individual commands directly:
 
 ```
 pip install -r requirements-dev.txt
-pytest -q tests                      # Python tests (analysis tests need Stockfish: set STOCKFISH=path)
+ruff check .                         # Python linter
+mypy .                               # Python static type check
+pytest --cov tests                   # Python tests + coverage (analysis tests use STOCKFISH=path)
 
 cd web
 npm ci
+npm run lint                         # ESLint
+npm run typecheck                    # TypeScript check
 npm run dev                          # UI with hot reload; start the backend in a second terminal:
 python ..\app.py --browser --port 8765
 npm run build                        # rebuild web/dist (commit it – packaged builds and start.bat use it)
@@ -184,19 +203,20 @@ npm run build                        # rebuild web/dist (commit it – packaged 
 
 | Path | What it does |
 |---|---|
-| `app.py` | Entry point of packaged builds: app window, `--overlay`, `--calibrate`, `--manual`, `--selftest` |
-| `vision.py`, `imgops.py` | Automatic chessboard detection across monitors, per-square background estimate, silhouettes, template matching |
+| `app.py` | Entry point of packaged builds: app window, `--overlay`, `--calibrate`, `--manual`, `--no-open`, `--selftest` |
+| `vision.py`, `board_detect.py`, `imgops.py` | Piece silhouette/template recognition and automatic chessboard detection across monitors |
 | `tracker.py` | Explains each new position by 1–2 legal moves → side to move, castling, en passant |
 | `engine.py`, `hints.py` | Stockfish (full strength + strength-limited instance), move rating |
-| `fairplay.py` | Online match blocker (window titles, browser URLs, OCR clocks) & flashing anti-cheat warning |
+| `fairplay.py`, `fairplay_ui.py` | Online match blocker (window titles, browser URLs, OCR clocks) & flashing anti-cheat warning |
 | `overlay.py`, `settings.py`, `hotkeys.py`, `calibrate.py`, `winutil.py` | Multi-monitor Tk overlay (click-through, excluded from capture), settings window, custom hotkeys, auto/manual calibration |
-| `main.py`, `recorder.py`, `players.py` | Overlay loop, automatic PGN recording, Windows OCR player-name & clock detection |
+| `main.py`, `recorder.py`, `players.py` | Overlay loop, atomic PGN recording, Windows OCR player-name & clock detection |
 | `analysis.py` | Game review: classification, accuracy, phases, opening names |
 | `courses.py`, `data/courses.json` | Interactive playable courses and persistent lesson progress |
 | `accounts.py` | Public Lichess and Chess.com account game syncing |
-| `server.py`, `analyzer.py` | Local backend (127.0.0.1 only), auto-analysis queue and app window (pywebview / browser) |
-| `web/` | UI: Vite + React + TypeScript, board by [chessground](https://github.com/lichess-org/chessground) |
+| `server.py`, `services.py`, `validation.py`, `analyzer.py`, `logutil.py` | Local HTTP API (`/api/health`, games, courses, sync, eval), boundary validation, structured logging, and app window |
+| `web/` | UI: Vite + React + TypeScript + ESLint, board by [chessground](https://github.com/lichess-org/chessground) |
 | `locales/` | Translations (10 languages), shared by overlay and UI |
+| `pyproject.toml`, `uv.lock`, `Dockerfile`, `Makefile` | Reproducible dependency locks, lint/type/coverage config, and containerized run path |
 | `ChessTrainer.spec`, `build.bat`, `tools/` | Packaging for Windows, macOS, and Linux & Stockfish downloaders |
 
 ### How the overlay works

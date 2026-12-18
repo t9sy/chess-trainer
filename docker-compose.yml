@@ -1,0 +1,16 @@
+services:
+  chess-trainer:
+    build: .
+    ports:
+      - "${CHESS_TRAINER_PORT:-8765}:8765"
+    environment:
+      CHESS_TRAINER_HOST: "0.0.0.0"
+      CHESS_TRAINER_PORT: "8765"
+      CHESS_TRAINER_DATA_DIR: "/data"
+      CHESS_TRAINER_LOG_LEVEL: "${CHESS_TRAINER_LOG_LEVEL:-INFO}"
+    volumes:
+      - chess-trainer-data:/data
+    restart: unless-stopped
+
+volumes:
+  chess-trainer-data:

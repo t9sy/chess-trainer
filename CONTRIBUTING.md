@@ -27,13 +27,16 @@ All texts are in `locales/<code>.json` (overlay, settings and UI share them). `d
 
 ```
 pip install -r requirements-dev.txt
-pytest -q tests                # set STOCKFISH=<path> to include the analysis tests
-cd web && npm ci && npm run build
+ruff check .                   # Python linter
+mypy .                         # Python static type check
+pytest --cov tests             # set STOCKFISH=<path> to include the analysis tests (enforces >=75% coverage)
+cd web && npm ci && npm run lint && npm run typecheck && npm run build
 ```
 
-- Python 3.10+, code and comments may be German or English.
-- The UI build output `web/dist` is committed so the exe and `start.bat` work without Node – rebuild and
+- Python 3.12+ (or run via `make check` / Docker / `.devcontainer`), code and comments may be German or English.
+- Dependencies are pinned in `requirements.txt` / `requirements-dev.txt` and locked in `uv.lock` and `web/package-lock.json`.
+- The UI build output `web/dist` is committed so packaged builds and `start.bat` work without Node – rebuild and
   commit it when you change anything in `web/src` or `locales/`.
-- CI runs the Python tests (with Stockfish) and the UI build on every push and pull request.
+- CI runs Ruff, Mypy, ESLint, TypeScript check, `pip-audit` + `npm audit`, Python tests with enforced coverage, and the UI build on every push and pull request.
 - See [Versioning in CHANGELOG.md](CHANGELOG.md#versioning) for how release version numbers are assigned.
 - By contributing you agree that your contribution is licensed under GPL-3.0-or-later.

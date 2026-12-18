@@ -15,6 +15,10 @@ selftest.txt
 overlay.stop
 overlay.blocked.json
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.env
 *.pyc
 .DS_Store
 Thumbs.db

@@ -1,0 +1,156 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-trainer"
+version = "1.2.2"
+description = "Local Stockfish training overlay, interactive courses, and chess game review tool."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.12"
+dependencies = [
+    "chess==2.0.0",
+    "mss==10.2.0",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+    "pynput==1.8.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy==2.5.0",
+    "pip-audit==2.10.1",
+    "pyinstaller==6.22.3",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.8",
+]
+
+[dependency-groups]
+dev = [
+    "mypy==2.5.0",
+    "pip-audit==2.10.1",
+    "pyinstaller==6.22.3",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.8",
+]
+
+[project.scripts]
+chess-trainer = "app:main"
+
+[tool.setuptools]
+py-modules = [
+    "accounts",
+    "analysis",
+    "analyzer",
+    "app",
+    "board_detect",
+    "calibrate",
+    "config",
+    "courses",
+    "engine",
+    "fairplay",
+    "fairplay_ui",
+    "hints",
+    "hotkeys",
+    "i18n",
+    "imgops",
+    "launcher",
+    "logutil",
+    "main",
+    "overlay",
+    "players",
+    "recorder",
+    "server",
+    "services",
+    "settings",
+    "tracker",
+    "validation",
+    "vision",
+    "winutil",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --tb=short"
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "tests/*",
+    "tools/*",
+    "web/*",
+    ".venv/*",
+    ".build-venv/*",
+    "build/*",
+    "dist/*",
+    # Interactive Tkinter / pywebview GUI windows without headless X11/display
+    "analyzer.py",
+    "app.py",
+    "calibrate.py",
+    "engine.py",
+    "fairplay_ui.py",
+    "overlay.py",
+    "settings.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 75
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [
+    ".venv",
+    ".build-venv",
+    "build",
+    "dist",
+    "web",
+    "stockfish",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "SIM",  # flake8-simplify
+    "S102", # exec-builtin
+    "S307", # suspicious-eval-usage
+    "S310", # suspicious-url-open-usage
+]
+ignore = [
+    "E501",   # line length handled softly for localized/UI strings
+    "SIM105", # try-except-pass around optional OS/GUI cleanup is clearer than contextlib.suppress
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S310"]
+
+[tool.mypy]
+python_version = "3.12"
+explicit_package_bases = true
+ignore_missing_imports = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = false
+exclude = [
+    "^web/",
+    "^build/",
+    "^dist/",
+    "^\\.venv/",
+    "^\\.build-venv/",
+]

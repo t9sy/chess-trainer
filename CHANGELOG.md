@@ -8,7 +8,14 @@ Versions follow `vMAJOR.MINOR.PATCH`:
 - **Minor (`1.X.0`):** Big updates and major feature additions.
 - **Patch (`1.1.X`):** Bug fixes, small features, and maintenance.
 
-When releasing a new version, update `CHANGELOG.md` and `USER_AGENT` in `accounts.py`, then push a matching `vX.Y.Z` tag.
+When releasing a new version, update `CHANGELOG.md`, `config.VERSION` (`accounts.py` reads it automatically), `pyproject.toml`, and `web/package.json`, then push a matching `vX.Y.Z` tag.
+
+## v1.2.2
+
+- **Bug fixes & hardening:** Fix static path-traversal prefix check in `server.py` (`os.path.commonpath`), Pillow 13 `Image.Resampling` constants, `LiveEval` crash recovery, corrupt `config.json` recovery, atomic PGN writes in `recorder.py`, and HTTPS + host allowlisting for Chess.com/Lichess API requests
+- **Architecture & observability:** Add structured rotating-file logging (`logutil.py`), boundary input validation schemas (`validation.py`), `GET /api/health` readiness endpoint, and modularize `vision.py`/`board_detect.py`, `server.py`/`services.py`, and `fairplay.py`/`fairplay_ui.py` (all modules under 500 LOC)
+- **Tooling, security & CI gates:** Add `pyproject.toml` + committed `uv.lock`, pinned `requirements*.txt`, Dependabot, Ruff, Mypy, ESLint, `pip-audit`, `npm audit`, and enforced `pytest --cov` (≥75%); upgrade Vite 5 → 7.3 to resolve all npm vulnerabilities
+- **Tests & containers:** Add dedicated test suites for `server.py`, `vision.py`, `config.py`, `validation.py`, `hints.py`, and cross-platform window parsers (184 tests, 77.8% coverage), plus `.env.example`, `Dockerfile`, `docker-compose.yml`, `.devcontainer/`, and `Makefile`
 
 ## v1.2.1
 

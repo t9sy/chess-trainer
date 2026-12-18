@@ -159,16 +159,28 @@ pip install -r requirements.txt
 python app.py
 ```
 
+**Mit Docker starten (Web-Oberfläche für Partieanalyse, Kurse & Account-Sync):**
+
+```bash
+cp .env.example .env   # optionale Umgebungsvariablen (CHESS_TRAINER_PORT, CHESS_TRAINER_LOG_LEVEL, ...)
+docker compose up --build
+# http://localhost:8765 im Browser öffnen
+```
+
 ## Entwicklung
 
-Nur nötig, wenn du am Code etwas ändern willst. Node.js braucht es nur für Änderungen an der Oberfläche (`web/`) oder Übersetzungen (`locales/`).
+Nur nötig, wenn du am Code etwas ändern willst (ein fertiger Devcontainer liegt in `.devcontainer/`).
 
 ```
 pip install -r requirements-dev.txt
-pytest -q tests                      # Python-Tests (Analyse-Tests brauchen Stockfish: STOCKFISH=Pfad setzen)
+ruff check .                         # Python-Linter
+mypy .                               # Statische Typprüfung
+pytest --cov tests                   # Python-Tests + Coverage (Analyse-Tests nutzen STOCKFISH=Pfad)
 
 cd web
 npm ci
+npm run lint                         # ESLint
+npm run typecheck                    # TypeScript-Prüfung
 npm run dev                          # Oberfläche mit Live-Reload; Backend im zweiten Terminal:
 python ..\app.py --browser --port 8765
 npm run build                        # web/dist neu bauen (mit committen – Pakete und start.bat nutzen es)
