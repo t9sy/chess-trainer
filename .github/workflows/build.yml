@@ -52,7 +52,7 @@ jobs:
             throw "Selftest failed"
           }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ChessTrainer-Windows
           path: dist/ChessTrainer.exe
@@ -110,7 +110,7 @@ jobs:
           size_mb=$(( $(du -sm dist/dmg_src | awk '{print $1}') + 128 ))
           hdiutil create -volname "ChessTrainer" -srcfolder dist/dmg_src -size "${size_mb}m" -fs HFS+ -ov -format UDZO "dist/ChessTrainer-macOS-${{ matrix.arch }}.dmg"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ChessTrainer-macOS-${{ matrix.arch }}
           path: dist/ChessTrainer-macOS-${{ matrix.arch }}.dmg
@@ -156,7 +156,7 @@ jobs:
       - name: Package tarball
         run: tar -C dist -czf dist/ChessTrainer-Linux-x86_64.tar.gz ChessTrainer
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ChessTrainer-Linux-x86_64
           path: dist/ChessTrainer-Linux-x86_64.tar.gz
