@@ -28,6 +28,7 @@ def test_records_single_game_with_detected_names_and_site(tmp_path):
 
     with open(path, encoding="utf-8") as fh:
         game = chess.pgn.read_game(fh)
+    assert game is not None
     assert game.headers["White"] == "MagnusCarlsen"
     assert game.headers["Black"] == "t9sy"
     assert game.headers["Site"] == "Chess.com"
@@ -56,6 +57,7 @@ def test_mid_game_flush_and_late_metadata_update_same_file(tmp_path):
     assert len(pgns) == 1
     with open(p1, encoding="utf-8") as fh:
         game = chess.pgn.read_game(fh)
+    assert game is not None
     assert game.headers["White"] == "Alice"
     assert game.headers["Black"] == "Bob"
     assert game.headers["Site"] == "Chess.com"
@@ -79,6 +81,7 @@ def test_game_over_confirmation_and_stale_metadata_ignored(tmp_path):
     assert p2 is not None and p2 != p1
     with open(p2, encoding="utf-8") as fh:
         game = chess.pgn.read_game(fh)
+    assert game is not None
     assert game.headers["White"] == "Me"
     assert game.headers["Black"] == "Opponent"
     assert game.headers["Site"] == "Screen scan"

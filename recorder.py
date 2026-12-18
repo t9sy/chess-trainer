@@ -134,8 +134,10 @@ class GameRecorder:
                 path = os.path.join(self.dir, f"{name}_{n}.pgn")
             self.path = path
 
-        with open(self.path, "w", encoding="utf-8") as f:
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             f.write(str(game) + "\n")
+        os.replace(tmp, self.path)
         self.saved = True
         self._written_state = state
         self.last_path = self.path

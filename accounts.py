@@ -1,6 +1,7 @@
 """Synchronisiert Partien oeffentlicher Lichess- und Chess.com-Konten (nur stdlib + python-chess)."""
 from __future__ import annotations
 
+from collections.abc import Callable
 import datetime as dt
 import hashlib
 import io
@@ -9,13 +10,15 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Callable
 
 import chess.pgn
 
-USER_AGENT = "ChessTrainer/1.2.1 (+https://github.com/t9sy/chess-trainer)"
+import config
+
+USER_AGENT = f"ChessTrainer/{config.VERSION} (+https://github.com/t9sy/chess-trainer)"
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 SAFE_ID_RE = re.compile(r"[^A-Za-z0-9_-]+")
+ALLOWED_API_HOSTS = frozenset({"api.chess.com", "lichess.org"})
 
 
 def clean_username(raw: str | None) -> str:
@@ -30,15 +33,24 @@ def clean_username(raw: str | None) -> str:
     return s
 
 
+def _validate_https_url(url: str, allowed_hosts: frozenset[str] = ALLOWED_API_HOSTS) -> str:
+    parsed = urllib.parse.urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or host not in allowed_hosts:
+        raise ValueError(f"Disallowed API URL: {url}")
+    return url
+
+
 def _http_get(url: str, accept: str = "application/json", timeout: float = 25.0) -> bytes:
-    req = urllib.request.Request(
-        url,
+    safe_url = _validate_https_url(url)
+    req = urllib.request.Request(  # noqa: S310 - validated https + host allowlist
+        safe_url,
         headers={
             "User-Agent": USER_AGENT,
             "Accept": accept,
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
         return resp.read()
 
 
@@ -76,7 +88,7 @@ def _normalize_pgn(
         elif h.get("EndTime"):
             h["Time"] = h["EndTime"]
     if fallback_ts is not None:
-        ts_dt = dt.datetime.fromtimestamp(fallback_ts, tz=dt.timezone.utc)
+        ts_dt = dt.datetime.fromtimestamp(fallback_ts, tz=dt.UTC)
         if not h.get("Date") or h["Date"].startswith("?"):
             h["Date"] = ts_dt.strftime("%Y.%m.%d")
         if not h.get("Time"):
@@ -120,9 +132,12 @@ def fetch_chesscom(
     for arch_url in reversed(archives):
         if len(out) >= limit:
             break
+        if not isinstance(arch_url, str):
+            continue
         try:
+            _validate_https_url(arch_url, frozenset({"api.chess.com"}))
             arch_raw = get(arch_url, "application/json")
-        except urllib.error.HTTPError:
+        except (ValueError, urllib.error.HTTPError):
             continue
         games = json.loads(arch_raw.decode("utf-8")).get("games") or []
         for g in reversed(games):

@@ -2,13 +2,17 @@ import json
 import os
 import shutil
 import sys
+from typing import Any
 
 # Als exe (PyInstaller) liegen mitgelieferte Dateien in einem temporaeren Ordner (_MEIPASS),
 # eigene Daten (Einstellungen, Kalibrierung, Partien) in %APPDATA%\ChessTrainer.
+VERSION = "1.2.1"
 FROZEN = bool(getattr(sys, "frozen", False))
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES_DIR = getattr(sys, "_MEIPASS", HERE)
-if FROZEN:
+if os.environ.get("CHESS_TRAINER_DATA_DIR"):
+    USER_DIR = os.path.abspath(os.environ["CHESS_TRAINER_DATA_DIR"])
+elif FROZEN:
     USER_DIR = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "ChessTrainer")
 else:
     USER_DIR = HERE
@@ -25,7 +29,7 @@ DATA_DIR = os.path.join(RES_DIR, "data")
 WEB_DIR = os.path.join(RES_DIR, "web", "dist")
 STOCKFISH_DEFAULT = "stockfish/stockfish.exe" if sys.platform == "win32" else "stockfish/stockfish"
 
-DEFAULTS = {
+DEFAULTS: dict[str, Any] = {
     # --- Engine ---
     "stockfish_path": STOCKFISH_DEFAULT,
     "strength_mode": "max",     # "max" | "elo" | "skill"
@@ -83,19 +87,27 @@ def load() -> dict:
     cfg = dict(DEFAULTS)
     cfg["arrow_colors"] = list(DEFAULTS["arrow_colors"])
     cfg["hotkeys"] = dict(DEFAULTS["hotkeys"])
-    stored = {}
+    stored: dict = {}
     if os.path.exists(CONFIG_PATH):
-        with open(CONFIG_PATH, encoding="utf-8") as f:
-            stored = json.load(f)
+        try:
+            with open(CONFIG_PATH, encoding="utf-8") as f:
+                raw = json.load(f)
+            if isinstance(raw, dict):
+                stored = raw
+        except (OSError, ValueError):
+            stored = {}
         cfg.update({k: v for k, v in stored.items() if k in DEFAULTS and k != "hotkeys"})
     cfg["hotkeys"] = hotkeys.normalize_map(stored.get("hotkeys") if isinstance(stored, dict) else None)
-    cfg["stockfish_path"] = resolve_stockfish(cfg["stockfish_path"])
+    cfg["stockfish_path"] = resolve_stockfish(str(cfg["stockfish_path"]))
     return cfg
 
 
 def resolve_stockfish(p: str) -> str:
-    """Eigener Pfad > Datei neben den Nutzerdaten > mitgelieferte Engine > Stockfish im PATH."""
+    """Eigener Pfad > STOCKFISH-Env > Datei neben den Nutzerdaten > mitgelieferte Engine > PATH."""
     candidates = [p] if os.path.isabs(p) else [os.path.join(USER_DIR, p), os.path.join(RES_DIR, p)]
+    env_sf = os.environ.get("STOCKFISH")
+    if env_sf and p == STOCKFISH_DEFAULT:
+        candidates.insert(0, env_sf)
     candidates.append(os.path.join(RES_DIR, STOCKFISH_DEFAULT))
     for c in candidates:
         if os.path.isfile(c):
@@ -108,15 +120,23 @@ def resolve_stockfish(p: str) -> str:
     return shutil.which("stockfish") or candidates[0]
 
 
+def _is_within(path: str, base: str) -> bool:
+    try:
+        ap, ab = os.path.abspath(path), os.path.abspath(base)
+        return os.path.commonpath([ap, ab]) == ab
+    except ValueError:
+        return False
+
+
 def save(cfg: dict):
     import hotkeys
     out = {k: cfg[k] for k in DEFAULTS if k in cfg}
     if "hotkeys" in out:
         out["hotkeys"] = hotkeys.normalize_map(out["hotkeys"])
-    sf = out["stockfish_path"]
+    sf = str(out["stockfish_path"])
     for base in (RES_DIR, USER_DIR):   # nie temporaere exe-Pfade speichern
-        if sf.startswith(base):
-            out["stockfish_path"] = os.path.relpath(sf, base).replace(os.sep, "/")
+        if _is_within(sf, base):
+            out["stockfish_path"] = os.path.relpath(os.path.abspath(sf), os.path.abspath(base)).replace(os.sep, "/")
             break
     tmp = CONFIG_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
