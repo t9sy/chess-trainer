@@ -198,7 +198,7 @@ jobs:
           pathlib.Path("release_notes.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: release-artifacts/*
           generate_release_notes: true
