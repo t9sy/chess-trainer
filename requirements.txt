@@ -1,5 +1,5 @@
 # Runtime dependencies (overlay + analysis) - pinned for reproducible installs (locked in uv.lock)
-chess==2.0.0
+chess==2.1.0
 mss==10.2.0
 numpy==2.5.5
 pillow==13.0.0
